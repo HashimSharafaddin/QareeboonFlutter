@@ -1,0 +1,72 @@
+class Strings {
+  static String app_name = "app_name";
+  static String change_language = "change_language";
+
+  static String arabic = "arabic";
+  static String english = "english";
+
+  static String circleArea = "النطاق الجغرافي";
+  static String groupTypeName = "نوع الفريضة";
+  static String currentStep = "المنسك الحالي";
+  static String nextStep = "المنسك التالي";
+  static String age = "العمر";
+  static String gender = "الجنس";
+  static String mobile = "الجوال";
+  static String lastActive = "آخر ظهور";
+  static String meter = "متر";
+  static String members = "الأعضاء";
+  static String groupInfo = 'بيانات المجموعة';
+  static String accountInfo = 'بيانات الحساب';
+  static String addGroup = 'إضافة مجموعة';
+  static String joinGroup = 'إنضمام لمجموعة';
+  static String exitGroup = 'مغادرة المجموعة';
+  static String deleteGroup = 'حذف المجموعة';
+  static String myLocation = 'موقعي';
+  static String scanQrToJoin = 'امسح كود المجموعة للإنضمام';
+  static String groupQrCode = 'كود المجموعة';
+  static String gatheringPoint = 'نقطة تجمع';
+  static String manageSteps = 'إدارة المناسك';
+  static String specifyLayer = 'تحديد الطابق';
+  static String sendMessage = 'إرسال رسالة';
+
+  static String enterValue = "ادخل قيمة";
+  static String enter = "ادخل";
+  static String save = "حفظ";
+
+  static String noData = "لا توجد بيانات";
+
+  static String male = "ذكر";
+  static String female = "أنثى";
+
+  static String messages = "الرسائل";
+  static String to = "الى";
+  static String from = "من";
+  static String send = "ارسال";
+  static String sentMsg = "المرسلة";
+  static String inboxMsg = "الواردة";
+  static String msgTitle = "العنوان";
+  static String msgContent = "نص الرسالة";
+
+  static String search = "بحث";
+  static String chooseMember = "اختر عضو";
+
+  static String fName = "الإسم الأول";
+  static String lName = "الإسم الأخير";
+  static String email = "الإيميل";
+  static String emailOrMobile = "الإيميل أو الجوال";
+  static String username = "اسم المستخدم";
+  static String password = "كلمة المرور";
+
+  static String loginLbl = "لديك حساب ؟ قم ب";
+  static String login = "تسجيل الدخول";
+  static String registerLbl = " ليس لديك حساب ؟ قم ب";
+  static String register = "التسجيل";
+  static String please_wait = "يرجى الانتظار";
+
+  static String logOut = "تسجيل الخروج";
+  static String outCircle = "خارج النطاق";
+
+
+  static String gatheringPointIsAdded = "هناك نقطة تجمع يجب التوجه إليها";
+
+}

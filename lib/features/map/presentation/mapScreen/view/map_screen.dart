@@ -1,0 +1,434 @@
+import 'dart:async';
+import 'dart:math';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_animarker/flutter_map_marker_animation.dart';
+import 'package:flutter_expandable_fab/flutter_expandable_fab.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:hajj_tracking_app/config/app_routes.dart';
+import 'package:hajj_tracking_app/features/map/domain/models/current_location.dart';
+import 'package:hajj_tracking_app/features/map/presentation/mapScreen/viewController/map_scrn_controller.dart';
+import 'package:hajj_tracking_app/features/map/presentation/mapScreen/widget/dialog_manage_steps.dart';
+import 'package:hajj_tracking_app/features/map/presentation/mapScreen/widget/fab_item.dart';
+import 'package:hajj_tracking_app/features/map/presentation/mapScreen/widget/member_info_widget.dart';
+import 'package:hajj_tracking_app/utils/common_methods.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import '../../../../../config/colors.dart';
+import '../../../../../config/gen/assets.gen.dart';
+import '../../../../../config/strings.dart';
+import '../../../../../core/representation/hajj_steps_dialog.dart';
+import '../../../../../utils/shared_prefrences_helper.dart';
+import '../../../domain/models/gathering_point.dart';
+import '../widget/dialog_gathering_point_info.dart';
+import '../widget/dialog_manual_loc_desc.dart';
+
+class MapScreen extends StatefulWidget {
+  const MapScreen({super.key});
+
+  @override
+  MapScreenState createState() => MapScreenState();
+}
+
+class MapScreenState extends State<MapScreen> {
+  MapScreenController ctrl = Get.find();
+
+  final Completer<GoogleMapController> _mapController = Completer();
+  final _expandableFabKey = GlobalKey<ExpandableFabState>();
+
+  final List<Marker> _markers = <Marker>[];
+
+  final _mapMarkerSC = StreamController<List<Marker>>();
+  StreamSink<List<Marker>> get _mapMarkerSink => _mapMarkerSC.sink;
+  Stream<List<Marker>> get mapMarkerStream => _mapMarkerSC.stream;
+
+  void _onMapCreated(GoogleMapController controller) {
+    _mapController.complete(controller);
+  }
+
+  Future<void> _disposeController() async {
+    final GoogleMapController controller = await _mapController.future;
+    controller.dispose();
+  }
+
+  @override
+  void initState() {
+    super.initState();
+
+
+    ctrl.deleteMembersMarkers.listen((p0) async {
+      if (p0) {
+        setState(() {
+
+          _markers.removeWhere((item) {
+            return item.markerId.value != 'my_location';
+          });
+          _mapMarkerSink.add(_markers);
+        });
+        // ctrl.getMyLocation(context);
+      }
+    });
+
+    ctrl.refreshCameraPosition.listen((p0) async {
+      if (p0) {
+        GoogleMapController newController = await _mapController.future;
+        newController.animateCamera(CameraUpdate.newCameraPosition(ctrl.currentCameraPos.value));
+        ctrl.refreshCameraPosition.value = false;
+        // setState(() {});
+      }
+    });
+
+    ctrl.isTrackingLocationsSuccess.listen((p0) async { // generate Markers
+      Future.delayed(const Duration(milliseconds: 10)).then((value) {
+        _markers.removeWhere((item) {
+          return item.markerId.value != 'my_location';
+        });
+        _mapMarkerSink.add(_markers);
+
+        for (var element in ctrl.membersList) {
+          createOtherUsersMarkers(element, _mapMarkerSink, ctrl.membersList.indexOf(element));
+        }
+
+        if(ctrl.gatheringPoint.value!=null){
+          createGatherPointMarker(ctrl.gatheringPoint.value!, _mapMarkerSink);
+        }
+        // setState(() {});
+      });
+    });
+
+    ctrl.myLocation.listen((p0) {
+      createMyLocMarkers(p0, _mapMarkerSink);
+    });
+  }
+
+  @override
+  void dispose() {
+    _disposeController();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Obx(() =>
+        Scaffold(
+            body: SafeArea(
+              top: false,
+              child: Stack(
+                children: [
+                  StreamBuilder<List<Marker>>(
+                      stream: mapMarkerStream,
+                      builder: (context, snapshot) {
+                        return
+
+                            GoogleMap(
+                              initialCameraPosition: ctrl.currentCameraPos.value,
+                              mapToolbarEnabled: false,
+                              myLocationEnabled: false,
+                              myLocationButtonEnabled: false,
+                              rotateGesturesEnabled: false,
+                              tiltGesturesEnabled: false,
+                              circles: {ctrl.circle.value},
+                              polylines: Set<Polyline>.of(ctrl.polyLinesList.toList()),
+                              zoomControlsEnabled: false,
+                              onMapCreated: _onMapCreated,
+                              onCameraMove: (position) {
+                                ctrl.currentCameraPos.value = position;
+                              },
+                              markers: Set<Marker>.of(snapshot.data ?? []),
+                              onTap: (argument) {
+                                ctrl.pinPillPosition.value = 0;
+                                ctrl.selectedMember.value = null;
+                                },
+                            );
+                      }),
+
+                  _mapTopButtons(),
+                  ctrl.selectedMember.value != null ?
+                  MemberInfoWidget(model: ctrl.selectedMember.value!, pinPillPosition: ctrl.pinPillPosition.value.toDouble()) :
+                  Container()
+                ],
+              ),
+            ),
+            floatingActionButtonLocation: ExpandableFab.location,
+            floatingActionButton:
+            ExpandableFab(
+                type: ExpandableFabType.fan,
+                duration: const Duration(milliseconds: 300),
+                pos: ExpandableFabPos.center,
+                distance: 120,
+                fanAngle: 150,
+                key: _expandableFabKey,
+                overlayStyle: ExpandableFabOverlayStyle(
+                blur: 5, color: Colors.grey.withOpacity(0.5)),
+                openButtonBuilder: RotateFloatingActionButtonBuilder(
+                    heroTag: 'btnShowOptions',
+                    child: Image.asset(ProjectAssets.icons.kaabahIcon.path, height: 40, width: 40,),
+                    fabSize: ExpandableFabSize.regular,
+                foregroundColor: Colors.white,
+                backgroundColor: colorPrimary,
+                shape: const CircleBorder()),
+            closeButtonBuilder: DefaultFloatingActionButtonBuilder(
+                heroTag: 'btnCloseOptions',
+                child: const Icon(Icons.close),
+                fabSize: ExpandableFabSize.small,
+                foregroundColor: Colors.white,
+                backgroundColor: colorPrimary,
+                shape: const CircleBorder()),
+            children: getExpandFabChildren())));
+  }
+
+  List<Widget> getExpandFabChildren() {
+    return ctrl.userInGroup.value ?
+    getUserInGroupFabs(): getUserWithoutGroupFabs();
+  }
+
+  _mapTopButtons() {
+    return SafeArea(
+      child:
+      Padding(
+        padding: EdgeInsets.all(15),
+        child: Row(
+          children: [
+            Container(
+              alignment: AlignmentDirectional.topStart,
+              child: FloatingActionButton.small(
+                  heroTag: 'btnGps',
+                  child: const Icon(Icons.gps_fixed, size: 25, color: Colors.black),
+                  backgroundColor: colorPrimary,
+                  foregroundColor: Colors.white,
+                  elevation: 0,
+                  shape: const CircleBorder(),
+                  onPressed: () {
+                    ctrl.getMyLocation(context);
+                  }),
+            ),
+            const Spacer(),
+
+
+            Obx(() =>
+
+            ctrl.userInGroup.value ?
+            Container(
+                alignment: AlignmentDirectional.topEnd,
+                child:
+                Stack(
+                  children: [
+                    FloatingActionButton.small(
+                      heroTag: 'btnMessages',
+                      elevation: 0,
+                      shape: const CircleBorder(),
+                      backgroundColor: colorPrimary,
+                      foregroundColor: Colors.white,
+                      child: const Icon(CupertinoIcons.mail, size: 25, color: Colors.black ),
+                      onPressed: () {
+                        Get.toNamed(messagingScreen);
+                      },
+                    ),
+
+                    Visibility(
+                        visible: ctrl.unreadMessages.value>0,
+                        child: Container(
+                          margin: EdgeInsets.all(10),
+                          decoration: BoxDecoration(
+                              color: Colors.red,
+                              shape: BoxShape.circle
+                          ),
+                          height: 10,
+                          width: 10,
+                        ))
+                  ],
+                )
+            ) : Container()),
+
+            SizedBox(width: 10),
+
+            Container(
+              alignment: AlignmentDirectional.topEnd,
+              child: FloatingActionButton.small(
+                heroTag: 'btnProfile',
+                elevation: 0,
+                shape: const CircleBorder(),
+                backgroundColor: colorPrimary,
+                foregroundColor: Colors.white,
+                child: const Icon(Icons.person, size: 25, color: Colors.black ),
+                onPressed: () {Get.toNamed(routeProfileScreen);},
+              ),
+            ),
+
+          ],
+        ),
+      ),
+    );
+  }
+
+  createMyLocMarkers(LatLng item, StreamSink<List<Marker>> mapMarkerSink) async {
+    var marker = await ctrl.createMyLocationMarker(item);
+    _markers.removeWhere((item) =>  item.markerId.value == 'my_location');
+    _markers.add(marker);
+    mapMarkerSink.add(_markers);
+  }
+
+  createOtherUsersMarkers(CurrentLocationModel item, StreamSink<List<Marker>> mapMarkerSink, int index) async {
+    var marker = await ctrl.createMembersMarker(item, index);
+    _markers.add(marker);
+    mapMarkerSink.add(_markers);
+  }
+
+  createGatherPointMarker(GatheringPointModel item, StreamSink<List<Marker>> mapMarkerSink) async {
+    var marker = await ctrl.createGatherPointMarker(item);
+    _markers.add(marker);
+    mapMarkerSink.add(_markers);
+  }
+
+
+/////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+  getUserInGroupFabs(){
+
+    return [
+
+      ctrl.userIsGroupCreator.value ?
+      MyExpandableFabItem(
+          title: Strings.deleteGroup,
+          icon: const Icon(Icons.delete_forever_sharp, size: 25, color: colorPrimary),
+          onClick: () {
+            final state = _expandableFabKey.currentState;
+            if (state != null) {state.toggle();}
+            ctrl.deleteGroup();
+          }) :
+          // not creator
+      MyExpandableFabItem(
+          title: Strings.exitGroup,
+          icon: const Icon(Icons.exit_to_app, size: 25, color:colorPrimary),
+          onClick: () {
+            final state = _expandableFabKey.currentState;
+            if (state != null) {state.toggle();}
+            ctrl.exitGroup();
+          }
+          ),
+
+////////////////////////////////////////////////////////////////////
+
+
+      MyExpandableFabItem(
+          title: Strings.groupInfo,
+          icon: const Icon(Icons.info_outlined, size: 25, color: colorPrimary),
+          onClick: () {
+            final state = _expandableFabKey.currentState;
+            if (state != null) {
+              state.toggle();
+            }
+            Get.toNamed(routeGroupInfoScreen);
+          }),
+
+//////////////////////////////////////////////////////////////////////////
+
+      ctrl.userIsGroupCreator.value ?
+      MyExpandableFabItem(
+          title: Strings.manageSteps,
+          icon: const Icon(Icons.manage_history, size: 25, color: colorPrimary),
+          onClick: () {
+            final state = _expandableFabKey.currentState;
+            if (state != null) {state.toggle();}
+            if(ctrl.currentGroup.value!=null){
+              // open manage steps dialog
+              Get.dialog(
+                ManageStepsDialog(groupType: ctrl.currentGroup.value!.groupType ?? '1' ,currentStep: ctrl.currentGroup.value!.currentStep! ??''),
+                transitionCurve: Curves.easeInBack,
+              );
+            }
+          }) :
+      MyExpandableFabItem(
+          title: Strings.currentStep,
+          icon: const Icon(CupertinoIcons.arrow_swap, size: 25, color: colorPrimary),
+          onClick: () {
+            final state = _expandableFabKey.currentState;
+            if (state != null) state.toggle();
+            if(ctrl.currentGroup.value!=null){
+              Get.dialog(
+                HajjStepsDialog(
+                    groupType: ctrl.currentGroup.value!.groupType!,
+                    currentStep: ctrl.currentGroup.value!.currentStep! ),
+                transitionCurve: Curves.easeInBack,
+              );
+            }
+          }),
+
+//////////////////////////////////////////////////////////////////////////
+
+      ctrl.userIsGroupCreator.value ?
+      MyExpandableFabItem(
+          title: Strings.gatheringPoint,
+          icon: const Icon(Icons.group_add_outlined, size: 25, color: colorPrimary),
+          onClick: () {
+            final state = _expandableFabKey.currentState;
+            if (state != null) { state.toggle(); }
+            checkAddGatherPointAbility();
+          }) :
+      MyExpandableFabItem(
+          title: Strings.specifyLayer,
+          icon: Icon(Icons.layers, size: 25, color: colorPrimary),
+          onClick: () {
+            final state = _expandableFabKey.currentState;
+            if (state != null) {state.toggle();}
+            // specify layer
+            showDialog(
+              context: context,
+              builder: (BuildContext context) {
+                return ManualLocationDescDialog();
+              },
+            );
+
+
+          }),
+
+      ];
+  }
+
+  getUserWithoutGroupFabs(){
+    return [
+
+        MyExpandableFabItem(
+            title: Strings.addGroup,
+            icon: Icon(Icons.create, size: 25, color: colorPrimary),
+            onClick: () {
+              final state = _expandableFabKey.currentState;
+              if (state != null) {
+                state.toggle();
+              }
+              Get.toNamed(routeAddGroupScreen);
+            }),
+        MyExpandableFabItem(
+            title: Strings.joinGroup,
+            icon: Icon(Icons.group_add_outlined, size: 25, color: colorPrimary),
+            onClick: () {
+              final state = _expandableFabKey.currentState;
+              if (state != null) {
+                state.toggle();
+                Get.toNamed(routeJoinGroupScreen);
+              }
+            }),
+      ];
+
+  }
+
+
+
+
+
+  checkAddGatherPointAbility(){
+    SharedPreferences prefs = ctrl.preferences;
+    var pointIsExist = prefs.getBool(gatherPointExistPref) ?? false;
+    if(pointIsExist){
+      CommonMethods.showMySnackBar(context, Text('هناك نقطة تجمع نشطة بالفعل'));
+    }
+    else {
+      Get.toNamed(addGatherPointScreen);
+    }
+  }
+
+
+}

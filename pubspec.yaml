@@ -1,0 +1,106 @@
+name: hajj_tracking_app
+description: "An application to track hajj groups"
+
+publish_to: 'none'
+
+
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.2.3 <4.0.0'
+
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  intl: any  # ^0.17.0
+
+  cupertino_icons: ^1.0.6
+  get: ^4.6.5
+
+
+  get_it: #for injection
+  flutter_svg: 2.0.10+1
+
+  fl_chart: 0.67.0
+  syncfusion_flutter_charts: 25.1.37
+  auto_route: 8.0.3
+  flutter_bloc: ^8.1.6
+  dio: 4.0.0
+  easy_localization: any
+  flutter_expandable_fab: #^2.0.0
+
+####################################################
+
+  google_maps_flutter: ^2.0.5    #  google_maps_flutter: ^2.1.7
+  flutter_polyline_points: any
+  persistent_bottom_nav_bar_v2: any
+  shared_preferences:   #^2.0.6
+  geolocator: ^9.0.1
+  geocoding:
+
+
+  #  Firebase
+  firebase_core:
+  firebase_messaging:
+  firebase_crashlytics:
+  flutter_local_notifications:
+
+  url_launcher:
+  another_flushbar:
+  animated_visibility:
+
+  image_picker:
+  image_cropper:
+  mobile_scanner:
+  battery_plus:
+  flutter_animarker: ^3.2.0
+  dropdown_search: ^5.0.6
+
+
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^3.0.0
+  auto_route_generator: 8.0.0
+  flutter_gen_runner: 5.4.0
+  #  drift_dev:
+  build_runner:
+
+
+flutter_gen:
+  output: lib/config/gen
+  line_length: 80
+
+  integrations:
+    flutter_svg: true
+
+  assets:
+    enabled: true
+    outputs:
+      style: dot-delimiter
+      class_name: ProjectAssets
+
+  fonts:
+    enabled: true
+    outputs:
+      class_name: ProjectFontFamily
+
+  colors:
+    enabled: false
+
+# The following section is specific to Flutter packages.
+flutter:
+
+  # The following line ensures that the Material Icons font is
+  # included with your application, so that you can use the icons in
+  # the material Icons class.
+  uses-material-design: true
+
+  # To add assets to your application, add an assets section, like this:
+  assets:
+    - assets/icons/
+
