@@ -14,7 +14,6 @@ class EndPoints {
   static const String joinGroup = "/group/joinGroup";
   static const String exitGroup = "/group/exitGroup";
 
-
   static const String addNewGatherPoint = "/group/addNewGatherPoint";
   static const String updateGatherPoint = "/group/updateGatherPoint";
 

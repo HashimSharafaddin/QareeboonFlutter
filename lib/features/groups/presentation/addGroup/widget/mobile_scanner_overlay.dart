@@ -3,20 +3,17 @@ import 'package:flutter/material.dart';
 import 'package:hajj_tracking_app/features/groups/presentation/addGroup/widget/scanned_barcode_label.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
-
 class BarcodeScannerWithOverlay extends StatefulWidget {
+  final Function(BarcodeCapture barcodes)? onDetect;
 
-
-  Function(BarcodeCapture barcodes)? onDetect;
-
-  BarcodeScannerWithOverlay({super.key, required this.onDetect});
+  const BarcodeScannerWithOverlay({super.key, required this.onDetect});
 
   @override
-  _BarcodeScannerWithOverlayState createState() =>
-      _BarcodeScannerWithOverlayState();
+  BarcodeScannerWithOverlayState createState() =>
+      BarcodeScannerWithOverlayState();
 }
 
-class _BarcodeScannerWithOverlayState extends State<BarcodeScannerWithOverlay> {
+class BarcodeScannerWithOverlayState extends State<BarcodeScannerWithOverlay> {
   final MobileScannerController controller = MobileScannerController(
     formats: const [BarcodeFormat.qrCode],
   );
@@ -29,41 +26,36 @@ class _BarcodeScannerWithOverlayState extends State<BarcodeScannerWithOverlay> {
       height: 200,
     );
 
-    return
-      Stack(
-        fit: StackFit.expand,
-        children: [
-          MobileScanner(
-              // fit: BoxFit.contain,
-              controller: controller,
-              onDetect: widget.onDetect,
-              // scanWindow: scanWindow,
-              overlayBuilder: (context, constraints) {
-                return Padding(
-                  padding: const EdgeInsets.all(16.0),
-                  child: Align(
-                    alignment: Alignment.bottomCenter,
-                    child: ScannedBarcodeLabel(barcodes: controller.barcodes),
-                  ),
-                );
-              },
-            ),
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        MobileScanner(
+          controller: controller,
+          onDetect: widget.onDetect,
+          overlayBuilder: (context, constraints) {
+            return Padding(
+              padding: const EdgeInsets.all(16.0),
+              child: Align(
+                alignment: Alignment.bottomCenter,
+                child: ScannedBarcodeLabel(barcodes: controller.barcodes),
+              ),
+            );
+          },
+        ),
+        ValueListenableBuilder(
+          valueListenable: controller,
+          builder: (context, value, child) {
+            if (!value.isInitialized ||
+                !value.isRunning ||
+                value.error != null) {
+              return const SizedBox();
+            }
 
-         ValueListenableBuilder(
-              valueListenable: controller,
-              builder: (context, value, child) {
-                if (!value.isInitialized ||
-                    !value.isRunning ||
-                    value.error != null) {
-                  return const SizedBox();
-                }
-
-                return CustomPaint(painter: ScannerOverlay(scanWindow: scanWindow));
-              },
-            ),
-
-        ],
-      );
+            return CustomPaint(painter: ScannerOverlay(scanWindow: scanWindow));
+          },
+        ),
+      ],
+    );
   }
 
   @override

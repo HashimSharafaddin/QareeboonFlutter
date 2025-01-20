@@ -45,21 +45,24 @@ class MapScreenController extends GetxController {
   }
 
 
-
   var currentCameraPos =  CameraPosition(target: LatLng(20.2564917, 42.151455), zoom: 1,).obs;
 
-  var refreshCameraPosition = false.obs;
-  var isTrackingLocationsSuccess = false.obs;
+  var refreshCameraPosition = false.obs; // called when camera should move to currentCameraPos
+  var isTrackingLocationsSuccess = false.obs; // location from server is received or not
   var deleteMembersMarkers = false.obs;
 
   var userInGroup = false.obs;
   var userIsGroupCreator = false.obs;
 
-///////////////////////////////////////////////////////////////////
+
+  var myLocation = LatLng(0, 0).obs;
+  startGettingLocations(){
+    getCurrentLocationsStream();
+  }
 
 
+  // get data periodically
   Timer? _timer;
-
   void getCurrentLocationsStream() { // Fetch location data every 15 seconds
     const fetchInterval = Duration(milliseconds: 30000);
     _timer = Timer.periodic(fetchInterval, (Timer timer) {
@@ -74,34 +77,39 @@ class MapScreenController extends GetxController {
   }
 
 
-  startGettingLocations(){
-    getCurrentLocationsStream();
-  }
 
 ///////////////////////////////////////////////////////////////////////////////
 
-  var myLocation = LatLng(0, 0).obs;
 
 
-  getMyLocation(BuildContext context){
+  getMyLocation(BuildContext context){ // get the current location of user
+
+    // every time check if user inside group or not
     userInGroup.value = preferences.getBool(isUserInGroupPref) ?? false;
     userIsGroupCreator.value = preferences.getBool(isUserGroupCreatorPref) ?? false;
     getUserCurrentLocation(context, true);
   }
 
 
+
+
+  // used periodically and when user clicks gps icon from the map screen
+  // if user click gps icon from the map screen then -> refreshCameraPos = true
   getUserCurrentLocation(BuildContext context, bool refreshCameraPos) async {
+
+    // if refreshCameraPos is true then the camera will move to the user location
 
     userInGroup.value = preferences.getBool(isUserInGroupPref) ?? false;
 
-
-    var currentPosition = await getCurrentLocationPosition(context);
+    var currentPosition = await getCurrentLocationPosition(context); // method that return current location
     if(currentPosition!=null){
       myLocation.value = LatLng(currentPosition.latitude, currentPosition.longitude);
       currentCameraPos.value = CameraPosition(target: myLocation.value,zoom: 18);
       if(refreshCameraPos) refreshCameraPosition.value = true;
 
       placemarkFromCoordinates(currentPosition.latitude, currentPosition.longitude).then((placeMarks) {
+        // this code gets the location description
+
         if (placeMarks.isNotEmpty) {
           var output = '${placeMarks[0].country} , '
               '${placeMarks[0].locality} , '
@@ -110,12 +118,15 @@ class MapScreenController extends GetxController {
               '${placeMarks[0].subAdministrativeArea} , '
               '${placeMarks[0].thoroughfare} , ';
 
+          // check if user has set a manual desc for the location
           output = '$output - ${preferences.getString(manualAddressPref) ?? ''}';
 
           if(userInGroup.value || userIsGroupCreator.value) {
+            // check if user in group before send data to server
             sendCurrentLocation('${currentPosition.latitude},${currentPosition.longitude}', output);
           }
           else {
+            // not in group -> then clear all data from screen
             _clearAllData();
           }
 
@@ -128,7 +139,7 @@ class MapScreenController extends GetxController {
 
 //////////////////////////////////////////////////////////////////////
 
-  var pinPillPosition = 0.obs;
+  var pinPillPosition = 0.obs; // the position for other users data in map
   var selectedMember = Rxn<CurrentLocationModel>();
 
   var membersList = RxList<CurrentLocationModel>();
@@ -140,7 +151,7 @@ class MapScreenController extends GetxController {
     var user = getUser();
     var grop = getGroup();
     var battery = Battery();
-    var batLevel = await battery.batteryLevel;
+    var batLevel = await battery.batteryLevel; // get battery level of user device
 
     isTrackingLocationsSuccess.value = false;
 
@@ -159,27 +170,30 @@ class MapScreenController extends GetxController {
               var point = p0.gatheringPoint;
               var newMsg = p0.newMessages;
 
-              unreadMessages.value = int.tryParse(newMsg) ?? 0;
+              unreadMessages.value = int.tryParse(newMsg) ?? 0; // unread messages sent by others
               currentGroup.value = group;
               membersList.value = currList;
-              createCircle(group);
+              createCircle(group); // create boundries of group
 
-              if(point!=null){
+              if(point!=null){  // there is an active gathering point
                 gatheringPoint.value = point;
                 var latlng = LatLng(double.tryParse(point.latitude!)!, double.tryParse(point.longitude!)!);
                 currentCameraPos.value =  CameraPosition(target: latlng, zoom: 18,);
+                // camera should move to gathering point location
                 refreshCameraPosition.value = true;
-                showGatheringPointNotification(point);
+                showGatheringPointNotification(point); // show notify
               }
               else {
+                // there is no gather point
                 gatheringPoint.value = null;
                 updateGatherPointExistence(isExist: false);
               }
 
-              // checkOutCircleMembers(currList);
+              checkOutCircleMembers(currList); // check if there are members outside the circle
               isTrackingLocationsSuccess.value=true;
             },
             onError: (status) {
+              // error number 5 means that no group with this code
               if(status.ErrNo==5){ deleteExistGroup(); }
               _clearAllData();
 
@@ -191,9 +205,7 @@ class MapScreenController extends GetxController {
 //////////////////////////////////////////////////////////////////////
 
 
-
-  // markers and circle
-
+  // markers and circle creation
 
   Future<Marker> createMyLocationMarker(LatLng item) async {
     BitmapDescriptor coloredIcon = await createMapPinMarker(myLocationMarker);  // Number each marker
@@ -213,6 +225,8 @@ class MapScreenController extends GetxController {
       anchor: const Offset(0.5, 0.5),
     );
   }
+
+
 
   Future<Marker> createMembersMarker(CurrentLocationModel item, int index) async {
     var markerType = item.isOnline?onlineLocationMarker:offlineLocationMarker;
@@ -235,6 +249,7 @@ class MapScreenController extends GetxController {
   }
 
 
+  // create a gather point as green circle
 Future<Marker> createGatherPointMarker(GatheringPointModel item) async {
     BitmapDescriptor icon = await createGatherPointIcon();  // Number each marker
     return Marker(
@@ -252,8 +267,10 @@ Future<Marker> createGatherPointMarker(GatheringPointModel item) async {
 
 
   var circle = const Circle(circleId: CircleId('dottedCircle')).obs;
-   final polyLinesList = <Polyline>[].obs;
+  final polyLinesList = <Polyline>[].obs;
 
+
+  // draw the circle to show it in the screen
   createCircle(CurrentLocationCircleModel model){
      polyLinesList.clear();
     circle.value =  Circle(
@@ -265,8 +282,7 @@ Future<Marker> createGatherPointMarker(GatheringPointModel item) async {
     );
 
 
-////////////////////////////////////
-
+    // Draw the border of the circle
    var polyline = Polyline(
       polylineId: const PolylineId('dottedCircle'),
       color: Colors.black54,
@@ -326,6 +342,9 @@ Future<Marker> createGatherPointMarker(GatheringPointModel item) async {
 
 
   showGatheringPointNotification(GatheringPointModel model){
+
+    // check if the gathering point is newly created and not displayed before
+    // if it is new then show a notification
     var pointIsExist = preferences.getBool(gatherPointExistPref) ?? false;
     if(!pointIsExist && !userIsGroupCreator.value){
       var msgTxt = Strings.gatheringPointIsAdded;
@@ -339,6 +358,7 @@ Future<Marker> createGatherPointMarker(GatheringPointModel item) async {
 
 
 ////////////////////////////////////////////////////////////////////////////////////
+  // delete and exit from group
 
   Future<void> deleteGroup() async {
     var usr = getUser();
@@ -354,13 +374,11 @@ Future<Marker> createGatherPointMarker(GatheringPointModel item) async {
         onSuccess: (p0) {
           deleteExistGroup();
           stopLocationsStream();
-
           userInGroup.value = false;
           userIsGroupCreator.value = false;
           _clearAllData();
         },
         onError: (msg) {
-
           CommonMethods.showMySnackBar(Get.overlayContext!, Text(msg.ErrMsg));
         }
     )
@@ -371,15 +389,11 @@ Future<Marker> createGatherPointMarker(GatheringPointModel item) async {
 
 /////////////////////////////////////////////////////////////////////////////////////////////////
 
-
-  // delete and exit from group
-
   var isDataLoading = false.obs;
   var isDataSuccess = false.obs;
 
 
   Future<void> updateStep(String stepNo) async {
-
     var usr = getUser();
     var grop = getGroup();
 
@@ -399,7 +413,6 @@ Future<Marker> createGatherPointMarker(GatheringPointModel item) async {
           isDataLoading.value = false;
           isDataSuccess.value =true;
           currentGroup.value!.currentStep=stepNo;
-
         },
         onError: (msg) {
           isDataLoading.value = false;
@@ -439,8 +452,8 @@ Future<Marker> createGatherPointMarker(GatheringPointModel item) async {
 
 ///////////////////////////////////////////////////////////////////////////////
 
+  // confirm that all members came to the point
   Future<void>  updateGatherPoint(String pointID) async {
-
     var usr = getUser();
     var grop = getGroup();
 
@@ -451,8 +464,7 @@ Future<Marker> createGatherPointMarker(GatheringPointModel item) async {
         userId: usr.uID.toString(),
         confirmFlag: '1',
         gCode: grop.gCode,
-        gatheringPointId: pointID
-    );
+        gatheringPointId: pointID);
 
     mapRepository.updateGatherPoint(RequestObj(value: request), callBack: ApiCallBack<String>(
         onSuccess: (p0) {
@@ -460,7 +472,6 @@ Future<Marker> createGatherPointMarker(GatheringPointModel item) async {
           isDataSuccess.value =true;
           _clearAllData();
           updateGatherPointExistence(isExist: false);
-
         },
         onError: (msg) {
           isDataLoading.value = false;
@@ -476,9 +487,6 @@ Future<Marker> createGatherPointMarker(GatheringPointModel item) async {
 
 
   _clearAllData(){
-
-    // stopLocationsStream();
-
     deleteMembersMarkers.value=false;
     circle = const Circle(circleId: CircleId('dottedCircle')).obs;
     polyLinesList.clear();

@@ -28,10 +28,6 @@ class GatherPointState extends State<AddGatherPointScreen> {
   final Set<Marker> _markers = {};
   LatLng _lastMapPosition = _center;
 
-  MapType _currentMapType = MapType.normal;
-  String _title = "";
-  String _detail = "";
-
 
 
   @override
@@ -58,7 +54,7 @@ class GatherPointState extends State<AddGatherPointScreen> {
               onMapCreated: _onMapCreated,
               initialCameraPosition: CameraPosition(target: _center, zoom: 1.0),
               markers: _markers,
-              mapType: _currentMapType,
+              mapType: MapType.normal,
               onCameraMove: _onCameraMove,
               onTap: _handleTap,
             ),
@@ -128,8 +124,7 @@ class GatherPointState extends State<AddGatherPointScreen> {
       _markers.add(Marker(
           markerId: MarkerId(_lastMapPosition.toString()),
           position: _lastMapPosition,
-          infoWindow: InfoWindow(title: _title, snippet: _detail),
-          icon: BitmapDescriptor.defaultMarker));
+           icon: BitmapDescriptor.defaultMarker));
     });
   }
 
@@ -139,8 +134,7 @@ class GatherPointState extends State<AddGatherPointScreen> {
       _markers.add(Marker(
         markerId: MarkerId(point.toString()),
         position: point,
-        infoWindow: InfoWindow(title: _title, snippet: _detail),
-        icon: BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueOrange),
+         icon: BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueOrange),
       ));
     });
   }

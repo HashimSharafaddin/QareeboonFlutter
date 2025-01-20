@@ -1,12 +1,9 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
+import 'package:hajj_tracking_app/config/strings.dart';
 import '../../config/colors.dart';
-
 import 'app_texts.dart';
-
-
-
 
 const int enableGps = 1;
 const int enableLocationPermission = 2;
@@ -35,13 +32,13 @@ class EnableLocationDialog extends StatelessWidget {
 
 
 
-            Row(
+             Row(
                 mainAxisAlignment: MainAxisAlignment.start,
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   Icon(Icons.gps_fixed_rounded, size: 25, color: colorPrimary,),
                   SizedBox(width: 5,),
-                  Text(   'location', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),), // Localized title
+                  Text(   Strings.location, style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),), // Localized title
                 ]
             ),
 
@@ -49,7 +46,7 @@ class EnableLocationDialog extends StatelessWidget {
               const SizedBox(height: 30,),
 
               AppText(text:
-              type == enableGps? 'must_enable_gps' : 'must_enable_location_perm' ,
+              type == enableGps? Strings.must_enable_gps : Strings.must_enable_location_perm ,
                 size:  16,), // Localized title
 
               const SizedBox(height: 30,),
@@ -62,7 +59,7 @@ class EnableLocationDialog extends StatelessWidget {
                   InkWell(
                     child: Padding(
                       padding: EdgeInsets.all(10),
-                      child: AppText(text: 'cancel' , size:  14, isBold: true,), // Localized title
+                      child: AppText(text: Strings.cancel , size:  14, isBold: true,), // Localized title
                     ),
                     onTap: () {
                       Navigator.of(context).pop();
@@ -75,7 +72,7 @@ class EnableLocationDialog extends StatelessWidget {
                     child:
                     Padding(
                       padding: EdgeInsets.all(10),
-                      child: AppText(text: 'ok' , size:  14, isBold: true,), ) ,
+                      child: AppText(text: Strings.ok, size:  14, isBold: true,), ) ,
                     onTap: () async {
 
                       if(type==enableGps){

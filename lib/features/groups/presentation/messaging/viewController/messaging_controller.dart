@@ -34,8 +34,6 @@ class MessagingController extends GetxController {
   static int inboxMsg = 0;
   static int sentMsg = 1;
 
-
-
   var isDataLoading = false.obs;
   var isSuccess = false.obs;
 
@@ -52,8 +50,6 @@ class MessagingController extends GetxController {
     var grop = getGroup();
     var usr = getUser();
 
-    // isDataLoading.value= true;
-
     var request = AddGroupRequest(
         gCode: grop.gCode,
         userId: usr.uID.toString()
@@ -65,25 +61,19 @@ class MessagingController extends GetxController {
 
               membersList.clear();
               membersList.addAll(currList);
-
-              // isCreator.value = (p0.groupData!.createdUserID=='${usr.uID}');
-              // isDataLoading.value= false;
             },
             onError: (msg) {
               if(msg.ErrNo==5){ }
               else CommonMethods.showMySnackBar(Get.overlayContext!, Text(msg.ErrMsg));
-              // isDataLoading.value= false;
             })
     );
   }
 
 
-//////////////////////////////////////////////////////////////////////////////////////
 
 
-  RxInt selectedTab = 0.obs;
+  RxInt selectedTab = 0.obs; // inbox or sent
 
-  RxBool isFabVisible = true.obs;
 
   changeMessagesTab(int tab) {
     selectedTab.value = tab;
@@ -108,18 +98,6 @@ class MessagingController extends GetxController {
     );
 
 
-    // membersList.clear();
-    // membersList.addAll(getMembersList());
-    //
-    // allMessagesList.clear();
-    // allMessagesList.addAll(getMsgList());
-    // getFilteredData();
-    // // CommonMethods.showMySnackBar(Get.overlayContext!, Text(msg.ErrMsg));
-    // isDataLoading.value= false;
-    // isSuccess.value= true;
-
-
-    //
     repository.getMessagesList(RequestObj(value: request), callBack: ApiCallBack<MessageListResponse>(
             onSuccess: (p0) {
               var msgList = p0.messagesList!;
@@ -133,8 +111,6 @@ class MessagingController extends GetxController {
             },
             onError: (msg) {
               allMessagesList.clear();
-              // allMessagesList.addAll(getMsgList());
-              // CommonMethods.showMySnackBar(Get.overlayContext!, Text(msg.ErrMsg));
               isDataLoading.value= false;
               isSuccess.value= true;
 
@@ -146,7 +122,7 @@ class MessagingController extends GetxController {
 
   var filteredMessagesList = <MessageModel>[].obs;
 
-  getFilteredData() {
+  getFilteredData() { // get sent or inbox messages
     if (selectedTab.value == inboxMsg) {
       filteredMessagesList.assignAll(allMessagesList.where((element) => element.msgType == 'inbox').toList());
       update();
@@ -185,13 +161,9 @@ class MessagingController extends GetxController {
 
     repository.sendMessage(RequestObj(value: request), callBack: ApiCallBack<String>(
             onSuccess: (p0) {
-
               CommonMethods.showMySnackBar(Get.overlayContext!, Text(p0));
               isMessageSending.value= false;
               sendMessageSuccess.value= true;
-
-              // getMessagesFromServer();
-
             },
             onError: (msg) {
               CommonMethods.showMySnackBar(Get.overlayContext!, Text(msg.ErrMsg));
@@ -218,7 +190,6 @@ class MessagingController extends GetxController {
 
     repository.updateMessage(RequestObj(value: request), callBack: ApiCallBack<String>(
             onSuccess: (p0) {
-
               for(MessageModel model in allMessagesList){
                 if(model.msgID==msgID){
                   model.status='1';
@@ -226,34 +197,12 @@ class MessagingController extends GetxController {
                 }
               }
               getFilteredData();
-
             },
-            onError: (msg) {
-              // CommonMethods.showMySnackBar(Get.overlayContext!, Text(msg.ErrMsg));
-              // isDataLoading.value= false;
-            }
+            onError: (msg) {}
             )
     );
   }
 
-
-
-  List<MessageModel> getMsgList(){
-    return [
-      MessageModel(body: 'message sd;fhaskfhjkajlhflkdhvglksjfbjv  dsjv jk;sdfo k;okv dksdf;; k dsakflkcpoewipouj bsaoifcpo sajcvlsja adoipowipoicfhjadoid hj sjka;v jap;sdo joswjcpoaj bodt', title: 'title', msgID: '1', msgDate: '15/1/2025', isNew: true, msgType: 'sent', status: '0', fromMemberName: 'mohammed', toMemberName: 'ali'),
-      MessageModel(body: 'Some body', title: 'hii', msgID: '2', msgDate: '15/1/2025', isNew: true, msgType: 'inbox', status: '0', fromMemberName: 'Saleh', toMemberName: 'mohammed'),
-      MessageModel(body: 'message', title: 'hello', msgID: '3', msgDate: '13/1/2025', isNew: false, msgType: 'sent', status: '1', fromMemberName: 'mohammed', toMemberName: 'Saleh')
-    ];
-  }
-
-
-  List<CurrentLocationModel> getMembersList(){
-    return [
-      CurrentLocationModel(userID: '1', creatorFlag: '1', memberId: '5', userName: 'Ali'),
-      CurrentLocationModel(userID: '2', creatorFlag: '0',       memberId: '10', userName: 'Saleh'),
-      CurrentLocationModel(userID: '3', creatorFlag: '0',       memberId: '11', userName: 'Ahmed',)
-    ];
-  }
 
 
 }

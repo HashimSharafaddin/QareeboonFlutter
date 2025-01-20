@@ -1,6 +1,5 @@
 import 'package:get/get.dart';
 import 'package:hajj_tracking_app/features/auth/presentation/login/viewController/login_controller.dart';
-import 'package:hajj_tracking_app/features/auth/presentation/profile/viewController/profile_controller.dart';
 import 'package:hajj_tracking_app/features/auth/presentation/register/viewController/register_controller.dart';
 import 'package:hajj_tracking_app/features/groups/data/repository/groups_repository_impl.dart';
 import 'package:hajj_tracking_app/features/groups/presentation/addGroup/viewController/add_group_controller.dart';
@@ -34,7 +33,7 @@ Future<void> init() async {
 
   Get.lazyPut(() => RegisterController(authRepository: Get.find<AuthRepositoryImpl>(), preferences: Get.find()), fenix: true);
   Get.lazyPut(() => LoginController(authRepository: Get.find<AuthRepositoryImpl>(), preferences: Get.find()), fenix: true);
-  Get.lazyPut(() => ProfileController(authRepository: Get.find<AuthRepositoryImpl>(), preferences: Get.find()), fenix: true);
+  // Get.lazyPut(() => ProfileController(authRepository: Get.find<AuthRepositoryImpl>(), preferences: Get.find()), fenix: true);
 
 
   Get.lazyPut(() => MapScreenController(

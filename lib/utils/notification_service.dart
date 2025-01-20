@@ -30,8 +30,7 @@ Future<void> initializeFlutterLocalNotificationsPlugin() async {
 
 
 Future<void> showNotification(RemoteMessage message) async {
-  AndroidNotificationDetails androidPlatformChannelSpecifics =
-      AndroidNotificationDetails(
+  AndroidNotificationDetails androidPlatformChannelSpecifics = AndroidNotificationDetails(
     channel.id, // Use your own channel ID
     channel.name, // Use your own channel ID
     channelDescription: channel.description,

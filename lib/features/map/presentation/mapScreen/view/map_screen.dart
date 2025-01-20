@@ -1,10 +1,8 @@
 import 'dart:async';
-import 'dart:math';
-import 'package:flutter/cupertino.dart';
+ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
-import 'package:flutter_animarker/flutter_map_marker_animation.dart';
-import 'package:flutter_expandable_fab/flutter_expandable_fab.dart';
+ import 'package:flutter_expandable_fab/flutter_expandable_fab.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
@@ -22,8 +20,7 @@ import '../../../../../config/strings.dart';
 import '../../../../../core/representation/hajj_steps_dialog.dart';
 import '../../../../../utils/shared_prefrences_helper.dart';
 import '../../../domain/models/gathering_point.dart';
-import '../widget/dialog_gathering_point_info.dart';
-import '../widget/dialog_manual_loc_desc.dart';
+ import '../widget/dialog_manual_loc_desc.dart';
 
 class MapScreen extends StatefulWidget {
   const MapScreen({super.key});
@@ -67,8 +64,7 @@ class MapScreenState extends State<MapScreen> {
           });
           _mapMarkerSink.add(_markers);
         });
-        // ctrl.getMyLocation(context);
-      }
+       }
     });
 
     ctrl.refreshCameraPosition.listen((p0) async {
@@ -76,8 +72,7 @@ class MapScreenState extends State<MapScreen> {
         GoogleMapController newController = await _mapController.future;
         newController.animateCamera(CameraUpdate.newCameraPosition(ctrl.currentCameraPos.value));
         ctrl.refreshCameraPosition.value = false;
-        // setState(() {});
-      }
+       }
     });
 
     ctrl.isTrackingLocationsSuccess.listen((p0) async { // generate Markers
@@ -94,8 +89,7 @@ class MapScreenState extends State<MapScreen> {
         if(ctrl.gatheringPoint.value!=null){
           createGatherPointMarker(ctrl.gatheringPoint.value!, _mapMarkerSink);
         }
-        // setState(() {});
-      });
+       });
     });
 
     ctrl.myLocation.listen((p0) {
@@ -121,11 +115,10 @@ class MapScreenState extends State<MapScreen> {
                       stream: mapMarkerStream,
                       builder: (context, snapshot) {
                         return
-
-                            GoogleMap(
-                              initialCameraPosition: ctrl.currentCameraPos.value,
-                              mapToolbarEnabled: false,
-                              myLocationEnabled: false,
+                          GoogleMap(
+                            initialCameraPosition: ctrl.currentCameraPos.value,
+                            mapToolbarEnabled: false,
+                            myLocationEnabled: false,
                               myLocationButtonEnabled: false,
                               rotateGesturesEnabled: false,
                               tiltGesturesEnabled: false,
@@ -231,10 +224,7 @@ class MapScreenState extends State<MapScreen> {
                         visible: ctrl.unreadMessages.value>0,
                         child: Container(
                           margin: EdgeInsets.all(10),
-                          decoration: BoxDecoration(
-                              color: Colors.red,
-                              shape: BoxShape.circle
-                          ),
+                          decoration: const BoxDecoration(color: Colors.red, shape: BoxShape.circle),
                           height: 10,
                           width: 10,
                         ))

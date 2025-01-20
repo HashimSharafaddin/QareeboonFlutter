@@ -1,9 +1,8 @@
 class Strings {
-  static String app_name = "app_name";
+  static String app_name = "Qareeboon";
   static String change_language = "change_language";
 
-  static String arabic = "arabic";
-  static String english = "english";
+
 
   static String circleArea = "النطاق الجغرافي";
   static String groupTypeName = "نوع الفريضة";
@@ -65,6 +64,13 @@ class Strings {
 
   static String logOut = "تسجيل الخروج";
   static String outCircle = "خارج النطاق";
+
+
+  static String location = "الموقع";
+  static String must_enable_gps = "يجب تشغيل ال Gps";
+  static String must_enable_location_perm = "يجب منح إذن الوصول للموقع الجغرافي";
+  static String cancel = "إلغاء";
+  static String ok = "حسناً";
 
 
   static String gatheringPointIsAdded = "هناك نقطة تجمع يجب التوجه إليها";

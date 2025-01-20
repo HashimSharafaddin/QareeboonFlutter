@@ -13,13 +13,7 @@ import 'features/splash/presentation/screens/splash_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  // await EasyLocalization.ensureInitialized();
-
   await initializeFlutterLocalNotificationsPlugin();
-
-
-
-
 
   SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
       statusBarColor: Colors.transparent,
@@ -29,20 +23,15 @@ Future<void> main() async {
   SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]);
 
   await di.init();
-  SharedPreferences prefs = await SharedPreferences.getInstance();
-  var isArabic = prefs.getBool('isArabic') ?? true;
   setLocaleIdentifier('ar'); // for GeoCoding
 
-
-
-  runApp(MyApp(isArabic));
+  runApp(MyApp());
 }
 
 
 class MyApp extends StatefulWidget {
-  final bool isArabic;
 
-  const MyApp(this.isArabic, {Key? key}) : super(key: key);
+  const MyApp({Key? key}) : super(key: key);
 
 
   @override
@@ -63,18 +52,6 @@ class MyAppState extends State<MyApp> {
       debugShowCheckedModeBanner: false,
       locale:  const Locale('ar', 'EG'),
       // supportedLocales: context.supportedLocales,
-
-
-      // localizationsDelegates: const [
-      //   AppLocalizations.delegate,
-      //   GlobalMaterialLocalizations.delegate,
-      //   GlobalWidgetsLocalizations.delegate,
-      //   GlobalCupertinoLocalizations.delegate,
-      // ],
-      // supportedLocales: const [
-      //   Locale('en', ''),
-      //   Locale('ar', ''),
-      // ],
       initialRoute: '/',
       unknownRoute: GetPage(name: '/notfound', page: () =>   SplashScreen()),
       getPages: appPages,

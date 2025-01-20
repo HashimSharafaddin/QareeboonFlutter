@@ -66,7 +66,7 @@ class AddGroupController extends GetxController {
 /////////////////////////////////////////////////////////////////////////////////////////
 
 
-  bool isQrScanned = false;
+  var isQrScanned = false.obs;
   var joinedSuccess = false.obs;
 
   onQrScanned(String qrValue) async {
@@ -79,7 +79,7 @@ class AddGroupController extends GetxController {
 
       joinGroup(gId, gCode,  '${currentPosition.latitude},${currentPosition.longitude}');
 
-      isQrScanned = true;
+      isQrScanned.value = true;
 
     }
 
@@ -102,21 +102,20 @@ class AddGroupController extends GetxController {
 
     groupRepository.joinGroup(RequestObj(value: request), callBack: ApiCallBack<GroupDataResponse>(
             onSuccess: (p0) {
-
               saveGroup(p0.groupData!, false);
               hideProgressDialog().then((value) {
                 Get.back();
               });
             },
             onError: (msg) {
-              // isQrScanned = false;
+              // isQrScanned.value = false;
               hideProgressDialog();
 
               if(msg.ErrNo==7){
                  Get.back();
-              } else {
+              }
+              else {
                 CommonMethods.showMySnackBar(Get.overlayContext!, Text(msg.ErrMsg));
-
               }
              }
         )

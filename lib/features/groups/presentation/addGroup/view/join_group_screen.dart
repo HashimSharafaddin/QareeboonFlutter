@@ -1,70 +1,77 @@
 import 'dart:async';
-
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:hajj_tracking_app/features/groups/presentation/addGroup/widget/mobile_scanner_overlay.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import '../../../../../config/strings.dart';
 import '../../../../../core/representation/app_texts.dart';
 import '../viewController/add_group_controller.dart';
-import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
-import 'package:mobile_scanner/mobile_scanner.dart';
 
 class JoinGroupScreen extends StatefulWidget {
   const JoinGroupScreen({super.key});
 
   @override
   JoinGroupScreenState createState() => JoinGroupScreenState();
-
 }
 
-
-class JoinGroupScreenState extends State<JoinGroupScreen> with WidgetsBindingObserver {
-
+class JoinGroupScreenState extends State<JoinGroupScreen>
+    with WidgetsBindingObserver {
   AddGroupController ctrl = Get.find();
 
   final MobileScannerController controller = MobileScannerController();
   StreamSubscription<Object?>? _subscription;
 
-
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    // If the controller is not ready, do not try to start or stop it.
-    // if (!controller.value.hasCameraPermission) {
-    //   return;
-    // }
-
     switch (state) {
       case AppLifecycleState.detached:
       case AppLifecycleState.hidden:
       case AppLifecycleState.paused:
         return;
-      case AppLifecycleState.resumed: // Restart the scanner when the app is resumed.
-      // Don't forget to resume listening to the barcode events.
+      case AppLifecycleState
+            .resumed: // Restart the scanner when the app is resumed.
+        // Don't forget to resume listening to the barcode events.
         _subscription = controller.barcodes.listen(_handleBarcode);
 
         unawaited(controller.start());
-      case AppLifecycleState.inactive: // Stop the scanner when the app is paused.  Also stop the barcode events subscription.
+      case AppLifecycleState
+            .inactive: // Stop the scanner when the app is paused.  Also stop the barcode events subscription.
         unawaited(_subscription?.cancel());
         _subscription = null;
         unawaited(controller.stop());
     }
   }
 
-
-
-
   @override
   void initState() {
-     super.initState();
-     WidgetsBinding.instance.addObserver(this);  // Start listening to lifecycle changes.
-     _subscription = controller.barcodes.listen(_handleBarcode); // Start listening to the barcode events.
-     unawaited(controller.start());// Finally, start the scanner itself.
+    super.initState();
+    WidgetsBinding.instance
+        .addObserver(this); // Start listening to lifecycle changes.
+    _subscription = controller.barcodes
+        .listen(_handleBarcode); // Start listening to the barcode events.
+    unawaited(controller.start()); // Finally, start the scanner itself.
 
+    ctrl.isQrScanned.listen((p0) {
+      if (p0) {
+        WidgetsBinding.instance.removeObserver(this);
+        // Stop listening to the barcode events.
+        unawaited(_subscription?.cancel());
+        _subscription = null;
+      } else {
+        WidgetsBinding.instance
+            .addObserver(this); // Start listening to lifecycle changes.
+        _subscription = controller.barcodes
+            .listen(_handleBarcode); // Start listening to the barcode events.
+        unawaited(controller.start()); // Finally, start the scanner itself.
+      }
+    });
 
+    ctrl.joinedSuccess.listen((p0) {
+      if (p0) {
+        super.dispose();
+        Get.back();
+      }
+    });
   }
 
   @override
@@ -74,76 +81,48 @@ class JoinGroupScreenState extends State<JoinGroupScreen> with WidgetsBindingObs
     // Stop listening to the barcode events.
     unawaited(_subscription?.cancel());
     _subscription = null;
-    // Dispose the widget itself.
-    super.dispose();
-    // Finally, dispose of the controller.
-    await controller.dispose();
+    super.dispose(); // Dispose the widget itself.
+    await controller.dispose(); // Finally, dispose of the controller.
   }
 
   void _handleBarcode(BarcodeCapture capture) {
     if (mounted) {
       final List<Barcode> barcodes = capture.barcodes;
-      if(!ctrl.isQrScanned){
+      if (!ctrl.isQrScanned.value) {
         ctrl.onQrScanned(barcodes[0].rawValue.toString());
       }
     }
   }
 
-
   @override
   Widget build(BuildContext context) {
-    return
-      Scaffold(
-        backgroundColor: Colors.white,
-        appBar: AppBar(
-          title: AppText(text: Strings.joinGroup, size: 24, color: Colors.white),
-          leading: IconButton(
-            color: Colors.white,
-            icon: const Icon(Icons.arrow_back_ios_rounded),
-            onPressed: () {
-              Get.back();
-            },
-          ),
-          flexibleSpace: Container(decoration:  BoxDecoration(color: Colors.black)),
-          elevation: 0,
+    return Scaffold(
+      backgroundColor: Colors.white,
+      appBar: AppBar(
+        title: AppText(text: Strings.joinGroup, size: 24, color: Colors.white),
+        leading: IconButton(
+          color: Colors.white,
+          icon: const Icon(Icons.arrow_back_ios_rounded),
+          onPressed: () {
+            Get.back();
+          },
         ),
-
-
-          body: SafeArea(
-            child:
-            Stack(
-              children: [
-                screenBody(context),
-              ],
-            )
-          ),
-      );
-  }
-
-
-  screenBody(BuildContext context){
-
-    return
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          mainAxisAlignment: MainAxisAlignment.start,
-          children: [
-            // const Padding(padding: EdgeInsets.symmetric(vertical: 20, horizontal: 10),
-            //   child: AppText(text: 'scan the code', size: 14, color: Colors.black)),
-
-          Expanded(
-            child:
-
-            BarcodeScannerWithOverlay(onDetect: _handleBarcode)
-
-            // MobileScanner(
-            //     onDetect: _handleBarcode
-            //     ),
-          )
-
+      ),
+      body: SafeArea(
+          child: Stack(
+        children: [
+          screenBody(context),
         ],
-        );
+      )),
+    );
   }
 
+  screenBody(BuildContext context) {
+    return Column(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        mainAxisAlignment: MainAxisAlignment.start,
+        children: [
+          Expanded(child: BarcodeScannerWithOverlay(onDetect: _handleBarcode))
+        ]);
+  }
 }
-

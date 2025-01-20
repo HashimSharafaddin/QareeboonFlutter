@@ -23,17 +23,16 @@ class MyExpandableFabItem extends StatelessWidget {
     children: [
       FloatingActionButton.small(
         heroTag: 'btnOpenOption$title',
-        // shape: const CircleBorder(side: BorderSide(color: Colors.black,width: 0.5)),
-        elevation: 5,
+         elevation: 5,
         backgroundColor: colorPrimaryDark,
         foregroundColor: Colors.black,
-        child:  icon,
         onPressed: onClick,
+        child:  icon,
       ),
 
       Container(
-          margin: EdgeInsets.only(top: 4),
-          padding: EdgeInsets.all(4),
+          margin: const EdgeInsets.only(top: 4),
+          padding: const EdgeInsets.all(4),
           child: AppText(text: title, size: 12, color: Colors.black, isBold: true,))
     ],
   );

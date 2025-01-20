@@ -1,15 +1,12 @@
 import 'dart:async';
-import 'dart:math';
 import 'package:flutter/material.dart';
- import 'package:get/get.dart';
+import 'package:get/get.dart';
 import 'package:get/get_rx/get_rx.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:hajj_tracking_app/features/map/domain/request/add_gather_point_request.dart';
-import 'package:hajj_tracking_app/features/map/domain/models/current_location.dart';
 import 'package:hajj_tracking_app/features/map/domain/repo/map_repository.dart';
 import 'package:hajj_tracking_app/utils/shared_prefrences_helper.dart';
-import 'package:shared_preferences/shared_preferences.dart';
-import '../../../../../config/app_routes.dart';
+ import '../../../../../config/app_routes.dart';
 import '../../../../../core/data/data_source/network/api_callBack.dart';
 import '../../../../../core/domain/utils/request_obj.dart';
 import '../../../../../utils/common_methods.dart';
@@ -21,42 +18,8 @@ class GatheringPointsController extends GetxController {
 
   GatheringPointsController({required this.mapRepository});
 
-
-
-
-  @override
-  void onReady() {
-    // TODO: implement onReady
-    super.onReady();
-
-
-
-  }
-
-
-  var userInGroup = false.obs;
-  var userIsGroupCreator = false.obs;
-
-  final List<Marker> markers = <Marker>[];
-
-
-  var pinPillPosition = 0.obs;
-  var selectedMember = Rxn<CurrentLocationModel>();
-
-
-///////////////////////////////////////////////////////////////////
-
-
-
-
-
   var isLoading = false.obs;
   var isSuccess = false.obs;
-
-
-
-
-
 
   Future<void> startAddNewPoint(String name, String desc,  String time, LatLng? latLng) async {
 
@@ -87,7 +50,7 @@ class GatheringPointsController extends GetxController {
               isSuccess.value = true;
               updateGatherPointExistence(isExist: true);
 
-              Get.offAndToNamed(routeMapScreen);
+              Get.offAndToNamed(routeMapScreen); // go to map screen after success saving
             },
             onError: (msg) {
               CommonMethods.showMySnackBar(Get.overlayContext!, Text(msg.ErrMsg));

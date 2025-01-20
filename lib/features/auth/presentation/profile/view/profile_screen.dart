@@ -1,14 +1,12 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:hajj_tracking_app/config/colors.dart';
-import 'package:hajj_tracking_app/utils/shared_prefrences_helper.dart';
+ import 'package:hajj_tracking_app/utils/shared_prefrences_helper.dart';
 import '../../../../../config/app_routes.dart';
 import '../../../../../config/strings.dart';
 import '../../../../../core/representation/app_texts.dart';
 import '../../../../../core/representation/custom_input_widget.dart';
 import '../../../../../core/representation/main_button.dart';
-import '../viewController/profile_controller.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -21,7 +19,6 @@ class ProfileScreen extends StatefulWidget {
 
 
 class ProfileScreenState extends State<ProfileScreen> {
-  final ProfileController ctrl = Get.find();
 
   bool isEdit = false;
 
@@ -191,82 +188,6 @@ class ProfileScreenState extends State<ProfileScreen> {
               deleteExistUser();
               Get.offAndToNamed(routeLoginScreen);
             })
-
-
-    // isEdit?
-    // Row(
-    //   children: [
-    //     Flexible(child:
-    //     MainButton(
-    //       color: colorPrimary,
-    //       text: Strings.save,
-    //       onTap: () {
-    //
-    //         if(_formKey.currentState!.validate()){
-    //
-    //         }
-    //
-    //       })
-    //     ),
-    //
-    //
-    //     SizedBox(width: 15,),
-    //
-    //     Flexible(child:
-    //     MainButton(
-    //       color: colorPrimaryDark,
-    //       text: 'الغاء',
-    //       onTap: () {
-    //         setState(() {
-    //           isEdit = false;
-    //         });
-    //         _defineUserDataFields();
-    //
-    //       })
-    //     ),
-    //
-    //
-    //
-    //   ],
-    // )
-    // :
-    // Row(
-    //   children: [
-    //     Flexible(child:
-    //     MainButton(
-    //         color: Colors.red,
-    //         text: Strings.logOut,
-    //         onTap: () {
-    //
-    //           deleteExistUser();
-    //           Get.offAndToNamed(routeLoginScreen);
-    //
-    //
-    //         })
-    //     ),
-    //
-    //
-    //     SizedBox(width: 15,),
-    //
-    //     Flexible(child:
-    //     MainButton(
-    //         color: colorPrimaryDark,
-    //         text: 'تعديل',
-    //         onTap: () {
-    //
-    //           setState(() {
-    //             isEdit = true;
-    //           });
-    //
-    //
-    //         })
-    //     ),
-    //
-    //
-    //
-    //   ],
-    // )
-    //
     );
 
   }

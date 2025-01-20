@@ -12,8 +12,7 @@ class ProgressDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // TODO: implement build
-    return WillPopScope(
+     return WillPopScope(
       onWillPop: () {
         return Future.value(false);
       },
@@ -29,8 +28,7 @@ class ProgressDialog extends StatelessWidget {
 
               Container(
                   width: double.infinity,
-                  // alignment: AlignmentDirectional.center,
-                  margin: EdgeInsets.all(5),
+                   margin: EdgeInsets.all(5),
                   padding: EdgeInsets.all(8),
                   child: AppText(
                     size: 20,
@@ -75,7 +73,5 @@ class ProgressDialog extends StatelessWidget {
     );
   }
 
-  Future<bool> _onWillPop() {
-    return Future.value(false);
-  }
+
 }

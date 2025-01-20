@@ -18,25 +18,18 @@ class GroupInfoController extends GetxController {
   GroupInfoController({required this.groupRepository});
 
 
-  SharedPreferences preferences = Get.find();
-
   @override
   void onReady() {
     super.onReady();
-    isCreator.value = preferences.getBool(isUserGroupCreatorPref) ?? false;
     getGroupInfoFromServer();
   }
 
 
 
-  var isCreator = false.obs;
   var isDataLoading = false.obs;
-
 
   var membersList = RxList<CurrentLocationModel>();
   var groupData = Rxn<GroupDataModel>();
-
-
 
 
   Future<void> getGroupInfoFromServer() async {
@@ -58,8 +51,6 @@ class GroupInfoController extends GetxController {
               var currList = p0.locationsList!;
               groupData.value = p0.groupData;membersList.clear();
               membersList.addAll(currList);
-
-              isCreator.value = (p0.groupData!.createdUserID=='${usr.uID}');
               isDataLoading.value= false;
             },
             onError: (msg) {

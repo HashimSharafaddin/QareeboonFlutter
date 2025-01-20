@@ -1,9 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
-import 'package:get/get.dart';
 import 'package:hajj_tracking_app/features/groups/domain/models/message_model.dart';
-import 'package:hajj_tracking_app/features/map/presentation/gatheringPoints/viewController/gather_point_controller.dart';
 import '../../../../../config/app_dimensions.dart';
 import '../../../../../config/colors.dart';
 import '../../../../../config/strings.dart';
@@ -59,8 +57,6 @@ class MessageDetailsDialogState extends State<MessageDetailsDialog> {
                 children: [
                   const SizedBox(width: 5,),
                    Icon(CupertinoIcons.mail, size: 35, color: colorPrimary,),
-
-                  // Text(Strings.messages, style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),), // Localized title
                   Spacer(),
 
 

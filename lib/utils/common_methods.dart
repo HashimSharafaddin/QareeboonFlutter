@@ -16,32 +16,8 @@ import '../features/groups/domain/models/hajj_steps_model.dart';
 
 
 
-// AppLocalizations? getLocaleText(BuildContext context){
-//   return AppLocalizations.of(context);
-// }
-
-Future<String> getLangId() async {
-  bool isAr = await SharedPreferencesHelper.instance
-      .getShardPreferencesBoolean(isArabic);
-  return isAr ? '1' : "2";
-}
-
-
 
 class CommonMethods {
-  static bool isDirectionRTL(BuildContext context) {
-    return intl.Bidi.isRtlLanguage(Localizations.localeOf(context).languageCode);
-  }
-
-  static TextDirection getDirection(BuildContext context) {
-    return intl.Bidi.isRtlLanguage(Localizations.localeOf(context).languageCode) == true ? TextDirection.rtl : TextDirection.ltr;
-  }
-
-    static Future<String> getLangId() async {
-      bool isAr = await SharedPreferencesHelper.instance.getShardPreferencesBoolean(isArabic);
-      return isAr ? '1' : "2";
-    }
-
 
   static void hideSnackBar(BuildContext context) {
     ScaffoldMessenger.of(context).removeCurrentSnackBar();

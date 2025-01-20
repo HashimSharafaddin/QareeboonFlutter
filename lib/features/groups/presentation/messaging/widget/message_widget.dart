@@ -61,7 +61,7 @@ class MessageWidget extends StatelessWidget {
                         Container(
                           alignment: AlignmentDirectional.topCenter,
                           margin: EdgeInsets.symmetric(horizontal: 10),
-                          // padding:  EdgeInsets.all(10),
+
                           width: 35, height: 35,
                           decoration: BoxDecoration(
                               shape: BoxShape.circle,

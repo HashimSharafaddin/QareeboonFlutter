@@ -93,7 +93,6 @@ class SaveGatherPointDialogState extends State<SaveGatherPointDialog> {
                         action: TextInputAction.next,
                         hintText: 'الوصف',
                         validator: (value) {
-                          if(value==null || value.isEmpty) {return Strings.enterValue;}
                           return null;
                         },
                         onSaved: (newValue) {}),
@@ -139,7 +138,7 @@ class SaveGatherPointDialogState extends State<SaveGatherPointDialog> {
                     ctrl.isLoading.value? const CircularProgressIndicator():
 
                     MainButton(
-                        text: 'حفظ',
+                        text: Strings.save,
                         onTap: () {
                           if(_formKey.currentState!.validate()){
                             ctrl.startAddNewPoint(nameTextCtrl.text, descTextCtrl.text,  timeTextCtrl.text, widget.latLng);
