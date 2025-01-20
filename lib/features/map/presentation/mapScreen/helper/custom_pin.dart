@@ -88,12 +88,6 @@ Future<BitmapDescriptor> createGatherPointIcon() async {
   Paint innerCirclePaint = Paint()..color = Colors.white;
   canvas.drawCircle(Offset(pinWidth / 2, pinHeight / 2), 25, innerCirclePaint);  // the inner circle
 
-  // Draw the label inside the circle
-  TextPainter textPainter = TextPainter(
-    textDirection: TextDirection.ltr,
-    textAlign: TextAlign.center,
-  );
-
 
   final ui.Image markerImage = await pictureRecorder.endRecording().toImage(
     pinWidth.toInt(),
