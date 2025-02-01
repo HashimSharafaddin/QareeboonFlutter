@@ -74,13 +74,13 @@ class AddGroupController extends GetxController {
     String gId = valueMap['gId'];
     String gCode = valueMap['gCode'];
 
-    var currentPosition = await getCurrentLocationPosition(Get.overlayContext!);
-    if(currentPosition!=null){
+    isQrScanned.value = true;
 
-      joinGroup(gId, gCode,  '${currentPosition.latitude},${currentPosition.longitude}');
-
-      isQrScanned.value = true;
-
+    if(gId.isNotEmpty && gCode.isNotEmpty){
+      var currentPosition = await getCurrentLocationPosition(Get.overlayContext!);
+      if(currentPosition!=null){
+        joinGroup(gId, gCode,  '${currentPosition.latitude},${currentPosition.longitude}');
+      }
     }
 
 

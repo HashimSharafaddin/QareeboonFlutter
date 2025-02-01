@@ -47,7 +47,7 @@ class LoginController extends GetxController{
               }
 
               hideProgressDialog().then((value) {
-                Get.offAndToNamed(routeMapScreen);
+                Get.offAllNamed(routeMapScreen);
               });
 
             },

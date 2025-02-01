@@ -7,6 +7,7 @@ import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:hajj_tracking_app/config/app_routes.dart';
+import 'package:hajj_tracking_app/core/representation/confirmation_dialog.dart';
 import 'package:hajj_tracking_app/features/map/domain/models/current_location.dart';
 import 'package:hajj_tracking_app/features/map/presentation/mapScreen/viewController/map_scrn_controller.dart';
 import 'package:hajj_tracking_app/features/map/presentation/mapScreen/widget/dialog_manage_steps.dart';
@@ -105,71 +106,74 @@ class MapScreenState extends State<MapScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Obx(() =>
-        Scaffold(
-            body: SafeArea(
-              top: false,
-              child: Stack(
-                children: [
-                  StreamBuilder<List<Marker>>(
-                      stream: mapMarkerStream,
-                      builder: (context, snapshot) {
-                        return
-                          GoogleMap(
-                            initialCameraPosition: ctrl.currentCameraPos.value,
-                            mapToolbarEnabled: false,
-                            myLocationEnabled: false,
-                              myLocationButtonEnabled: false,
-                              rotateGesturesEnabled: false,
-                              tiltGesturesEnabled: false,
-                              circles: {ctrl.circle.value},
-                              polylines: Set<Polyline>.of(ctrl.polyLinesList.toList()),
-                              zoomControlsEnabled: false,
-                              onMapCreated: _onMapCreated,
-                              onCameraMove: (position) {
-                                ctrl.currentCameraPos.value = position;
-                              },
-                              markers: Set<Marker>.of(snapshot.data ?? []),
-                              onTap: (argument) {
-                                ctrl.pinPillPosition.value = 0;
-                                ctrl.selectedMember.value = null;
+    return WillPopScope(
+      onWillPop: _onWillPop,
+      child: Obx(() =>
+          Scaffold(
+              body: SafeArea(
+                top: false,
+                child: Stack(
+                  children: [
+                    StreamBuilder<List<Marker>>(
+                        stream: mapMarkerStream,
+                        builder: (context, snapshot) {
+                          return
+                            GoogleMap(
+                              initialCameraPosition: ctrl.currentCameraPos.value,
+                              mapToolbarEnabled: false,
+                              myLocationEnabled: false,
+                                myLocationButtonEnabled: false,
+                                rotateGesturesEnabled: false,
+                                tiltGesturesEnabled: false,
+                                circles: {ctrl.circle.value},
+                                polylines: Set<Polyline>.of(ctrl.polyLinesList.toList()),
+                                zoomControlsEnabled: false,
+                                onMapCreated: _onMapCreated,
+                                onCameraMove: (position) {
+                                  ctrl.currentCameraPos.value = position;
                                 },
-                            );
-                      }),
+                                markers: Set<Marker>.of(snapshot.data ?? []),
+                                onTap: (argument) {
+                                  ctrl.pinPillPosition.value = 0;
+                                  ctrl.selectedMember.value = null;
+                                  },
+                              );
+                        }),
 
-                  _mapTopButtons(),
-                  ctrl.selectedMember.value != null ?
-                  MemberInfoWidget(model: ctrl.selectedMember.value!, pinPillPosition: ctrl.pinPillPosition.value.toDouble()) :
-                  Container()
-                ],
+                    _mapTopButtons(),
+                    ctrl.selectedMember.value != null ?
+                    MemberInfoWidget(model: ctrl.selectedMember.value!, pinPillPosition: ctrl.pinPillPosition.value.toDouble()) :
+                    Container()
+                  ],
+                ),
               ),
-            ),
-            floatingActionButtonLocation: ExpandableFab.location,
-            floatingActionButton:
-            ExpandableFab(
-                type: ExpandableFabType.fan,
-                duration: const Duration(milliseconds: 300),
-                pos: ExpandableFabPos.center,
-                distance: 120,
-                fanAngle: 150,
-                key: _expandableFabKey,
-                overlayStyle: ExpandableFabOverlayStyle(
-                blur: 5, color: Colors.grey.withOpacity(0.5)),
-                openButtonBuilder: RotateFloatingActionButtonBuilder(
-                    heroTag: 'btnShowOptions',
-                    child: Image.asset(ProjectAssets.icons.kaabahIcon.path, height: 40, width: 40,),
-                    fabSize: ExpandableFabSize.regular,
-                foregroundColor: Colors.white,
-                backgroundColor: colorPrimary,
-                shape: const CircleBorder()),
-            closeButtonBuilder: DefaultFloatingActionButtonBuilder(
-                heroTag: 'btnCloseOptions',
-                child: const Icon(Icons.close),
-                fabSize: ExpandableFabSize.small,
-                foregroundColor: Colors.white,
-                backgroundColor: colorPrimary,
-                shape: const CircleBorder()),
-            children: getExpandFabChildren())));
+              floatingActionButtonLocation: ExpandableFab.location,
+              floatingActionButton:
+              ExpandableFab(
+                  type: ExpandableFabType.fan,
+                  duration: const Duration(milliseconds: 300),
+                  pos: ExpandableFabPos.center,
+                  distance: 120,
+                  fanAngle: 150,
+                  key: _expandableFabKey,
+                  overlayStyle: ExpandableFabOverlayStyle(
+                  blur: 5, color: Colors.grey.withOpacity(0.5)),
+                  openButtonBuilder: RotateFloatingActionButtonBuilder(
+                      heroTag: 'btnShowOptions',
+                      child: Image.asset(ProjectAssets.icons.kaabahIcon.path, height: 40, width: 40,),
+                      fabSize: ExpandableFabSize.regular,
+                  foregroundColor: Colors.white,
+                  backgroundColor: colorPrimary,
+                  shape: const CircleBorder()),
+              closeButtonBuilder: DefaultFloatingActionButtonBuilder(
+                  heroTag: 'btnCloseOptions',
+                  child: const Icon(Icons.close),
+                  fabSize: ExpandableFabSize.small,
+                  foregroundColor: Colors.white,
+                  backgroundColor: colorPrimary,
+                  shape: const CircleBorder()),
+              children: getExpandFabChildren()))),
+    );
   }
 
   List<Widget> getExpandFabChildren() {
@@ -295,8 +299,21 @@ class MapScreenState extends State<MapScreen> {
           icon: const Icon(Icons.exit_to_app, size: 25, color:colorPrimary),
           onClick: () {
             final state = _expandableFabKey.currentState;
-            if (state != null) {state.toggle();}
-            ctrl.exitGroup();
+            if (state != null) state.toggle();
+
+            showDialog(
+              context: context,
+              barrierDismissible: false,
+              builder: (BuildContext context) {
+                return
+                  ConfirmationDialog(
+                      title: Strings.exitGroup,
+                      message: 'Confirmation ?',
+                      onConfirm: () {
+                        ctrl.exitGroup();
+                      });
+              },
+            );
           }
           ),
 
@@ -308,9 +325,7 @@ class MapScreenState extends State<MapScreen> {
           icon: const Icon(Icons.info_outlined, size: 25, color: colorPrimary),
           onClick: () {
             final state = _expandableFabKey.currentState;
-            if (state != null) {
-              state.toggle();
-            }
+            if (state != null) state.toggle();
             Get.toNamed(routeGroupInfoScreen);
           }),
 
@@ -322,13 +337,21 @@ class MapScreenState extends State<MapScreen> {
           icon: const Icon(Icons.manage_history, size: 25, color: colorPrimary),
           onClick: () {
             final state = _expandableFabKey.currentState;
-            if (state != null) {state.toggle();}
+            if (state != null) state.toggle();
             if(ctrl.currentGroup.value!=null){
               // open manage steps dialog
-              Get.dialog(
-                ManageStepsDialog(groupType: ctrl.currentGroup.value!.groupType ?? '1' ,currentStep: ctrl.currentGroup.value!.currentStep! ??''),
-                transitionCurve: Curves.easeInBack,
+
+              showDialog(
+                context: context,
+                barrierDismissible: false,
+                builder: (BuildContext context) {
+                  return ManageStepsDialog(
+                      groupType: ctrl.currentGroup.value!.groupType ?? '1' ,
+                      currentStep: ctrl.currentGroup.value!.currentStep! ??'');
+                },
               );
+
+
             }
           }) :
       MyExpandableFabItem(
@@ -338,11 +361,14 @@ class MapScreenState extends State<MapScreen> {
             final state = _expandableFabKey.currentState;
             if (state != null) state.toggle();
             if(ctrl.currentGroup.value!=null){
-              Get.dialog(
-                HajjStepsDialog(
-                    groupType: ctrl.currentGroup.value!.groupType!,
-                    currentStep: ctrl.currentGroup.value!.currentStep! ),
-                transitionCurve: Curves.easeInBack,
+              showDialog(
+                context: context,
+                barrierDismissible: false,
+                builder: (BuildContext context) {
+                  return  HajjStepsDialog(
+                      groupType: ctrl.currentGroup.value!.groupType!,
+                      currentStep: ctrl.currentGroup.value!.currentStep! );
+                },
               );
             }
           }),
@@ -358,20 +384,19 @@ class MapScreenState extends State<MapScreen> {
             if (state != null) { state.toggle(); }
             checkAddGatherPointAbility();
           }) :
+
       MyExpandableFabItem(
           title: Strings.specifyLayer,
           icon: Icon(Icons.layers, size: 25, color: colorPrimary),
           onClick: () {
             final state = _expandableFabKey.currentState;
             if (state != null) {state.toggle();}
-            // specify layer
-            showDialog(
+            showDialog( // specify layer
               context: context,
               builder: (BuildContext context) {
                 return ManualLocationDescDialog();
               },
             );
-
 
           }),
 
@@ -380,15 +405,12 @@ class MapScreenState extends State<MapScreen> {
 
   getUserWithoutGroupFabs(){
     return [
-
         MyExpandableFabItem(
             title: Strings.addGroup,
             icon: Icon(Icons.create, size: 25, color: colorPrimary),
             onClick: () {
               final state = _expandableFabKey.currentState;
-              if (state != null) {
-                state.toggle();
-              }
+              if (state != null) state.toggle();
               Get.toNamed(routeAddGroupScreen);
             }),
         MyExpandableFabItem(
@@ -396,16 +418,13 @@ class MapScreenState extends State<MapScreen> {
             icon: Icon(Icons.group_add_outlined, size: 25, color: colorPrimary),
             onClick: () {
               final state = _expandableFabKey.currentState;
-              if (state != null) {
-                state.toggle();
-                Get.toNamed(routeJoinGroupScreen);
-              }
+              if (state != null) state.toggle();
+              Get.toNamed(routeJoinGroupScreen);
+
             }),
       ];
 
   }
-
-
 
 
 
@@ -418,6 +437,24 @@ class MapScreenState extends State<MapScreen> {
     else {
       Get.toNamed(addGatherPointScreen);
     }
+  }
+
+////////////////////////////////////////////////////////////////////////////////////
+
+
+  Future<bool> _onWillPop() {
+    // showDialog(
+    //   context: context,
+    //   barrierDismissible: false,
+    //   builder: (BuildContext context) {
+    //     return
+    //       ConfirmationDialog(title: "exit", message: 'you want to exit ?', onConfirm: () {
+    //         Navigator.canPop(context);
+    //       });
+    //   },
+    // );
+
+    return Future.value(true);
   }
 
 

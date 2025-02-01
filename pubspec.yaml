@@ -23,9 +23,6 @@ dependencies:
   get_it: #for injection
   flutter_svg: 2.0.10+1
 
-  fl_chart: 0.67.0
-  syncfusion_flutter_charts: 25.1.37
-  auto_route: 8.0.3
   flutter_bloc: ^8.1.6
   dio: 4.0.0
   easy_localization: any
@@ -35,7 +32,6 @@ dependencies:
 
   google_maps_flutter: ^2.0.5    #  google_maps_flutter: ^2.1.7
   flutter_polyline_points: any
-  persistent_bottom_nav_bar_v2: any
   shared_preferences:   #^2.0.6
   geolocator: ^9.0.1
   geocoding:
@@ -47,12 +43,8 @@ dependencies:
   firebase_crashlytics:
   flutter_local_notifications:
 
-  url_launcher:
   another_flushbar:
-  animated_visibility:
 
-  image_picker:
-  image_cropper:
   mobile_scanner:
   battery_plus:
   flutter_animarker: ^3.2.0

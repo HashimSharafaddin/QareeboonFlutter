@@ -9,8 +9,7 @@ class BarcodeScannerWithOverlay extends StatefulWidget {
   const BarcodeScannerWithOverlay({super.key, required this.onDetect});
 
   @override
-  BarcodeScannerWithOverlayState createState() =>
-      BarcodeScannerWithOverlayState();
+  BarcodeScannerWithOverlayState createState() => BarcodeScannerWithOverlayState();
 }
 
 class BarcodeScannerWithOverlayState extends State<BarcodeScannerWithOverlay> {

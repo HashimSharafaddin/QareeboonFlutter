@@ -258,7 +258,13 @@ Future<Marker> createGatherPointMarker(GatheringPointModel item) async {
       icon:  icon,
       infoWindow: InfoWindow(title: item.pName ?? ''),
       onTap: () {// show gathering point info
-        Get.dialog(GatheringPointDataDialog(model: item, isCreator: userIsGroupCreator.value,));
+        showDialog(
+          context: Get.overlayContext!,
+          barrierDismissible: false,
+          builder: (BuildContext context) {
+            return GatheringPointDataDialog(model: item, isCreator: userIsGroupCreator.value,);
+          },
+        );
       },
       anchor: const Offset(0.5, 0.5),
     );
@@ -411,8 +417,8 @@ Future<Marker> createGatherPointMarker(GatheringPointModel item) async {
         onSuccess: (p0) {
           saveGroup(p0.groupData!, true);
           isDataLoading.value = false;
-          isDataSuccess.value =true;
           currentGroup.value!.currentStep=stepNo;
+          isDataSuccess.value =true;
         },
         onError: (msg) {
           isDataLoading.value = false;

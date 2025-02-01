@@ -47,14 +47,12 @@ class ProfileScreenState extends State<ProfileScreen> {
   _defineUserDataFields(){
     var user = getUser();
 
-    if(user!=null){
-      uFNameTextCtrl.text = user.firstName ?? '';
-      uLNameTextCtrl.text = user.lastName ?? '';
-      mobileTextCtrl.text = user.mobile ?? '';
-      emailTextCtrl.text = user.email ?? '';
-      ageTextCtrl.text = user.age ?? '';
+    uFNameTextCtrl.text = user.firstName ?? '';
+    uLNameTextCtrl.text = user.lastName ?? '';
+    mobileTextCtrl.text = user.mobile ?? '';
+    emailTextCtrl.text = user.email ?? '';
+    ageTextCtrl.text = user.age ?? '';
     }
-  }
 
 
   @override
@@ -96,11 +94,9 @@ class ProfileScreenState extends State<ProfileScreen> {
                           CustomInputWidget(
                               kController: uFNameTextCtrl,
                               topLabel: Strings.fName,
-                              isEditable: isEdit,
+                              isEditable: false,
                               validator: (value) {
-                                if (value == null ||
-                                    value.isEmpty)
-                                  return  Strings.enterValue;
+                                if (value == null || value.isEmpty) return  Strings.enterValue;
                                 return null;
                               },
                               onSaved: (newValue) {}),
@@ -110,11 +106,9 @@ class ProfileScreenState extends State<ProfileScreen> {
                           CustomInputWidget(
                               kController: uLNameTextCtrl,
                               topLabel: Strings.lName,
-                              isEditable: isEdit,
+                              isEditable: false,
                               validator: (value) {
-                                if (value == null ||
-                                    value.isEmpty)
-                                  return  Strings.enterValue;
+                                if (value == null || value.isEmpty) return  Strings.enterValue;
                                 return null;
                               },
                               onSaved: (newValue) {}),
@@ -124,10 +118,9 @@ class ProfileScreenState extends State<ProfileScreen> {
                           CustomInputWidget(
                               kController: mobileTextCtrl,
                               topLabel: Strings.mobile,
-                              isEditable: isEdit,
+                              isEditable: false,
                               validator: (value) {
-                                if (value == null || value.isEmpty)
-                                  return  Strings.enterValue;
+                                if (value == null || value.isEmpty) return  Strings.enterValue;
                                 return null;
                               },
                               keyboardType: TextInputType.number,
@@ -139,10 +132,9 @@ class ProfileScreenState extends State<ProfileScreen> {
                           CustomInputWidget(
                               kController: emailTextCtrl,
                               topLabel: Strings.email,
-                              isEditable: isEdit,
+                              isEditable: false,
                               validator: (value) {
-                                if (value == null || value.isEmpty)
-                                  return  Strings.enterValue;
+                                if (value == null || value.isEmpty) return  Strings.enterValue;
                                 return null;
                               },
                               keyboardType: TextInputType.number,
@@ -153,7 +145,7 @@ class ProfileScreenState extends State<ProfileScreen> {
                           CustomInputWidget(
                               kController: ageTextCtrl,
                               topLabel: Strings.age,
-                              isEditable: isEdit,
+                              isEditable: false,
                               validator: (value) {
                                 if (value == null || value.isEmpty)
                                   return  Strings.enterValue;
@@ -186,7 +178,8 @@ class ProfileScreenState extends State<ProfileScreen> {
             text: Strings.logOut,
             onTap: () {
               deleteExistUser();
-              Get.offAndToNamed(routeLoginScreen);
+              deleteExistGroup();
+              Get.offAllNamed(routeLoginScreen);
             })
     );
 

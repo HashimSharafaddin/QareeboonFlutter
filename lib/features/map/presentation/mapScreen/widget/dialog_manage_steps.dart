@@ -29,12 +29,19 @@ class ManageStepsDialogState extends State<ManageStepsDialog> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       ctrl.isDataSuccess.listen((p0) {
-        if (p0&& Navigator.canPop(context)) {
+        if (p0 && mounted && Navigator.canPop(context)) {
           Navigator.pop(context);
         }
       });
     });
+  }
 
+  @override
+  void dispose() {
+    // TODO: implement dispose
+    super.dispose();
+    // ctrl.dispose();
+    // Get.delete()
   }
 
 

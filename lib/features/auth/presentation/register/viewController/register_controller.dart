@@ -47,7 +47,8 @@ class RegisterController extends GetxController{
             onSuccess: (p0) {
               saveUser(p0.userData!);
               hideProgressDialog().then((value) {
-                Get.offAndToNamed(routeMapScreen);
+                Get.offAllNamed(routeMapScreen);
+                // Get.offAndToNamed(routeMapScreen);
               });
             },
             onError: (msg) {

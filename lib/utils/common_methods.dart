@@ -41,7 +41,7 @@ class CommonMethods {
     final scaffold = ScaffoldMessenger.of(context);
     scaffold.showSnackBar(
       SnackBar(
-        behavior: SnackBarBehavior.floating,
+        behavior: SnackBarBehavior.fixed,
         shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(10))),
         duration: const Duration(seconds: 3),
         dismissDirection: DismissDirection.horizontal,

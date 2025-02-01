@@ -20,9 +20,10 @@ class SplashScreen extends StatelessWidget {
     var isUserLoggedIn = prefs.getBool(isUserLoggedInPref) ?? false;
     Timer(const Duration(seconds: 1), () {
       if (isUserLoggedIn) {
-        Get.offAndToNamed(routeMapScreen);
-      } else {
-        Get.offAndToNamed(routeLoginScreen);
+        Get.offAllNamed(routeMapScreen);
+      }
+      else {
+        Get.offAllNamed(routeLoginScreen);
       }
     });
 

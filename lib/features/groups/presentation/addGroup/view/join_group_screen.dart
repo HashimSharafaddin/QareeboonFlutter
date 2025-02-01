@@ -45,23 +45,18 @@ class JoinGroupScreenState extends State<JoinGroupScreen>
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance
-        .addObserver(this); // Start listening to lifecycle changes.
-    _subscription = controller.barcodes
-        .listen(_handleBarcode); // Start listening to the barcode events.
+    WidgetsBinding.instance.addObserver(this); // Start listening to lifecycle changes.
+    _subscription = controller.barcodes.listen(_handleBarcode); // Start listening to the barcode events.
     unawaited(controller.start()); // Finally, start the scanner itself.
 
     ctrl.isQrScanned.listen((p0) {
       if (p0) {
-        WidgetsBinding.instance.removeObserver(this);
-        // Stop listening to the barcode events.
+        WidgetsBinding.instance.removeObserver(this); // Stop listening to the barcode events.
         unawaited(_subscription?.cancel());
         _subscription = null;
       } else {
-        WidgetsBinding.instance
-            .addObserver(this); // Start listening to lifecycle changes.
-        _subscription = controller.barcodes
-            .listen(_handleBarcode); // Start listening to the barcode events.
+        WidgetsBinding.instance.addObserver(this); // Start listening to lifecycle changes.
+        _subscription = controller.barcodes.listen(_handleBarcode); // Start listening to the barcode events.
         unawaited(controller.start()); // Finally, start the scanner itself.
       }
     });
