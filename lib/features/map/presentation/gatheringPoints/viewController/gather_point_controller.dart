@@ -62,42 +62,4 @@ class GatheringPointsController extends GetxController {
   }
 
 
-
-
-
-// Future<void> exitGroup() async {
-  //
-  //   var usr = getUser();
-  //   var grop = getGroup();
-  //
-  //   // openProgressDialog('Save');
-  //   var request = AddGroupRequest(
-  //       userId: usr.uID.toString(),
-  //       gId: grop.gId,
-  //       gCode: grop.gCode,
-  //   );
-  //
-  //   groupRepository.exitGroup(RequestObj(value: request), callBack: ApiCallBack<String>(
-  //       onSuccess: (p0) {
-  //
-  //         // saveGroup(p0.groupData!, false);
-  //         // hideProgressDialog().then((value) {
-  //         //   Get.offAndToNamed(routeMapScreen);
-  //         // });
-  //
-  //         deleteGroup();
-  //         CommonMethods.showMySnackBar(Get.overlayContext!, Text(p0));
-  //
-  //       },
-  //       onError: (msg) {
-  //         // isQrScanned = false;
-  //         // hideProgressDialog();
-  //         CommonMethods.showMySnackBar(Get.overlayContext!, Text(msg.ErrMsg));
-  //       }
-  //   )
-  //   );
-  // }
-
-
-
 }

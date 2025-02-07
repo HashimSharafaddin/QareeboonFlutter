@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:hajj_tracking_app/config/app_dimensions.dart';
 import 'package:hajj_tracking_app/features/groups/presentation/addGroup/widget/scanned_barcode_label.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
@@ -21,8 +22,8 @@ class BarcodeScannerWithOverlayState extends State<BarcodeScannerWithOverlay> {
   Widget build(BuildContext context) {
     final scanWindow = Rect.fromCenter(
       center: MediaQuery.sizeOf(context).center(Offset.zero),
-      width: 200,
-      height: 200,
+      width: AppDimensions.getWidth(context, 80),
+      height: AppDimensions.getWidth(context, 80),
     );
 
     return Stack(

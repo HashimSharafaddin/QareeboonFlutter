@@ -25,13 +25,13 @@ class CommonMethods {
 
   static void showMySnackBar(BuildContext context, Text text) {
 
-    if(Platform.isAndroid){
-      showCustomSnackBar(context, text);
-    }
+    // if(Platform.isAndroid){
+    //   showCustomSnackBar(context, text);
+    // }
 
-    else if(Platform.isIOS){
+    // else if(Platform.isIOS){
       showCustomFluchbar(context, text.data!);
-    }
+    // }
 
   }
 
@@ -88,10 +88,7 @@ Future<Position?> getCurrentLocationPosition(BuildContext context) async {
     return null;
   } // Request permission to get the user's location
 
-  // permission = await Geolocator.checkPermission();
   if (permission == LocationPermission.denied || permission == LocationPermission.deniedForever) {
-
-
     showDialog(
       context: Get.overlayContext!,
       barrierDismissible: false,

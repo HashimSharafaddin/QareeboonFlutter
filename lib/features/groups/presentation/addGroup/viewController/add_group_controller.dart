@@ -16,29 +16,26 @@ import '../../../domain/repo/groups_repository.dart';
 
 class AddGroupController extends GetxController {
 
-
-  SharedPreferences preferences;
   GroupsRepository groupRepository;
-
-  AddGroupController({
-    required this.groupRepository,
-    required this.preferences});
-
+  AddGroupController({required this.groupRepository});
 
 
 
   Future<void> startAddNewGroup(String name, String desc, String circleArea, String groupType) async {
+    openProgressDialog(Strings.addGroup);
      var currentPosition = await getCurrentLocationPosition(Get.overlayContext!);
-    if(currentPosition!=null){
+     if(currentPosition!=null){
       addNewGroup(name, desc,  '${currentPosition.latitude},${currentPosition.longitude}',circleArea, groupType);
     }
+     else {
+       hideProgressDialog();
+     }
 
   }
 
 
   Future<void> addNewGroup(String name, String desc,  String latLong, String circleArea, String groupType) async {
     var usr = getUser();
-    openProgressDialog(Strings.addGroup);
     var request = AddGroupRequest(
       userId: usr.uID.toString(),
       gName: name,
@@ -46,13 +43,13 @@ class AddGroupController extends GetxController {
       circleArea: circleArea,
       latLong: latLong,
       groupType: groupType,
-      currentStep: '1'
-    );
+      currentStep: '1');
+
     groupRepository.addNewGroup(RequestObj(value: request), callBack: ApiCallBack<GroupDataResponse>(
             onSuccess: (p0) {
               saveGroup(p0.groupData!, true);
               hideProgressDialog().then((value) {
-                Get.offAndToNamed(routeMapScreen);
+                Get.back(result: true);
               });
            },
             onError: (msg) {
@@ -67,7 +64,7 @@ class AddGroupController extends GetxController {
 
 
   var isQrScanned = false.obs;
-  var joinedSuccess = false.obs;
+
 
   onQrScanned(String qrValue) async {
     Map valueMap = json.decode(qrValue);
@@ -104,15 +101,13 @@ class AddGroupController extends GetxController {
             onSuccess: (p0) {
               saveGroup(p0.groupData!, false);
               hideProgressDialog().then((value) {
-                Get.back();
+                Get.back(result: true);
               });
             },
             onError: (msg) {
-              // isQrScanned.value = false;
               hideProgressDialog();
-
               if(msg.ErrNo==7){
-                 Get.back();
+                 Get.back(result: false);
               }
               else {
                 CommonMethods.showMySnackBar(Get.overlayContext!, Text(msg.ErrMsg));

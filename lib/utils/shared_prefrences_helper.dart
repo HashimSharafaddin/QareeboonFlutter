@@ -4,9 +4,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../features/auth/domain/models/user.dart';
 
-const String userToken = 'userToken';
-const String firebaseToken = 'firebaseToken';
-const String isArabic = 'isArabic';
 
 
 const String isUserLoggedInPref = 'isUserLoggedInPref';
@@ -33,7 +30,6 @@ const String grpTypeNamePref = 'grpTypePref';
 
 
 const String gatherPointExistPref = 'gatherPointExistPref';
-
 
 const String manualAddressPref = 'manualAddressPref';
 

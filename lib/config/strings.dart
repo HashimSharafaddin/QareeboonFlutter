@@ -4,7 +4,7 @@ class Strings {
 
 
 
-  static String circleArea = "النطاق الجغرافي";
+  static String circleArea = "النطاق الجغرافي بالمتر";
   static String groupTypeName = "نوع الفريضة";
   static String currentStep = "المنسك الحالي";
   static String nextStep = "المنسك التالي";
@@ -26,6 +26,7 @@ class Strings {
   static String gatheringPoint = 'نقطة تجمع';
   static String manageSteps = 'إدارة المناسك';
   static String specifyLayer = 'تحديد الطابق';
+  static String layer = 'الطابق';
   static String sendMessage = 'إرسال رسالة';
 
   static String enterValue = "ادخل قيمة";
@@ -71,8 +72,10 @@ class Strings {
   static String must_enable_location_perm = "يجب منح إذن الوصول للموقع الجغرافي";
   static String cancel = "إلغاء";
   static String ok = "حسناً";
+  static String confirmation = "تأكيد ؟";
 
 
   static String gatheringPointIsAdded = "هناك نقطة تجمع يجب التوجه إليها";
+  static String exit = "خروج";
 
 }

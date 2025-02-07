@@ -38,7 +38,7 @@ class GatheringPointDataDialogState extends State<GatheringPointDataDialog> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       ctrl.isDataSuccess.listen((p0) {
-        if (p0) {
+        if (p0 && mounted) {
           Navigator.pop(context);
         }
       });
@@ -60,7 +60,8 @@ class GatheringPointDataDialogState extends State<GatheringPointDataDialog> {
         padding: EdgeInsets.all(10),
         child: Column(
           mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Container(
               width: double.infinity,

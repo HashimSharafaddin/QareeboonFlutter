@@ -61,12 +61,7 @@ class JoinGroupScreenState extends State<JoinGroupScreen>
       }
     });
 
-    ctrl.joinedSuccess.listen((p0) {
-      if (p0) {
-        super.dispose();
-        Get.back();
-      }
-    });
+
   }
 
   @override

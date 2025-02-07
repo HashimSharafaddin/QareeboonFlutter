@@ -45,7 +45,7 @@ Future<void> init() async {
 
   Get.lazyPut(() => MessagingController(repository: Get.find<GroupsRepositoryImpl>()), fenix: true);
 
-  Get.lazyPut(() => AddGroupController(groupRepository: Get.find<GroupsRepositoryImpl>(), preferences: Get.find()), fenix: true);
+  Get.lazyPut(() => AddGroupController(groupRepository: Get.find<GroupsRepositoryImpl>()), fenix: true);
   Get.lazyPut(() => GroupInfoController(groupRepository: Get.find<GroupsRepositoryImpl>()), fenix: true);
 
 }

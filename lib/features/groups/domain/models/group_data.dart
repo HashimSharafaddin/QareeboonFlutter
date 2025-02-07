@@ -38,7 +38,7 @@ class GroupDataModel {
     return GroupDataModel(
       gId: json["gId"],
       gCode: json["gCode"],
-      circleArea: json["circleArea"] ,
+      circleArea: json["circleArea"] ?? '50',
       createdUserID: json["createdUserID"] ?? "",
       gName:  json["gName"] ?? "",
       gDesc: json["gDesc"] ?? "",

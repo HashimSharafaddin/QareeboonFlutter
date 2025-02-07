@@ -1,6 +1,7 @@
 import 'dart:async';
  import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
  import 'package:flutter_expandable_fab/flutter_expandable_fab.dart';
 import 'package:get/get.dart';
@@ -18,7 +19,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../../../../config/colors.dart';
 import '../../../../../config/gen/assets.gen.dart';
 import '../../../../../config/strings.dart';
+import '../../../../../core/representation/app_texts.dart';
 import '../../../../../core/representation/hajj_steps_dialog.dart';
+import '../../../../../core/representation/main_button.dart';
 import '../../../../../utils/shared_prefrences_helper.dart';
 import '../../../domain/models/gathering_point.dart';
  import '../widget/dialog_manual_loc_desc.dart';
@@ -291,7 +294,22 @@ class MapScreenState extends State<MapScreen> {
           onClick: () {
             final state = _expandableFabKey.currentState;
             if (state != null) {state.toggle();}
-            ctrl.deleteGroup();
+
+
+            showDialog(
+              context: context,
+              barrierDismissible: false,
+              builder: (BuildContext context) {
+                return
+                  ConfirmationDialog(
+                      title: Strings.deleteGroup,
+                      message: Strings.confirmation,
+                      onConfirm: () {
+                        ctrl.deleteGroup();
+                      });
+              },
+            );
+
           }) :
           // not creator
       MyExpandableFabItem(
@@ -308,7 +326,7 @@ class MapScreenState extends State<MapScreen> {
                 return
                   ConfirmationDialog(
                       title: Strings.exitGroup,
-                      message: 'Confirmation ?',
+                      message: Strings.confirmation,
                       onConfirm: () {
                         ctrl.exitGroup();
                       });
@@ -340,7 +358,6 @@ class MapScreenState extends State<MapScreen> {
             if (state != null) state.toggle();
             if(ctrl.currentGroup.value!=null){
               // open manage steps dialog
-
               showDialog(
                 context: context,
                 barrierDismissible: false,
@@ -387,7 +404,7 @@ class MapScreenState extends State<MapScreen> {
 
       MyExpandableFabItem(
           title: Strings.specifyLayer,
-          icon: Icon(Icons.layers, size: 25, color: colorPrimary),
+          icon: const Icon(Icons.layers, size: 25, color: colorPrimary),
           onClick: () {
             final state = _expandableFabKey.currentState;
             if (state != null) {state.toggle();}
@@ -407,19 +424,26 @@ class MapScreenState extends State<MapScreen> {
     return [
         MyExpandableFabItem(
             title: Strings.addGroup,
-            icon: Icon(Icons.create, size: 25, color: colorPrimary),
-            onClick: () {
+            icon: const Icon(Icons.create, size: 25, color: colorPrimary),
+            onClick: () async {
               final state = _expandableFabKey.currentState;
               if (state != null) state.toggle();
-              Get.toNamed(routeAddGroupScreen);
+              var result = await Get.toNamed(routeAddGroupScreen);
+              if (result) {
+                ctrl.getMyLocation(context);
+              }
+
             }),
         MyExpandableFabItem(
             title: Strings.joinGroup,
-            icon: Icon(Icons.group_add_outlined, size: 25, color: colorPrimary),
-            onClick: () {
+            icon: const Icon(Icons.group_add_outlined, size: 25, color: colorPrimary),
+            onClick: () async {
               final state = _expandableFabKey.currentState;
               if (state != null) state.toggle();
-              Get.toNamed(routeJoinGroupScreen);
+              var result = await Get.toNamed(routeJoinGroupScreen);
+              if (result) {
+                ctrl.getMyLocation(context);
+              }
 
             }),
       ];
@@ -442,20 +466,80 @@ class MapScreenState extends State<MapScreen> {
 ////////////////////////////////////////////////////////////////////////////////////
 
 
-  Future<bool> _onWillPop() {
-    // showDialog(
-    //   context: context,
-    //   barrierDismissible: false,
-    //   builder: (BuildContext context) {
-    //     return
-    //       ConfirmationDialog(title: "exit", message: 'you want to exit ?', onConfirm: () {
-    //         Navigator.canPop(context);
-    //       });
-    //   },
-    // );
 
-    return Future.value(true);
+
+  Future<bool> _onWillPop() {
+    showDialog<bool>(
+      context: context,
+      barrierDismissible: false,
+      builder: (BuildContext context) {
+        return
+          Dialog(
+              insetPadding: const EdgeInsets.symmetric(horizontal: 25.0, vertical: 30.0),
+              child:
+              Padding(padding: EdgeInsets.all(15),
+                child:
+                Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+
+                    Text(  Strings.exit, style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),), // Localized title
+
+                    const SizedBox(height: 30,),
+
+                    AppText(text: Strings.confirmation , size:  16,), // Localized title
+                    const SizedBox(height: 30,),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+
+                        Flexible(
+                          child: MainButton(
+                            text: Strings.cancel,
+                            color: backgroundGray,
+                            textColor: colorPrimary,
+                            onTap: () {
+                              Navigator.of(context).pop<bool>(false);
+                            },
+                          ),
+                        ),
+
+
+                        const SizedBox(width: 15,),
+
+                        Flexible(
+                          child: MainButton(
+                            text: Strings.ok,
+                            onTap: () {
+                              Navigator.of(context).pop<bool>(true);
+
+                            },),
+                        )
+
+                      ],
+                    ),
+
+                    SizedBox(height: 5,)
+                  ],
+                ),
+
+              )
+          );
+      },
+    ).then((value) {
+      if(value==true) SystemNavigator.pop();
+
+    });
+
+    return Future.value(false);
+
+
+
   }
+
+
 
 
 }

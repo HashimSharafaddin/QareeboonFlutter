@@ -5,6 +5,7 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 
 import 'package:geocoding/geocoding.dart';
+import 'package:geolocator/geolocator.dart';
  import 'package:get/get.dart';
 import 'package:get/get_rx/get_rx.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
@@ -22,6 +23,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../../../../config/strings.dart';
 import '../../../../../core/data/data_source/network/api_callBack.dart';
 import '../../../../../core/domain/utils/request_obj.dart';
+import '../../../../../core/representation/progress_dialog.dart';
 import '../../../../../utils/common_methods.dart';
 import '../../../../groups/domain/request/add_group_request.dart';
 import '../../../../groups/domain/response/group_response.dart';
@@ -55,7 +57,7 @@ class MapScreenController extends GetxController {
   var userIsGroupCreator = false.obs;
 
 
-  var myLocation = LatLng(0, 0).obs;
+  var myLocation = const LatLng(0, 0).obs;
   startGettingLocations(){
     getCurrentLocationsStream();
   }
@@ -83,7 +85,6 @@ class MapScreenController extends GetxController {
 
 
   getMyLocation(BuildContext context){ // get the current location of user
-
     // every time check if user inside group or not
     userInGroup.value = preferences.getBool(isUserInGroupPref) ?? false;
     userIsGroupCreator.value = preferences.getBool(isUserGroupCreatorPref) ?? false;
@@ -104,37 +105,71 @@ class MapScreenController extends GetxController {
     var currentPosition = await getCurrentLocationPosition(context); // method that return current location
     if(currentPosition!=null){
       myLocation.value = LatLng(currentPosition.latitude, currentPosition.longitude);
+
       currentCameraPos.value = CameraPosition(target: myLocation.value,zoom: 18);
       if(refreshCameraPos) refreshCameraPosition.value = true;
 
+
+
       placemarkFromCoordinates(currentPosition.latitude, currentPosition.longitude).then((placeMarks) {
         // this code gets the location description
+        var output = generateLocationDescription(placeMarks);
 
-        if (placeMarks.isNotEmpty) {
-          var output = '${placeMarks[0].country} , '
-              '${placeMarks[0].locality} , '
-              '${placeMarks[0].administrativeArea} , '
-              '${placeMarks[0].subLocality} , '
-              '${placeMarks[0].subAdministrativeArea} , '
-              '${placeMarks[0].thoroughfare} , ';
 
-          // check if user has set a manual desc for the location
-          output = '$output - ${preferences.getString(manualAddressPref) ?? ''}';
+        var manualDesc = preferences.getString(manualAddressPref) ?? '';
+        manualDesc = manualDesc.isEmpty ? '' : '- $manualDesc';
 
-          if(userInGroup.value || userIsGroupCreator.value) {
-            // check if user in group before send data to server
-            sendCurrentLocation('${currentPosition.latitude},${currentPosition.longitude}', output);
-          }
-          else {
-            // not in group -> then clear all data from screen
-            _clearAllData();
-          }
+        var layer = calculateLocationElevation(currentPosition);
+        layer = layer.isEmpty ? '' : ' (${Strings.layer} $layer) ';
 
+
+        // check if user has set a manual desc for the location
+        output = '$output $manualDesc  $layer';
+
+        if(userInGroup.value || userIsGroupCreator.value) {
+          // check if user in group before send data to server
+          sendCurrentLocation('${currentPosition.latitude},${currentPosition.longitude}', output);
         }
+        else {
+            // not in group -> then clear all data from screen
+            // _clearAllData();
+        }
+
       });
     }
   }
 
+
+
+
+  String generateLocationDescription(List<Placemark> placeMarks){
+    var locDesc = '';
+    if(placeMarks.isNotEmpty){
+      locDesc =  '${placeMarks[0].country} , '
+          '${placeMarks[0].locality} , '
+          '${placeMarks[0].administrativeArea} , '
+          '${placeMarks[0].subLocality} , '
+          '${placeMarks[0].subAdministrativeArea} , '
+          '${placeMarks[0].thoroughfare} , ';
+    }
+    return locDesc;
+  }
+
+
+  String calculateLocationElevation(Position locPosition){
+    // The elevation of Mecca city is 277 meters (909 feet) above sea level.
+    // Sana'a city is around 2,200 meters (7,200 feet)
+
+    var  meccaElevation = 277;
+    var  layerHeight = 10;
+    var  currentLayer = 0;
+    if(locPosition.altitude >= meccaElevation){
+      currentLayer = ((locPosition.altitude  - meccaElevation) / layerHeight).floor() + 1;
+    }
+
+
+    return currentLayer.toString();
+  }
 
 
 //////////////////////////////////////////////////////////////////////
@@ -177,14 +212,13 @@ class MapScreenController extends GetxController {
 
               if(point!=null){  // there is an active gathering point
                 gatheringPoint.value = point;
-                var latlng = LatLng(double.tryParse(point.latitude!)!, double.tryParse(point.longitude!)!);
-                currentCameraPos.value =  CameraPosition(target: latlng, zoom: 18,);
+                var latLng = LatLng(double.tryParse(point.latitude!)!, double.tryParse(point.longitude!)!);
+                currentCameraPos.value =  CameraPosition(target: latLng, zoom: 18,);
                 // camera should move to gathering point location
                 refreshCameraPosition.value = true;
                 showGatheringPointNotification(point); // show notify
               }
-              else {
-                // there is no gather point
+              else { // there is no gather point
                 gatheringPoint.value = null;
                 updateGatherPointExistence(isExist: false);
               }
@@ -193,10 +227,8 @@ class MapScreenController extends GetxController {
               isTrackingLocationsSuccess.value=true;
             },
             onError: (status) {
-              // error number 5 means that no group with this code
               if(status.ErrNo==5){ deleteExistGroup(); }
               _clearAllData();
-
             })
     );
   }
@@ -376,6 +408,9 @@ Future<Marker> createGatherPointMarker(GatheringPointModel item) async {
         gCode: grop.gCode,
     );
 
+    openProgressDialog(Strings.deleteGroup);
+
+
     groupRepository.deleteGroup(RequestObj(value: request), callBack: ApiCallBack<String>(
         onSuccess: (p0) {
           deleteExistGroup();
@@ -383,8 +418,11 @@ Future<Marker> createGatherPointMarker(GatheringPointModel item) async {
           userInGroup.value = false;
           userIsGroupCreator.value = false;
           _clearAllData();
+
+          hideProgressDialog();
         },
         onError: (msg) {
+          hideProgressDialog();
           CommonMethods.showMySnackBar(Get.overlayContext!, Text(msg.ErrMsg));
         }
     )
@@ -415,10 +453,11 @@ Future<Marker> createGatherPointMarker(GatheringPointModel item) async {
 
     groupRepository.editGroup(RequestObj(value: request), callBack: ApiCallBack<GroupDataResponse>(
         onSuccess: (p0) {
+          isDataSuccess.value =true;
+
           saveGroup(p0.groupData!, true);
           isDataLoading.value = false;
           currentGroup.value!.currentStep=stepNo;
-          isDataSuccess.value =true;
         },
         onError: (msg) {
           isDataLoading.value = false;
@@ -434,20 +473,23 @@ Future<Marker> createGatherPointMarker(GatheringPointModel item) async {
     var usr = getUser();
     var grop = getGroup();
 
-    var request = AddGroupRequest(
-      userId: usr.uID.toString(),
-      gId: grop.gId,
-      gCode: grop.gCode,
-    );
+    var request = AddGroupRequest(userId: usr.uID.toString(), gId: grop.gId, gCode: grop.gCode);
+
+    openProgressDialog(Strings.exitGroup);
 
     groupRepository.exitGroup(RequestObj(value: request), callBack: ApiCallBack<String>(
         onSuccess: (p0) {
+          hideProgressDialog();
+
           deleteExistGroup();
           userInGroup.value = false;
           userIsGroupCreator.value = false;
           _clearAllData();
+          hideProgressDialog();
+
         },
         onError: (msg) {
+          hideProgressDialog();
           CommonMethods.showMySnackBar(Get.overlayContext!, Text(msg.ErrMsg));
         }
     )
@@ -474,11 +516,17 @@ Future<Marker> createGatherPointMarker(GatheringPointModel item) async {
 
     mapRepository.updateGatherPoint(RequestObj(value: request), callBack: ApiCallBack<String>(
         onSuccess: (p0) {
+
           isDataLoading.value = false;
           isDataSuccess.value =true;
-          _clearAllData();
           updateGatherPointExistence(isExist: false);
-        },
+          gatheringPoint.value=null;
+          refreshCameraPosition.value=true;
+          // deleteMembersMarkers.value=true;
+          isTrackingLocationsSuccess.value=true;
+
+
+          },
         onError: (msg) {
           isDataLoading.value = false;
           isDataSuccess.value =false;
@@ -504,6 +552,22 @@ Future<Marker> createGatherPointMarker(GatheringPointModel item) async {
 
   }
 
+
+
+
+  Future<void> openProgressDialog(String? title) async {
+    Get.dialog(
+      barrierDismissible: false,
+      ProgressDialog(title: title!),
+      transitionCurve: Curves.easeInBack,
+    );
+  }
+
+  Future<void> hideProgressDialog() async {
+    if(Get.isDialogOpen!) {
+      Get.back();
+    }
+  }
 
 
 }
