@@ -66,7 +66,7 @@ class MapScreenController extends GetxController {
   // get data periodically
   Timer? _timer;
   void getCurrentLocationsStream() { // Fetch location data every 15 seconds
-    const fetchInterval = Duration(milliseconds: 30000);
+    const fetchInterval = Duration(milliseconds: 20000);
     _timer = Timer.periodic(fetchInterval, (Timer timer) {
       if (userInGroup.value && isTrackingLocationsSuccess.value) {
         getUserCurrentLocation(Get.overlayContext!, false);
@@ -524,9 +524,11 @@ Future<Marker> createGatherPointMarker(GatheringPointModel item) async {
           refreshCameraPosition.value=true;
           // deleteMembersMarkers.value=true;
           isTrackingLocationsSuccess.value=true;
+          getUserCurrentLocation(Get.overlayContext!, false);
 
 
-          },
+
+        },
         onError: (msg) {
           isDataLoading.value = false;
           isDataSuccess.value =false;

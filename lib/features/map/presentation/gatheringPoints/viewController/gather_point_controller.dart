@@ -6,7 +6,6 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:hajj_tracking_app/features/map/domain/request/add_gather_point_request.dart';
 import 'package:hajj_tracking_app/features/map/domain/repo/map_repository.dart';
 import 'package:hajj_tracking_app/utils/shared_prefrences_helper.dart';
- import '../../../../../config/app_routes.dart';
 import '../../../../../core/data/data_source/network/api_callBack.dart';
 import '../../../../../core/domain/utils/request_obj.dart';
 import '../../../../../utils/common_methods.dart';
@@ -49,9 +48,8 @@ class GatheringPointsController extends GetxController {
               isLoading.value = false;
               isSuccess.value = true;
               updateGatherPointExistence(isExist: true);
-
-              Get.offAndToNamed(routeMapScreen); // go to map screen after success saving
-            },
+              Get.back(result: true);
+              },
             onError: (msg) {
               CommonMethods.showMySnackBar(Get.overlayContext!, Text(msg.ErrMsg));
               isLoading.value = false;

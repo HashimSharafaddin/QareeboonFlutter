@@ -371,6 +371,7 @@ class MapScreenState extends State<MapScreen> {
 
             }
           }) :
+
       MyExpandableFabItem(
           title: Strings.currentStep,
           icon: const Icon(CupertinoIcons.arrow_swap, size: 25, color: colorPrimary),
@@ -452,14 +453,18 @@ class MapScreenState extends State<MapScreen> {
 
 
 
-  checkAddGatherPointAbility(){
+  checkAddGatherPointAbility() async {
     SharedPreferences prefs = ctrl.preferences;
     var pointIsExist = prefs.getBool(gatherPointExistPref) ?? false;
     if(pointIsExist){
       CommonMethods.showMySnackBar(context, Text('هناك نقطة تجمع نشطة بالفعل'));
     }
     else {
-      Get.toNamed(addGatherPointScreen);
+
+      var result = await Get.toNamed(addGatherPointScreen);
+      if (result) {
+        ctrl.getMyLocation(context);
+      }
     }
   }
 
@@ -484,12 +489,14 @@ class MapScreenState extends State<MapScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
 
-                    Text(  Strings.exit, style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),), // Localized title
+                    Text(  Strings.exit, style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),),
 
                     const SizedBox(height: 30,),
 
-                    AppText(text: Strings.confirmation , size:  16,), // Localized title
+                    AppText(text: Strings.confirmation , size:  16,),
+
                     const SizedBox(height: 30,),
+
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       crossAxisAlignment: CrossAxisAlignment.center,
@@ -512,12 +519,8 @@ class MapScreenState extends State<MapScreen> {
                         Flexible(
                           child: MainButton(
                             text: Strings.ok,
-                            onTap: () {
-                              Navigator.of(context).pop<bool>(true);
-
-                            },),
+                            onTap: () {Navigator.of(context).pop<bool>(true);}),
                         )
-
                       ],
                     ),
 

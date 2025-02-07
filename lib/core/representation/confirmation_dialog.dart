@@ -14,7 +14,7 @@ class ConfirmationDialog extends StatelessWidget {
   final VoidCallback onConfirm;
 
 
-  ConfirmationDialog({super.key, required this.title, required this.message, required this.onConfirm});
+  const ConfirmationDialog({super.key, required this.title, required this.message, required this.onConfirm});
 
   @override
   Widget build(BuildContext context) {
@@ -30,7 +30,7 @@ class ConfirmationDialog extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
 
-                Text(  title, style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),), // Localized title
+                Text(  title, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),), // Localized title
 
                 const SizedBox(height: 30,),
 
@@ -46,7 +46,7 @@ class ConfirmationDialog extends StatelessWidget {
                     InkWell(
                       child: Padding(padding: EdgeInsets.all(10),
                         child:
-                        AppText(text: Strings.cancel , size:  14, isBold: true,), // Localized title
+                        AppText(text: Strings.cancel , size:  14, isBold: true,),
                       ) ,
                       onTap: () {
                         Navigator.of(context).pop();
@@ -57,14 +57,11 @@ class ConfirmationDialog extends StatelessWidget {
 
                     InkWell(
                       onTap: () {
-                        onConfirm();
                         Navigator.of(context).pop();
+                        onConfirm();
                       },
                       child:
-                      Padding(
-                        padding: EdgeInsets.all(10),
-                        child: AppText(text: Strings.ok, size:  14, isBold: true,), ) ,
-
+                      Padding(padding: EdgeInsets.all(10), child: AppText(text: Strings.ok, size:  14, isBold: true,)),
                     ),
 
                   ],

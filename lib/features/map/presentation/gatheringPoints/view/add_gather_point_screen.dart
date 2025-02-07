@@ -69,7 +69,6 @@ class GatherPointState extends State<AddGatherPointScreen> {
         floatingActionButton:
         FloatingActionButton(
             heroTag: 'btnSave',
-            child: const Icon(Icons.save,  color: Colors.black),
             backgroundColor: colorPrimary,
             foregroundColor: Colors.black,
             elevation: 0,
@@ -82,7 +81,8 @@ class GatherPointState extends State<AddGatherPointScreen> {
                   return SaveGatherPointDialog(latLng: _lastMapPosition,);
                 },
               );
-            }
+            },
+            child: const Icon(Icons.save,  color: Colors.black)
             ),
         
       ),
