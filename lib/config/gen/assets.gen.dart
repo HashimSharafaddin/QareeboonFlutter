@@ -24,10 +24,6 @@ class $AssetsIconsGen {
   AssetGenImage get introImg2 =>
       const AssetGenImage('assets/icons/intro_img_2.png');
 
-  /// File path: assets/icons/intro_img_3.png
-  AssetGenImage get introImg3 =>
-      const AssetGenImage('assets/icons/intro_img_3.png');
-
   /// File path: assets/icons/intro_img_33.png
   AssetGenImage get introImg33 =>
       const AssetGenImage('assets/icons/intro_img_33.png');
@@ -46,26 +42,16 @@ class $AssetsIconsGen {
   /// File path: assets/icons/map_bg.png
   AssetGenImage get mapBg => const AssetGenImage('assets/icons/map_bg.png');
 
-  /// File path: assets/icons/map_pin.png
-  AssetGenImage get mapPin => const AssetGenImage('assets/icons/map_pin.png');
-
-  /// File path: assets/icons/map_pin_2.png
-  AssetGenImage get mapPin2 =>
-      const AssetGenImage('assets/icons/map_pin_2.png');
-
   /// List of all assets
   List<AssetGenImage> get values => [
         icHajjPerson,
         introImg1,
         introImg2,
-        introImg3,
         introImg33,
         kaabahIcon,
         logo,
         logoLabel,
-        mapBg,
-        mapPin,
-        mapPin2
+        mapBg
       ];
 }
 
