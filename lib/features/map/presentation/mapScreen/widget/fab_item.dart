@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_expandable_fab/flutter_expandable_fab.dart';
 import '../../../../../config/colors.dart';
 import '../../../../../core/representation/app_texts.dart';
@@ -7,7 +8,7 @@ import '../../../../../core/representation/app_texts.dart';
 class MyExpandableFabItem extends StatelessWidget {
 
   String? title;
-  Icon icon;
+  Widget icon;
   VoidCallback onClick;
 
   MyExpandableFabItem({super.key,

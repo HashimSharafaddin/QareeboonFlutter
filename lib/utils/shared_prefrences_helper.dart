@@ -6,6 +6,7 @@ import '../features/auth/domain/models/user.dart';
 
 
 
+const String isFirstOpenPref = 'isFirstOpenPref';
 const String isUserLoggedInPref = 'isUserLoggedInPref';
 const String isUserInGroupPref = 'isUserInGroupPref';
 const String isUserGroupCreatorPref = 'isUserGroupCreatorPref';

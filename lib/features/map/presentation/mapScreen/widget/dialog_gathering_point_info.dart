@@ -70,7 +70,8 @@ class GatheringPointDataDialogState extends State<GatheringPointDataDialog> {
                 children: [
                   AppText(size: 16, text: Strings.gatheringPoint, color: colorPrimary, isBold: true,),
                   Expanded(child: Container()),
-                  IconButton(icon: Icon(CupertinoIcons.clear_circled, size: 25, color: Colors.black),
+                  IconButton(
+                      icon: Icon(CupertinoIcons.clear_circled, size: 25, color: Colors.black),
                       onPressed: () {Navigator.pop(context); // Close the bottom sheet
                       })
                 ],

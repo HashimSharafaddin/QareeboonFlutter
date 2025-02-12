@@ -7,8 +7,8 @@ import 'package:hajj_tracking_app/features/groups/domain/models/group_data.dart'
 import 'package:hajj_tracking_app/utils/shared_prefrences_helper.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../../../../config/gen/assets.gen.dart';
-import '../../../auth/domain/models/user.dart';
+import '../../../../../config/gen/assets.gen.dart';
+import '../../../../auth/domain/models/user.dart';
 
 class SplashScreen extends StatelessWidget {
   SplashScreen({super.key});
@@ -18,12 +18,18 @@ class SplashScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var isUserLoggedIn = prefs.getBool(isUserLoggedInPref) ?? false;
+    var isFirstOpen = prefs.getBool(isFirstOpenPref) ?? true;
     Timer(const Duration(seconds: 1), () {
       if (isUserLoggedIn) {
         Get.offAllNamed(routeMapScreen);
       }
       else {
-        Get.offAllNamed(routeLoginScreen);
+        if(isFirstOpen){
+          Get.offAllNamed(routeOnBoardingScreen);
+        }
+        else {
+          Get.offAllNamed(routeLoginScreen);
+        }
       }
     });
 

@@ -9,35 +9,26 @@ class Api {
 
   static Api? _instance; // Nullable singleton instance
 
-  // Factory constructor with parameters
   factory Api({required SharedPreferences preferences}) {
     String baseUrl = serverURL;
-    String authToken = preferences.getString('userToken') ?? '';
-    Dio dio = createDio(baseUrl: baseUrl, authorization: authToken); // Create Dio instance with provided parameters
+
+    Dio dio = createDio(); // Create Dio instance with provided parameters
     _instance = Api._internal(dio); // Initialize singleton instance
     return _instance!; // Return singleton instance
   }
 
-  static Dio createDio({
-    String baseUrl = '',
-    String authorization = '',
-  }) {
+  static Dio createDio() {
     // Function to create and configure Dio instance
     var dio = Dio(
       BaseOptions(
-        baseUrl: baseUrl,
-        receiveTimeout: 600000, // 60 seconds
-        connectTimeout: 60000,
-        sendTimeout: 600000,
+        baseUrl: serverURL,
+        receiveTimeout: 6000, // 60 seconds
+        connectTimeout: 6000,
+        sendTimeout: 6000,
 
         receiveDataWhenStatusError: true,
         responseType: ResponseType.json,
-        headers: {
-          'Accept': '*/*',
-          // 'Accept': 'application/json',
-          // 'Authorization': authorization,
-
-        },
+        headers: {'Accept': '*/*'},
       ),
     );
 

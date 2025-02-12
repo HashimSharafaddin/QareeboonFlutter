@@ -119,10 +119,7 @@ class AddGroupScreenState extends State<AddGroupScreen> {
                                   selectedGroupType = value!;
                                   setState(() {});
                                 }),
-                            AppText(
-                                size: 14,
-                                text: 'الحج',
-                                color: Colors.black87),
+                            AppText(size: 14, text: 'الحج', color: Colors.black87),
                           ],
                         ),
 
@@ -173,18 +170,18 @@ class AddGroupScreenState extends State<AddGroupScreen> {
 
 
 
-                CustomInputWidget(
-                    kController: groupDescTextCtrl,
-                    keyboardType: TextInputType.text,
-                    action: TextInputAction.next,
-                    hintText: 'الوصف',
-                    validator: (value) {
-                      if(value==null || value.isEmpty) {return Strings.enterValue;}
-                      return null;
-                    },
-                    onSaved: (newValue) {}),
-
-                SizedBox(height: AppDimensions.getHeight(context, 1),),
+                // CustomInputWidget(
+                //     kController: groupDescTextCtrl,
+                //     keyboardType: TextInputType.text,
+                //     action: TextInputAction.next,
+                //     hintText: 'الوصف',
+                //     validator: (value) {
+                //       if(value==null || value.isEmpty) {return Strings.enterValue;}
+                //       return null;
+                //     },
+                //     onSaved: (newValue) {}),
+                //
+                // SizedBox(height: AppDimensions.getHeight(context, 1),),
 
 
 
@@ -210,7 +207,7 @@ class AddGroupScreenState extends State<AddGroupScreen> {
                       if(_formKey.currentState!.validate()){
                         ctrl.startAddNewGroup(
                             groupNameTextCtrl.text,
-                            groupDescTextCtrl.text,
+                            "",
                             groupCircleAreaTextCtrl.text,
                           selectedGroupType.toString()
                         );

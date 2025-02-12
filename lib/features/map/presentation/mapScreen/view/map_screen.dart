@@ -352,7 +352,9 @@ class MapScreenState extends State<MapScreen> {
       ctrl.userIsGroupCreator.value ?
       MyExpandableFabItem(
           title: Strings.manageSteps,
-          icon: const Icon(Icons.manage_history, size: 25, color: colorPrimary),
+          // icon: const Icon(Icons.manage_history, size: 25, color: colorPrimary),
+          icon:
+          Image.asset(ProjectAssets.icons.icHajjPerson.path, fit: BoxFit.cover, width: 25, height: 25,),
           onClick: () {
             final state = _expandableFabKey.currentState;
             if (state != null) state.toggle();

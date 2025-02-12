@@ -6,13 +6,15 @@ import 'package:hajj_tracking_app/features/auth/presentation/register/view/regis
 import 'package:hajj_tracking_app/features/groups/presentation/groupInfo/view/group_info_screen.dart';
 import 'package:hajj_tracking_app/features/map/presentation/mapScreen/view/map_screen.dart';
 import 'package:hajj_tracking_app/features/groups/presentation/messaging/view/messaging_screen.dart';
-import 'package:hajj_tracking_app/features/splash/presentation/screens/splash_screen.dart';
+import 'package:hajj_tracking_app/features/splash/presentation/screens/splash/splash_screen.dart';
 
 import '../features/auth/presentation/profile/view/profile_screen.dart';
 import '../features/groups/presentation/addGroup/view/add_group_screen.dart';
 import '../features/groups/presentation/addGroup/view/join_group_screen.dart';
 import '../features/map/presentation/gatheringPoints/view/add_gather_point_screen.dart';
+import '../features/splash/presentation/screens/onboarding/onboarding_screen.dart';
 
+const String routeOnBoardingScreen = '/10';
 const String routeLoginScreen = '/100';
 const String routeRegisterScreen = '/110';
 const String routeMapScreen = '/120';
@@ -27,6 +29,12 @@ var transitionTime = const Duration(milliseconds: 200);
 
 final List<GetPage> appPages = [
   GetPage(name: '/', page: () => SplashScreen()),
+
+  GetPage(
+      name: routeOnBoardingScreen,
+      page: () =>  OnboardingScreen(),
+      transition: Transition.fadeIn,
+      transitionDuration: const Duration(milliseconds: 400)),
 
   GetPage(
       name: routeLoginScreen,

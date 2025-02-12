@@ -12,13 +12,25 @@ import 'package:flutter/widgets.dart';
 class $AssetsIconsGen {
   const $AssetsIconsGen();
 
-  /// File path: assets/icons/ic_background.png
-  AssetGenImage get icBackground =>
-      const AssetGenImage('assets/icons/ic_background.png');
+  /// File path: assets/icons/ic_hajj_person.png
+  AssetGenImage get icHajjPerson =>
+      const AssetGenImage('assets/icons/ic_hajj_person.png');
 
-  /// File path: assets/icons/ic_background_bus.png
-  AssetGenImage get icBackgroundBus =>
-      const AssetGenImage('assets/icons/ic_background_bus.png');
+  /// File path: assets/icons/intro_img_1.png
+  AssetGenImage get introImg1 =>
+      const AssetGenImage('assets/icons/intro_img_1.png');
+
+  /// File path: assets/icons/intro_img_2.png
+  AssetGenImage get introImg2 =>
+      const AssetGenImage('assets/icons/intro_img_2.png');
+
+  /// File path: assets/icons/intro_img_3.png
+  AssetGenImage get introImg3 =>
+      const AssetGenImage('assets/icons/intro_img_3.png');
+
+  /// File path: assets/icons/intro_img_33.png
+  AssetGenImage get introImg33 =>
+      const AssetGenImage('assets/icons/intro_img_33.png');
 
   /// File path: assets/icons/kaabah_icon.png
   AssetGenImage get kaabahIcon =>
@@ -43,8 +55,11 @@ class $AssetsIconsGen {
 
   /// List of all assets
   List<AssetGenImage> get values => [
-        icBackground,
-        icBackgroundBus,
+        icHajjPerson,
+        introImg1,
+        introImg2,
+        introImg3,
+        introImg33,
         kaabahIcon,
         logo,
         logoLabel,

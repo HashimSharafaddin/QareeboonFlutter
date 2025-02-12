@@ -77,5 +77,13 @@ class Strings {
 
   static String gatheringPointIsAdded = "هناك نقطة تجمع يجب التوجه إليها";
   static String exit = "خروج";
+  static String onBoardingTitle1 = "تحسين تجربة الحجاج والمعتمرين";
+  static String onBoardingBody1  = "يُسهّل تطبيق قريبون إدارة المجموعات داخل المسجد الحرام، مما يعزز من تجربة الحجاج والمعتمرين ويضمن راحتهم أثناء أداء المناسك";
+
+  static String onBoardingTitle2 = "إدارة المناسك بسهولة";
+  static String onBoardingBody2 = "تمكن من إدارة مجموعتك وتنظيم المناسك بفعالية ، لضمان تجربة حج وعمرة منظمة وميسرة";
+
+  static String onBoardingTitle3 = "تتبع فوري";
+  static String onBoardingBody3 = "تابع مواقع أفراد مجموعتك في الوقت الفعلي، وأضمن بقائهم داخل الحدود افتراضية المحددة";
 
 }

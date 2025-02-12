@@ -9,7 +9,7 @@ import 'binding.dart' as di;
 
 import 'config/app_routes.dart';
 import 'config/theme.dart';
-import 'features/splash/presentation/screens/splash_screen.dart';
+import 'features/splash/presentation/screens/splash/splash_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
