@@ -22,9 +22,9 @@ class Api {
     var dio = Dio(
       BaseOptions(
         baseUrl: serverURL,
-        receiveTimeout: 6000, // 60 seconds
-        connectTimeout: 6000,
-        sendTimeout: 6000,
+        receiveTimeout: 60000, // 60 seconds
+        connectTimeout: 60000,
+        sendTimeout: 60000,
 
         receiveDataWhenStatusError: true,
         responseType: ResponseType.json,

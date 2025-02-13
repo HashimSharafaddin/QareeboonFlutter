@@ -161,8 +161,10 @@ class MessagingController extends GetxController {
 
     repository.sendMessage(RequestObj(value: request), callBack: ApiCallBack<String>(
             onSuccess: (p0) {
-              CommonMethods.showMySnackBar(Get.overlayContext!, Text(p0));
+              // CommonMethods.showMySnackBar(Get.overlayContext!, Text(p0));
               isMessageSending.value= false;
+              getMessagesFromServer();
+
               sendMessageSuccess.value= true;
             },
             onError: (msg) {

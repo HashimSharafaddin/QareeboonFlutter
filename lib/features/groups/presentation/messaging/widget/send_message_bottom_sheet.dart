@@ -42,8 +42,11 @@ class SendMessageBottomSheetState extends State<SendMessageBottomSheet> {
     super.initState();
     ctrl.sendMessageSuccess.listen((p0) {
       if (p0 && mounted) {
-        Navigator.pop(context); // Close the bottom sheet
-        ctrl.getMessagesFromServer();
+
+        Future.delayed(Duration(milliseconds: 100), () {
+            if(Navigator.canPop(context)) Navigator.pop(context); // Close the bottom sheet
+        });
+
       }
     });
   }
