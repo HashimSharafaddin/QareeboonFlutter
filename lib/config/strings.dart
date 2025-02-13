@@ -65,6 +65,7 @@ class Strings {
 
   static String logOut = "تسجيل الخروج";
   static String outCircle = "خارج النطاق";
+  static String passwordLengthMsg = "كلمة المرور يجب أن تتكون من 6 رموز على الأقل";
 
 
   static String location = "الموقع";

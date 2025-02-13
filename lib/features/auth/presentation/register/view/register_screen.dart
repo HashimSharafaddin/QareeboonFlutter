@@ -192,8 +192,13 @@ class RegisterScreenState extends State<RegisterScreen> {
                                     action: TextInputAction.next,
                                     keyboardType: TextInputType.emailAddress,
                                     validator: (value) {
-                                      if (value == null || value.isEmpty)
+                                      if (value == null || value.isEmpty) {
                                         return  Strings.enterValue;
+                                      }
+                                      else if (!RegExp(r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$').hasMatch(value)) {
+                                        return  Strings.enterValue;
+                                      }
+
                                       return null;
                                     },
                                     onSaved: (newValue) {}),
@@ -222,8 +227,8 @@ class RegisterScreenState extends State<RegisterScreen> {
                                     hintText: Strings.password,
                                     action: TextInputAction.done,
                                     validator: (value) {
-                                      if (value == null || value.isEmpty)
-                                        return  Strings.enterValue;
+                                      if (value == null || value.isEmpty) return  Strings.enterValue;
+                                      if (value.length<6) return  Strings.passwordLengthMsg;
                                       return null;
                                     },
                                     onSaved: (newValue) {}),
