@@ -61,13 +61,8 @@ class MapScreenState extends State<MapScreen> {
 
     ctrl.deleteMembersMarkers.listen((p0) async {
       if (p0) {
-        setState(() {
-
-          _markers.removeWhere((item) {
-            return item.markerId.value != 'my_location';
-          });
+          _markers.removeWhere((item) { return item.markerId.value != 'my_location'; });
           _mapMarkerSink.add(_markers);
-        });
        }
     });
 
