@@ -82,60 +82,6 @@ class RegisterScreenState extends State<RegisterScreen> {
                               mainAxisAlignment: MainAxisAlignment.center,
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                // const SizedBox(height: 10),
-                                // Row(
-                                //   crossAxisAlignment: CrossAxisAlignment.center,
-                                //   children: [
-                                //
-                                //     const SizedBox(height: 10),
-                                //
-                                //     AppText(text: Strings.gender, color: Colors.black, size: 15,),
-                                //
-                                //     const SizedBox(height: 15),
-                                //
-                                //     Row(
-                                //       mainAxisAlignment:
-                                //           MainAxisAlignment.start,
-                                //       children: [
-                                //         Radio(
-                                //             value: 1,
-                                //             groupValue: selectedGender,
-                                //             onChanged: (int? value) {
-                                //               selectedGender = value!;
-                                //               setState(() {});
-                                //             }),
-                                //         AppText(
-                                //             size: 14,
-                                //             text: Strings.male,
-                                //             color: Colors.black87),
-                                //       ],
-                                //     ),
-                                //
-                                //     const SizedBox(height: 15),
-                                //
-                                //     Row(
-                                //       mainAxisAlignment:
-                                //           MainAxisAlignment.start,
-                                //       children: [
-                                //         Radio(
-                                //             value: 2,
-                                //             groupValue: selectedGender,
-                                //             onChanged: (int? value) {
-                                //               selectedGender = value!;
-                                //               setState(() {});
-                                //             }),
-                                //         AppText(
-                                //             size: 14,
-                                //             text: Strings.female,
-                                //             color: Colors.black87),
-                                //       ],
-                                //     ),
-                                //   ],
-                                // ),
-                                //
-                                // const SizedBox(height: 15),
-
-
                                 Row(
                                   children: [
                                     Flexible(

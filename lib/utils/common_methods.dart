@@ -55,18 +55,23 @@ class CommonMethods {
 
 
   static showCustomFluchbar(BuildContext context, String message) {
-    Flushbar(
-      message: message,
-      icon: const Icon(Icons.error, size: 28.0, color: Colors.redAccent),
-      margin: const EdgeInsets.all(6.0),
-      flushbarStyle: FlushbarStyle.FLOATING,
-      flushbarPosition: FlushbarPosition.TOP,
-      textDirection: Directionality.of(context),
-      borderRadius: BorderRadius.circular(12),
-      duration: const Duration(seconds: 3),
-      leftBarIndicatorColor: colorPrimary,
-    ).show(context);
-  }
+
+    if( message.isNotEmpty){
+
+      Flushbar(
+        message: message,
+        icon: const Icon(Icons.error, size: 28.0, color: Colors.redAccent),
+        margin: const EdgeInsets.all(6.0),
+        flushbarStyle: FlushbarStyle.FLOATING,
+        flushbarPosition: FlushbarPosition.TOP,
+        textDirection: Directionality.of(context),
+        borderRadius: BorderRadius.circular(12),
+        duration: const Duration(seconds: 3),
+        leftBarIndicatorColor: colorPrimary,
+      ).show(context);
+
+    }
+}
 
 }
 
