@@ -1,4 +1,7 @@
 
-const String serverURL = 'https://hajj-tracking-backend.onrender.com/';
-// const String serverURL = 'http://192.168.1.7:8080/';
+class Constants {
+  static const String appFontFamily = 'Cairo';
+  static String serverURL = 'http://0.0.0.0:8080/'; // specify Your server Url
+
+}
 

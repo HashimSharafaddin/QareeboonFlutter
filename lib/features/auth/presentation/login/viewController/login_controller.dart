@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:hajj_tracking_app/config/app_routes.dart';
@@ -35,7 +36,7 @@ class LoginController extends GetxController{
 
   Future<void> checkLogin(UserDataRequest request) async {
 
-    openProgressDialog(Strings.login);
+    openProgressDialog(tr(Strings.login));
     authRepository.checkLogin(RequestObj(value: request),
         callBack: ApiCallBack<UserDataResponse>(
             onSuccess: (p0) {

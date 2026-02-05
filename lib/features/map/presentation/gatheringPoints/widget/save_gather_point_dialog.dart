@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
@@ -37,12 +38,12 @@ class SaveGatherPointDialogState extends State<SaveGatherPointDialog> {
     return
       Dialog(
         insetPadding: const EdgeInsets.symmetric(horizontal: 25.0, vertical: 30.0),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         child:
         Padding(padding: const EdgeInsets.all(15),
           child:
           ListView(
-            // mainAxisSize: MainAxisSize.min,
-            // crossAxisAlignment: CrossAxisAlignment.start,
+
 
             children: [
             Row(
@@ -51,7 +52,7 @@ class SaveGatherPointDialogState extends State<SaveGatherPointDialog> {
                 children: [
                   const Icon(Icons.save, size: 25, color: colorPrimary,),
                   const SizedBox(width: 5,),
-                  Text(Strings.gatheringPoint, style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),), // Localized title
+                  Text(tr(Strings.gatheringPoint), style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),),
                   Spacer(),
                   InkWell(
                     child: const Icon(Icons.close, size: 25, color: Colors.black,),
@@ -77,9 +78,9 @@ class SaveGatherPointDialogState extends State<SaveGatherPointDialog> {
                         keyboardType: TextInputType.text,
                         kController: nameTextCtrl,
                         action: TextInputAction.next,
-                        hintText: 'إسم النقطة',
+                        hintText: tr(Strings.pointName),
                         validator: (value) {
-                          if(value==null || value.isEmpty) {return Strings.enterValue;}
+                          if(value==null || value.isEmpty) {return tr(Strings.enterValue);}
                           return null;
                         },
                         onSaved: (newValue) {}),
@@ -92,7 +93,7 @@ class SaveGatherPointDialogState extends State<SaveGatherPointDialog> {
                         kController: descTextCtrl,
                         keyboardType: TextInputType.text,
                         action: TextInputAction.next,
-                        hintText: 'الوصف',
+                        hintText: tr(Strings.description),
                         validator: (value) {
                           return null;
                         },
@@ -112,9 +113,9 @@ class SaveGatherPointDialogState extends State<SaveGatherPointDialog> {
                                 kController: timeTextCtrl,
                                 keyboardType: TextInputType.text,
                                 action: TextInputAction.next,
-                                hintText: 'الوقت',
+                                hintText: tr(Strings.time),
                                 validator: (value) {
-                                  if(value==null || value.isEmpty) {return Strings.enterValue;}
+                                  if(value==null || value.isEmpty) {return tr(Strings.enterValue);}
                                   return null;
                                 },
                                 onSaved: (newValue) {}),
@@ -139,7 +140,7 @@ class SaveGatherPointDialogState extends State<SaveGatherPointDialog> {
                     ctrl.isLoading.value? const CircularProgressIndicator():
 
                     MainButton(
-                        text: Strings.save,
+                        text: tr(Strings.save),
                         onTap: () {
                           if(_formKey.currentState!.validate()){
                             ctrl.startAddNewPoint(nameTextCtrl.text, descTextCtrl.text,  timeTextCtrl.text, widget.latLng);

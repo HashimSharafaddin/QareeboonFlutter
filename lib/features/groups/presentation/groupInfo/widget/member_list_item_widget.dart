@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import '../../../../../config/strings.dart';
@@ -77,7 +78,7 @@ class MemberItemListWidget extends StatelessWidget {
                         Row(
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
-                            Text(Strings.mobile, style: TextStyle(fontSize: 12, color: Colors.grey)),
+                            Text(tr(Strings.mobile), style: TextStyle(fontSize: 12, color: Colors.grey)),
                             SizedBox(width: 4,),
                             Text(model.mobile!, style: TextStyle(fontSize: 12, color: Colors.black)),
                           ],
@@ -88,7 +89,7 @@ class MemberItemListWidget extends StatelessWidget {
                         Row(
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
-                            Text(Strings.age, style: TextStyle(fontSize: 12, color: Colors.grey)),
+                            Text(tr(Strings.age), style: TextStyle(fontSize: 12, color: Colors.grey)),
                             SizedBox(width: 4,),
                             Text(model.age!, style: TextStyle(fontSize: 12, color: Colors.black)),
                           ],
@@ -99,7 +100,7 @@ class MemberItemListWidget extends StatelessWidget {
                         Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(Strings.lastActive, style: TextStyle(fontSize: 12, color: Colors.grey)),
+                            Text(tr(Strings.lastActive), style: TextStyle(fontSize: 12, color: Colors.grey)),
                             SizedBox(width: 4,),
 
                             Text(model.gpsDate!, style: TextStyle(fontSize: 12, color: model.isOnline? Colors.green: Colors.red)),

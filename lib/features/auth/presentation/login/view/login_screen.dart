@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
@@ -6,6 +7,7 @@ import 'package:hajj_tracking_app/config/app_routes.dart';
 import 'package:hajj_tracking_app/config/gen/assets.gen.dart';
 import 'package:hajj_tracking_app/core/representation/app_texts.dart';
 import 'package:hajj_tracking_app/core/representation/custom_input_widget.dart';
+import 'package:hajj_tracking_app/core/representation/language_picker_dialog.dart';
 import 'package:hajj_tracking_app/core/representation/main_button.dart';
 import '../../../../../config/colors.dart';
 import '../../../../../config/strings.dart';
@@ -31,9 +33,7 @@ class LoginScreenState extends State<LoginScreen> {
       body: LayoutBuilder(builder: (context, constraints) {
         return Container(
           decoration: BoxDecoration(
-              image: DecorationImage(
-                  image: AssetImage(ProjectAssets.icons.mapBg.path),
-                  fit: BoxFit.fitHeight),
+              image: DecorationImage(image: AssetImage(ProjectAssets.icons.mapBg.path), fit: BoxFit.fitHeight),
               color: Colors.white.withOpacity(0.9)),
           child: ListView(
             padding: EdgeInsets.zero,
@@ -43,39 +43,46 @@ class LoginScreenState extends State<LoginScreen> {
                 children: [
                   CurvedBackground(),
                   SafeArea(
-                      child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    children: [
-                      Image.asset(
-                        ProjectAssets.icons.logo.path,
-                        fit: BoxFit.fill,
-                        width: 100,
-                      ),
-                      Image.asset(
-                        ProjectAssets.icons.logoLabel.path,
-                        fit: BoxFit.fill,
-                        width: 60,
-                      ),
-                      SizedBox(
-                        height: 15,
-                      ),
-                      AppText(
-                        text: Strings.login,
-                        color: Colors.white,
-                        size: 22,
-                        isBold: true,
-                      ),
-                    ],
-                  )),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      children: [
+                        Align(
+                          alignment: AlignmentDirectional.topEnd,
+                          child: IconButton(
+                            // padding: EdgeInsets.zero,
+                            icon: const Icon(Icons.language, color: Colors.white, size: 28),
+                            onPressed: () => showLanguagePickerDialog(context),
+                          ),
+                        ),
+
+
+
+                        Image.asset(ProjectAssets.icons.logo.path, fit: BoxFit.fill, width: 100,),
+
+
+                        // Image.asset(
+                        //   ProjectAssets.icons.logoLabel.path,
+                        //   fit: BoxFit.fill,
+                        //   width: 60,
+                        // ),
+
+                        SizedBox(height: 5,),
+
+                        AppText(
+                          text: tr(Strings.login),
+                          color: Colors.white,
+                          size: 22,
+                          isBold: true,
+                        ),
+                      ],
+                    ),
+                  ),
                 ],
               ),
-              SizedBox(
-                height: 5,
-              ),
+              SizedBox(height: 5,),
               Padding(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
                   child: Form(
                     key: _formKey,
                     child: Column(
@@ -89,10 +96,10 @@ class LoginScreenState extends State<LoginScreen> {
                                 Icons.person,
                                 color: Colors.black,
                               ),
-                              hintText: Strings.emailOrMobile,
+                              hintText: tr(Strings.emailOrMobile),
                               validator: (value) {
                                 if (value == null || value.isEmpty)
-                                  return Strings.enterValue;
+                                  return tr(Strings.enterValue);
                                 return null;
                               },
                               onSaved: (newValue) {}),
@@ -106,10 +113,10 @@ class LoginScreenState extends State<LoginScreen> {
                                 Icons.lock,
                                 color: Colors.black,
                               ),
-                              hintText: Strings.password,
+                              hintText: tr(Strings.password),
                               validator: (value) {
                                 if (value == null || value.isEmpty)
-                                  return Strings.enterValue;
+                                  return tr(Strings.enterValue);
                                 return null;
                               },
                               onSaved: (newValue) {}),
@@ -117,7 +124,7 @@ class LoginScreenState extends State<LoginScreen> {
                             height: 25,
                           ),
                           MainButton(
-                              text: Strings.login,
+                              text: tr(Strings.login),
                               onTap: () {
                                 if (_formKey.currentState!.validate()) {
                                   FocusManager.instance.primaryFocus?.unfocus();
@@ -127,11 +134,13 @@ class LoginScreenState extends State<LoginScreen> {
                                       uPasswordTextCtrl.text);
                                 }
                               }),
-                          const SizedBox(
-                            height: 40,
-                          ),
-                          footerWidget()
-                        ]),
+                          const SizedBox(height: 40,),
+
+                          footerWidget(),
+
+                        ]
+
+                    ),
                   )),
             ],
           ),
@@ -143,22 +152,25 @@ class LoginScreenState extends State<LoginScreen> {
   footerWidget() {
     return Container(
         margin: EdgeInsets.symmetric(vertical: 15, horizontal: 8),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(8),
+          color: Colors.white.withOpacity(0.8)
+        ),
+        padding: EdgeInsets.all(10),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             AppText(
-              text: Strings.registerLbl,
-              size: 20,
+              text: tr(Strings.registerLbl),
+              size: 18,
               color: Colors.black,
             ),
-            SizedBox(
-              width: 5,
-            ),
+            SizedBox(width: 5,),
             InkWell(
               child: AppText(
-                text: Strings.register,
-                size: 22,
+                text: tr(Strings.register),
+                size: 20,
                 color: colorPrimary,
               ),
               onTap: () {

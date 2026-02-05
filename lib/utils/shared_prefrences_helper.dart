@@ -34,6 +34,31 @@ const String gatherPointExistPref = 'gatherPointExistPref';
 
 const String manualAddressPref = 'manualAddressPref';
 
+const String localeLanguageCodePref = 'localeLanguageCodePref';
+const String localeCountryCodePref = 'localeCountryCodePref';
+
+Future<String> getSavedLocaleLanguageCode() async {
+  final prefs = await SharedPreferences.getInstance();
+  return prefs.getString(localeLanguageCodePref) ?? 'ar';
+}
+
+Future<String?> getSavedLocaleCountryCode() async {
+  final prefs = await SharedPreferences.getInstance();
+  return prefs.getString(localeCountryCodePref);
+}
+
+Future<void> saveLocale(String languageCode, [String? countryCode]) async {
+  final prefs = await SharedPreferences.getInstance();
+  await prefs.setString(localeLanguageCodePref, languageCode);
+  if (countryCode != null && countryCode.isNotEmpty) {
+    await prefs.setString(localeCountryCodePref, countryCode);
+  } else {
+    await prefs.remove(localeCountryCodePref);
+  }
+}
+
+/// No-op for compatibility; locale is persisted via [saveLocale] and read via [getSavedLocaleLanguageCode].
+// void setLocaleIdentifier(String languageCode) {}
 
 saveUser(UserModel model){
 

@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:hajj_tracking_app/config/strings.dart';
@@ -19,6 +20,7 @@ class ProgressDialog extends StatelessWidget {
       child: Dialog(
         insetPadding: EdgeInsets.symmetric(horizontal: 25.0, vertical: 30.0),
         alignment: AlignmentDirectional.center,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         child: Padding(
           padding: EdgeInsets.all(15),
           child: Column(
@@ -48,7 +50,7 @@ class ProgressDialog extends StatelessWidget {
                       padding: EdgeInsets.all(8),
                       child: AppText(
                           size: 16,
-                          text: Strings.please_wait,
+                          text: tr(Strings.please_wait),
                           color: Colors.black)),
 
                   Spacer(),

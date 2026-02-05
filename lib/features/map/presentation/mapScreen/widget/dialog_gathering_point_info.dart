@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -55,7 +56,7 @@ class GatheringPointDataDialogState extends State<GatheringPointDataDialog> {
     return Dialog(
       insetPadding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 5.0),
       alignment: AlignmentDirectional.center,
-      shape: RoundedRectangleBorder(side: const BorderSide(color: Colors.white,), borderRadius: BorderRadius.circular(0.0)),
+      shape: RoundedRectangleBorder(side: const BorderSide(color: Colors.white), borderRadius: BorderRadius.circular(16)),
       child: Padding(
         padding: EdgeInsets.all(10),
         child: Column(
@@ -68,7 +69,7 @@ class GatheringPointDataDialogState extends State<GatheringPointDataDialog> {
               padding: EdgeInsets.symmetric(horizontal: 5),
               child: Row(
                 children: [
-                  AppText(size: 16, text: Strings.gatheringPoint, color: colorPrimary, isBold: true,),
+                  AppText(size: 16, text: tr(Strings.gatheringPoint), color: colorPrimary, isBold: true,),
                   Expanded(child: Container()),
                   IconButton(
                       icon: Icon(CupertinoIcons.clear_circled, size: 25, color: Colors.black),
@@ -83,7 +84,7 @@ class GatheringPointDataDialogState extends State<GatheringPointDataDialog> {
 
             CustomInputWidget(
                 kController: nameTextCtrl,
-                topLabel: 'إسم النقطة',
+                topLabel: tr(Strings.pointName),
                 isEditable: false,
                 onSaved: (newValue) {}),
 
@@ -93,7 +94,7 @@ class GatheringPointDataDialogState extends State<GatheringPointDataDialog> {
 
             CustomInputWidget(
                 kController: descTextCtrl,
-                topLabel: 'الوصف',
+                topLabel: tr(Strings.description),
                 isEditable: false,
                 onSaved: (newValue) {}),
 
@@ -104,7 +105,7 @@ class GatheringPointDataDialogState extends State<GatheringPointDataDialog> {
 
             CustomInputWidget(
                 kController: timeTextCtrl,
-                topLabel: 'الوقت',
+                topLabel: tr(Strings.time),
                 isEditable: false,
                 onSaved: (newValue) {}),
 
@@ -122,7 +123,7 @@ class GatheringPointDataDialogState extends State<GatheringPointDataDialog> {
                     ctrl.isDataLoading.value?
                     CircularProgressIndicator():
                     MainButton(
-                        text: 'تأكيد تجمع الأعضاء',
+                        text: tr(Strings.confirmGatheringMembers),
                         onTap: () {
                           ctrl.updateGatherPoint(widget.model.id!);
                         }

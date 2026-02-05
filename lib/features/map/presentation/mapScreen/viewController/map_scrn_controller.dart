@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math';
 import 'package:battery_plus/battery_plus.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 
@@ -97,31 +98,24 @@ class MapScreenController extends GetxController {
   // used periodically and when user clicks gps icon from the map screen
   // if user click gps icon from the map screen then -> refreshCameraPos = true
   getUserCurrentLocation(BuildContext context, bool refreshCameraPos) async {
-
     // if refreshCameraPos is true then the camera will move to the user location
 
     userInGroup.value = preferences.getBool(isUserInGroupPref) ?? false;
-
     var currentPosition = await getCurrentLocationPosition(context); // method that return current location
     if(currentPosition!=null){
       myLocation.value = LatLng(currentPosition.latitude, currentPosition.longitude);
-
       currentCameraPos.value = CameraPosition(target: myLocation.value,zoom: 18);
       if(refreshCameraPos) refreshCameraPosition.value = true;
-
 
 
       placemarkFromCoordinates(currentPosition.latitude, currentPosition.longitude).then((placeMarks) {
         // this code gets the location description
         var output = generateLocationDescription(placeMarks);
-
-
         var manualDesc = preferences.getString(manualAddressPref) ?? '';
         manualDesc = manualDesc.isEmpty ? '' : '- $manualDesc';
 
         var layer = calculateLocationElevation(currentPosition);
-        layer = layer.isEmpty ? '' : ' (${Strings.layer} $layer) ';
-
+        layer = layer.isEmpty ? '' : ' (${tr(Strings.layer)} $layer) ';
 
         // check if user has set a manual desc for the location
         output = '$output $manualDesc  $layer';
@@ -253,7 +247,7 @@ class MapScreenController extends GetxController {
           currentCameraPos.value = CameraPosition(target: loc,zoom: 18);
           refreshCameraPosition.value = true;
           },
-      infoWindow:   InfoWindow(title: Strings.myLocation),
+      infoWindow:   InfoWindow(title: tr(Strings.myLocation)),
       anchor: const Offset(0.5, 0.5),
     );
   }
@@ -371,8 +365,8 @@ Future<Marker> createGatherPointMarker(GatheringPointModel item) async {
         msgTxt = '$msgTxt ${item.userName} ,';
       }
       if(msgTxt.isNotEmpty){
-        msgTxt = '${Strings.members} $msgTxt ${Strings.outCircle}';
-        var msg = RemoteMessage(notification: RemoteNotification(title: Strings.outCircle ,body: msgTxt, ));
+        msgTxt = '${tr(Strings.members)} $msgTxt ${tr(Strings.outCircle)}';
+        var msg = RemoteMessage(notification: RemoteNotification(title: tr(Strings.outCircle), body: msgTxt, ));
         showNotification(msg);
       }
     }
@@ -385,8 +379,8 @@ Future<Marker> createGatherPointMarker(GatheringPointModel item) async {
     // if it is new then show a notification
     var pointIsExist = preferences.getBool(gatherPointExistPref) ?? false;
     if(!pointIsExist && !userIsGroupCreator.value){
-      var msgTxt = Strings.gatheringPointIsAdded;
-      var msg = RemoteMessage(notification: RemoteNotification(title: Strings.gatheringPoint ,body: msgTxt, ));
+      var msgTxt = tr(Strings.gatheringPointIsAdded);
+      var msg = RemoteMessage(notification: RemoteNotification(title: tr(Strings.gatheringPoint), body: msgTxt, ));
       showNotification(msg);
     }
 
@@ -408,7 +402,7 @@ Future<Marker> createGatherPointMarker(GatheringPointModel item) async {
         gCode: grop.gCode,
     );
 
-    openProgressDialog(Strings.deleteGroup);
+    openProgressDialog(tr(Strings.deleteGroup));
 
 
     groupRepository.deleteGroup(RequestObj(value: request), callBack: ApiCallBack<String>(
@@ -475,7 +469,7 @@ Future<Marker> createGatherPointMarker(GatheringPointModel item) async {
 
     var request = AddGroupRequest(userId: usr.uID.toString(), gId: grop.gId, gCode: grop.gCode);
 
-    openProgressDialog(Strings.exitGroup);
+    openProgressDialog(tr(Strings.exitGroup));
 
     groupRepository.exitGroup(RequestObj(value: request), callBack: ApiCallBack<String>(
         onSuccess: (p0) {

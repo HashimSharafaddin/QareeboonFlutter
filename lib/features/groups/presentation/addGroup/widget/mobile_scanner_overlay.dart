@@ -14,9 +14,13 @@ class BarcodeScannerWithOverlay extends StatefulWidget {
 }
 
 class BarcodeScannerWithOverlayState extends State<BarcodeScannerWithOverlay> {
+  // final MobileScannerController controller = MobileScannerController(
+  //   formats: const [BarcodeFormat.qrCode],
+  // );
   final MobileScannerController controller = MobileScannerController(
     formats: const [BarcodeFormat.qrCode],
   );
+
 
   @override
   Widget build(BuildContext context) {
@@ -31,29 +35,33 @@ class BarcodeScannerWithOverlayState extends State<BarcodeScannerWithOverlay> {
       children: [
         MobileScanner(
           controller: controller,
-          onDetect: widget.onDetect,
-          overlayBuilder: (context, constraints) {
-            return Padding(
+          onDetect: widget.onDetect!,
+
+          overlay:
+            //   (context, constraints) {
+            // return
+              Padding(
               padding: const EdgeInsets.all(16.0),
               child: Align(
                 alignment: Alignment.bottomCenter,
                 child: ScannedBarcodeLabel(barcodes: controller.barcodes),
               ),
-            );
-          },
+            )
+          // },
         ),
-        ValueListenableBuilder(
-          valueListenable: controller,
-          builder: (context, value, child) {
-            if (!value.isInitialized ||
-                !value.isRunning ||
-                value.error != null) {
-              return const SizedBox();
-            }
 
-            return CustomPaint(painter: ScannerOverlay(scanWindow: scanWindow));
-          },
-        ),
+        // ValueListenableBuilder(
+        //   valueListenable: controller,
+        //   builder: (context, value, child) {
+        //     if (!value.isInitialized ||
+        //         !value.isRunning ||
+        //         value?.error != null) {
+        //       return const SizedBox();
+        //     }
+        //
+        //     return CustomPaint(painter: ScannerOverlay(scanWindow: scanWindow));
+        //   },
+        // ),
       ],
     );
   }
@@ -61,9 +69,11 @@ class BarcodeScannerWithOverlayState extends State<BarcodeScannerWithOverlay> {
   @override
   Future<void> dispose() async {
     super.dispose();
-    await controller.dispose();
+    controller.dispose();
   }
 }
+
+
 
 class ScannerOverlay extends CustomPainter {
   const ScannerOverlay({

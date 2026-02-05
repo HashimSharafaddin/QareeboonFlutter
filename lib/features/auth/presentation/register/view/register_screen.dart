@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
@@ -8,9 +9,10 @@ import 'package:hajj_tracking_app/features/auth/presentation/register/viewContro
 import '../../../../../config/app_routes.dart';
 import '../../../../../config/colors.dart';
 import '../../../../../config/gen/assets.gen.dart';
- import '../../../../../config/strings.dart';
+import '../../../../../config/strings.dart';
 import '../../../../../core/representation/app_texts.dart';
 import '../../../../../core/representation/custom_input_widget.dart';
+import '../../../../../core/representation/language_picker_dialog.dart';
 import '../../../../../core/representation/main_button.dart';
 import '../../login/view/login_screen.dart';
 
@@ -32,6 +34,7 @@ class RegisterScreenState extends State<RegisterScreen> {
   var emailTextCtrl = TextEditingController();
   var ageTextCtrl = TextEditingController();
   var uPasswordTextCtrl = TextEditingController();
+  var confirmPasswordTextCtrl = TextEditingController();
 
   int selectedGender = 1;
 
@@ -56,19 +59,25 @@ class RegisterScreenState extends State<RegisterScreen> {
                 children: [
                   CurvedBackground(),
                   SafeArea(
-                      child:
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        children: [
-                          Image.asset(ProjectAssets.icons.logo.path, fit: BoxFit.fill, width: 100,),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      children: [
 
-                          Image.asset(ProjectAssets.icons.logoLabel.path, fit: BoxFit.fill, width: 60,),
-                          SizedBox(height: 15,),
+                        Align(
+                          alignment: AlignmentDirectional.topEnd,
+                          child: IconButton(
+                            icon: const Icon(Icons.language, color: Colors.white, size: 28),
+                            onPressed: () => showLanguagePickerDialog(context),
+                          ),
+                        ),
 
-                          AppText(text: Strings.register,color: Colors.white, size: 22, isBold: true,),
-
-                        ])
+                        Image.asset(ProjectAssets.icons.logo.path, fit: BoxFit.fill, width: 100),
+                        // Image.asset(ProjectAssets.icons.logoLabel.path, fit: BoxFit.fill, width: 60),
+                        SizedBox(height: 5),
+                        AppText(text: tr(Strings.register), color: Colors.white, size: 22, isBold: true),
+                      ],
+                    ),
                   ),
                 ]),
 
@@ -87,12 +96,11 @@ class RegisterScreenState extends State<RegisterScreen> {
                                     Flexible(
                                         child: CustomInputWidget(
                                             kController: uFNameTextCtrl,
-                                            hintText: Strings.fName,
+                                            hintText: tr(Strings.fName),
                                             action: TextInputAction.next,
                                             validator: (value) {
-                                              if (value == null ||
-                                                  value.isEmpty)
-                                                return  Strings.enterValue;
+                                              if (value == null || value.isEmpty)
+                                                return tr(Strings.enterValue);
                                               return null;
                                             },
                                             onSaved: (newValue) {})),
@@ -102,49 +110,45 @@ class RegisterScreenState extends State<RegisterScreen> {
                                     Flexible(
                                         child: CustomInputWidget(
                                             kController: uLNameTextCtrl,
-                                            hintText: Strings.lName,
+                                            hintText: tr(Strings.lName),
                                             action: TextInputAction.next,
                                             validator: (value) {
                                               if (value == null || value.isEmpty)
-                                                return  Strings.enterValue;
+                                                return tr(Strings.enterValue);
                                               return null;
                                             },
                                             onSaved: (newValue) {})),
                                   ],
                                 ),
 
-
                                 const SizedBox(height: 15),
 
                                 CustomInputWidget(
                                     kController: ageTextCtrl,
                                     action: TextInputAction.next,
-                                    hintText: Strings.age,
+                                    hintText: tr(Strings.age),
                                     validator: (value) {
                                       if (value == null || value.isEmpty)
-                                        return  Strings.enterValue;
+                                        return tr(Strings.enterValue);
                                       return null;
                                     },
                                     keyboardType: TextInputType.number,
                                     onSaved: (newValue) {}),
 
-
-
                                 const SizedBox(height: 15),
 
                                 CustomInputWidget(
                                     kController: emailTextCtrl,
-                                    hintText: Strings.email,
+                                    hintText: tr(Strings.email),
                                     action: TextInputAction.next,
                                     keyboardType: TextInputType.emailAddress,
                                     validator: (value) {
                                       if (value == null || value.isEmpty) {
-                                        return  Strings.enterValue;
+                                        return tr(Strings.enterValue);
                                       }
-                                      else if (!RegExp(r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$').hasMatch(value)) {
-                                        return  Strings.enterValue;
+                                      if (!RegExp(r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$').hasMatch(value)) {
+                                        return tr(Strings.enterValue);
                                       }
-
                                       return null;
                                     },
                                     onSaved: (newValue) {}),
@@ -154,10 +158,10 @@ class RegisterScreenState extends State<RegisterScreen> {
                                 CustomInputWidget(
                                     kController: mobileTextCtrl,
                                     action: TextInputAction.next,
-                                    hintText: Strings.mobile,
+                                    hintText: tr(Strings.mobile),
                                     validator: (value) {
                                       if (value == null || value.isEmpty)
-                                        return  Strings.enterValue;
+                                        return tr(Strings.enterValue);
                                       return null;
                                     },
                                     keyboardType: TextInputType.number,
@@ -165,16 +169,29 @@ class RegisterScreenState extends State<RegisterScreen> {
 
                                 const SizedBox(height: 15),
 
-
-
                                 CustomInputWidget(
                                     kController: uPasswordTextCtrl,
                                     obscureText: true,
-                                    hintText: Strings.password,
+                                    hintText: tr(Strings.password),
                                     action: TextInputAction.done,
                                     validator: (value) {
-                                      if (value == null || value.isEmpty) return  Strings.enterValue;
-                                      if (value.length<6) return  Strings.passwordLengthMsg;
+                                      if (value == null || value.isEmpty) return tr(Strings.enterValue);
+                                      if (value.length < 8) return tr(Strings.passwordLengthMsg);
+                                      return null;
+                                    },
+                                    onSaved: (newValue) {}),
+
+                                const SizedBox(height: 15),
+
+                                CustomInputWidget(
+                                    kController: confirmPasswordTextCtrl,
+                                    obscureText: true,
+                                    hintText: tr(Strings.passwordConfirm),
+                                    action: TextInputAction.done,
+                                    validator: (value) {
+                                      if (value == null || value.isEmpty) return tr(Strings.enterValue);
+                                      if (value.length < 8) return tr(Strings.passwordLengthMsg);
+                                      if (value != uPasswordTextCtrl.text) return  'password mismatch';
                                       return null;
                                     },
                                     onSaved: (newValue) {}),
@@ -182,7 +199,7 @@ class RegisterScreenState extends State<RegisterScreen> {
                                 const SizedBox(height: 20),
 
                                 MainButton(
-                                    text: Strings.register,
+                                    text: tr(Strings.register),
                                     onTap: () {
                                       if (_formKey.currentState!.validate()) {
                                         FocusManager.instance.primaryFocus?.unfocus();
@@ -196,12 +213,12 @@ class RegisterScreenState extends State<RegisterScreen> {
                                       }
                                     }),
 
-                                const SizedBox(height: 20),
+                                const SizedBox(height: 10),
                               ]),
                         )
                     // )
                 ),
-              // ),
+
 
               footerWidget(),
             ],
@@ -218,6 +235,11 @@ class RegisterScreenState extends State<RegisterScreen> {
   footerWidget(){
     return
       Container(
+          decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(8),
+              color: Colors.white.withOpacity(0.8)
+          ),
+          padding: EdgeInsets.all(10),
           margin: EdgeInsets.symmetric(vertical: 15,horizontal: 8),
           child:
 
@@ -225,10 +247,11 @@ class RegisterScreenState extends State<RegisterScreen> {
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              AppText(text: Strings.loginLbl, size: 20, color: Colors.black ),
-              SizedBox(width: 5,),
+              AppText(text: tr(Strings.loginLbl), size: 18, color: Colors.black),
+              SizedBox(width: 5),
 
-              InkWell(child: AppText(text: Strings.login, size: 22, color: colorPrimary, ),
+              InkWell(
+                child: AppText(text: tr(Strings.login), size: 20, color: colorPrimary),
                 onTap: () {
                   Get.offAndToNamed(routeLoginScreen);
                 },

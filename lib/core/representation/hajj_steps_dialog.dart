@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -19,6 +20,7 @@ class HajjStepsDialog extends StatelessWidget {
     return Dialog(
       insetPadding: const EdgeInsets.symmetric(horizontal: 25.0, vertical: 30.0),
       alignment: AlignmentDirectional.center,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       child: Padding(
         padding: const EdgeInsets.all(10),
         child: Column(
@@ -30,7 +32,7 @@ class HajjStepsDialog extends StatelessWidget {
                 Container(
                     margin: const EdgeInsets.symmetric(horizontal: 10),
                     padding: const EdgeInsets.all(8),
-                    child: AppText(size: 16, text: Strings.currentStep, color: colorPrimary,)
+                    child: AppText(size: 16, text: tr(Strings.currentStep), color: colorPrimary,)
                 ),
                 Expanded(child: Container()),
 
@@ -91,7 +93,7 @@ class HajjStepsDialog extends StatelessWidget {
 
         AppText(
             size: 13,
-            text: treeItem.name,
+            text: tr(treeItem.name ?? ''),
             color: Colors.black,
             isBold: treeItem.isCurrent == '1'),
       ],

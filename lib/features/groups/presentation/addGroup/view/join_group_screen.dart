@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:hajj_tracking_app/features/groups/presentation/addGroup/widget/mobile_scanner_overlay.dart';
@@ -14,9 +15,8 @@ class JoinGroupScreen extends StatefulWidget {
   JoinGroupScreenState createState() => JoinGroupScreenState();
 }
 
-class JoinGroupScreenState extends State<JoinGroupScreen>
-    with WidgetsBindingObserver {
-  AddGroupController ctrl = Get.find();
+class JoinGroupScreenState extends State<JoinGroupScreen> with WidgetsBindingObserver {
+  AddGroupController ctrl = Get.find<AddGroupController>();
 
   final MobileScannerController controller = MobileScannerController();
   StreamSubscription<Object?>? _subscription;
@@ -28,8 +28,7 @@ class JoinGroupScreenState extends State<JoinGroupScreen>
       case AppLifecycleState.hidden:
       case AppLifecycleState.paused:
         return;
-      case AppLifecycleState
-            .resumed: // Restart the scanner when the app is resumed.
+      case AppLifecycleState.resumed: // Restart the scanner when the app is resumed.
         // Don't forget to resume listening to the barcode events.
         _subscription = controller.barcodes.listen(_handleBarcode);
 
@@ -72,7 +71,7 @@ class JoinGroupScreenState extends State<JoinGroupScreen>
     unawaited(_subscription?.cancel());
     _subscription = null;
     super.dispose(); // Dispose the widget itself.
-    await controller.dispose(); // Finally, dispose of the controller.
+    controller.dispose(); // Finally, dispose of the controller.
   }
 
   void _handleBarcode(BarcodeCapture capture) {
@@ -89,7 +88,7 @@ class JoinGroupScreenState extends State<JoinGroupScreen>
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
-        title: AppText(text: Strings.joinGroup, size: 24, color: Colors.white),
+        title: Text(tr(Strings.joinGroup)),
         leading: IconButton(
           color: Colors.white,
           icon: const Icon(Icons.arrow_back_ios_rounded),

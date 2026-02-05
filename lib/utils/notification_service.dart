@@ -14,24 +14,17 @@ const AndroidNotificationChannel channel = AndroidNotificationChannel(
 FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
 
 Future<void> initializeFlutterLocalNotificationsPlugin() async {
-
   var initializationSettingsAndroid = const AndroidInitializationSettings('@mipmap/ic_launcher');
-
   var initializationSettings = InitializationSettings(android: initializationSettingsAndroid);
-
-  flutterLocalNotificationsPlugin.initialize(initializationSettings);
-
-  await flutterLocalNotificationsPlugin
-      .resolvePlatformSpecificImplementation<
-          AndroidFlutterLocalNotificationsPlugin>()
-      ?.createNotificationChannel(channel);
+  flutterLocalNotificationsPlugin.initialize( settings: initializationSettings);
+  await flutterLocalNotificationsPlugin.resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()?.createNotificationChannel(channel);
 }
 
 
 Future<void> showNotification(RemoteMessage message) async {
   AndroidNotificationDetails androidPlatformChannelSpecifics = AndroidNotificationDetails(
-    channel.id, // Use your own channel ID
-    channel.name, // Use your own channel ID
+    channel.id,
+    channel.name,
     channelDescription: channel.description,
     importance: Importance.max,
     icon: '@mipmap/ic_launcher',
@@ -50,11 +43,15 @@ Future<void> showNotification(RemoteMessage message) async {
 
 
 
+  final notificationId = (message.hashCode.abs() & 0x7FFFFFFF).clamp(1, 0x7FFFFFFF);
   await flutterLocalNotificationsPlugin.show(
-    message.notification.hashCode ?? 1,
-    message.notification?.title ?? '',
-    message.notification?.body ?? '',
-    platformChannelSpecifics,
-    payload: 'item x',
+    id : notificationId,
+    title:message.notification?.title ?? '',
+    body:message.notification?.body ?? '',
+    // notificationDetails:NotificationDetails(
+    //   android: AndroidNotificationDetails(channelId, channelName)
+    // )
+    // platformChannelSpecifics,
+    // payload: 'item x',,
   );
 }

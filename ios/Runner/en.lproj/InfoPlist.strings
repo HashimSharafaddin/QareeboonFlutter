@@ -1,0 +1,9 @@
+/* App name shown under icon (English) */
+"CFBundleDisplayName" = "Qareeboon";
+
+/* Location permission (when in use) */
+"NSLocationWhenInUseUsageDescription" = "Qareeboon needs your location to show you on the map, track your group, and alert when members leave the geofence.";
+/* Location permission (always / background) */
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "Qareeboon uses your location in the background to keep the group updated and send alerts when members go outside the geofence.";
+/* Camera permission (QR scan) */
+"NSCameraUsageDescription" = "Qareeboon uses the camera to scan QR codes to join a Hajj or Umrah group.";

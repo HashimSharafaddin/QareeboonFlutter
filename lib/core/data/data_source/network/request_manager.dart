@@ -1,10 +1,12 @@
 import 'dart:convert';
 import 'package:dio/dio.dart';
+import 'package:easy_localization/easy_localization.dart';
 
+import '../../../../config/strings.dart';
 import '../../../domain/utils/base_response.dart';
 import '../../../domain/utils/request_obj.dart';
 import '../../../domain/utils/result.dart';
-import 'client/dio_client.dart';
+import '../../api_client/dio_client.dart';
 
 
 class RequestManager {
@@ -59,22 +61,23 @@ class RequestManager {
       }
     }
 
-    on DioError catch (e, s)  {
-      if (e.message.contains('Network is unreachable') ||
-          e.message.contains('SocketException')) {
+    on DioException catch (e, s)  {
+      final msg = e.message ?? '';
+      if (msg.contains('Network is unreachable') ||
+          msg.contains('SocketException')) {
         object = BaseResponse(
             status: Status.Error,
             myData: null,
             result: Result(
-                ErrMsg: ErrorMessages.getErrorMessage(e.message, 14).toString(),
+                ErrMsg: ErrorMessages.getErrorMessage(msg, 14).toString(),
                 ErrNo: 14));
       }
-      else if (e.message.contains('time')) {
+      else if (msg.contains('time')) {
         object = BaseResponse(
             status: Status.Error,
             myData: null,
             result: Result(
-                ErrMsg: ErrorMessages.getErrorMessage(e.message, 522).toString(),
+                ErrMsg: ErrorMessages.getErrorMessage(msg, 522).toString(),
                 ErrNo: 522));
       }
       else {
@@ -89,7 +92,6 @@ class RequestManager {
                     ErrMsg: ErrorMessages.getErrorMessage(errMsg, errNo!).toString(),
                     ErrNo: errNo));
       }
-
     }
 
     return object;
@@ -104,20 +106,12 @@ class ErrorMessages {
   static String? getErrorMessage(String errorMsg, int errorNo) {
     switch (errorNo) {
       case 1:
-        return
-          "لا توجد بيانات";
-
-
+        return tr(Strings.noData);
       case 105:
-        return
-          "error occured";
-
+        return tr(Strings.errorOccurred);
       case 522:
       case 14:
-        return "time_out";
-
-
-
+        return tr(Strings.timeOut);
 
       default:
         return errorMsg;

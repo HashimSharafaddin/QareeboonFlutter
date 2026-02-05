@@ -1,5 +1,6 @@
  import 'dart:convert';
 import 'dart:typed_data';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -8,7 +9,6 @@ import 'package:hajj_tracking_app/core/representation/hajj_steps_dialog.dart';
 import 'package:hajj_tracking_app/features/groups/presentation/groupInfo/widget/member_list_item_widget.dart';
  import '../../../../../config/strings.dart';
 import '../../../../../core/representation/app_texts.dart';
-import '../../../../../core/representation/battery_icon.dart';
 import '../../../../../core/representation/qr_code_dialog.dart';
 import '../../../../../utils/common_methods.dart';
 import '../../../../map/domain/models/current_location.dart';
@@ -53,7 +53,8 @@ class GroupInfoScreenState extends State<GroupInfoScreen> {
     return
       Scaffold(
         appBar: AppBar(
-          title: AppText(text: Strings.groupInfo, size: 22, color: Colors.white),
+          title: Text(tr(Strings.groupInfo)),
+
           leading: IconButton(
             color: Colors.white,
             icon: const Icon(Icons.arrow_back_ios_rounded),
@@ -111,9 +112,9 @@ class GroupInfoScreenState extends State<GroupInfoScreen> {
                         Row(
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
-                            AppText(text: '${Strings.circleArea} : ' , size: 14, color: Colors.grey),
+                            AppText(text: '${tr(Strings.circleArea)} : ' , size: 14, color: Colors.grey),
                             SizedBox(width: 4,),
-                            AppText(text:  '${ctrl.groupData.value!.circleArea } ${Strings.meter}', size: 14, color: Colors.black),
+                            AppText(text:  '${ctrl.groupData.value!.circleArea } ${tr(Strings.meter)}', size: 14, color: Colors.black),
                           ],
                         ),
 
@@ -123,7 +124,7 @@ class GroupInfoScreenState extends State<GroupInfoScreen> {
                         Row(
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
-                            AppText(text: '${Strings.groupTypeName} : ' , size: 14, color: Colors.grey),
+                            AppText(text: '${tr(Strings.groupTypeName)} : ' , size: 14, color: Colors.grey),
                             SizedBox(width: 4,),
                             AppText(text:  '${ctrl.groupData.value!.groupTypeName }', size: 14, color: Colors.black),
                           ],
@@ -136,7 +137,7 @@ class GroupInfoScreenState extends State<GroupInfoScreen> {
                         Row(
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
-                            AppText(text: '${Strings.currentStep} : ' , size: 14, color: Colors.grey),
+                            AppText(text: '${tr(Strings.currentStep)} : ' , size: 14, color: Colors.grey),
                             const SizedBox(width: 4,),
                             AppText(
                                 text: getCurrentGroupStepName(int.tryParse(ctrl.groupData.value!.currentStep!)!,ctrl.groupData.value!.groupType!),
@@ -168,7 +169,7 @@ class GroupInfoScreenState extends State<GroupInfoScreen> {
 
                         Padding(
                             padding: EdgeInsets.symmetric(vertical: 15),
-                            child: AppText(text: Strings.members, size: 16, color: Colors.black)),
+                            child: AppText(text: tr(Strings.members), size: 16, color: Colors.black)),
                         ctrl.membersList.isNotEmpty?
                         Column(children: getMembersWidget(ctrl.membersList)):Container()
                       ]

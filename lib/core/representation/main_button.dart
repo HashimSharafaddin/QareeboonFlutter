@@ -16,7 +16,7 @@ class MainButton extends StatelessWidget {
     super.key,
     required this.text,
     required this.onTap,
-    this.fontSize = 14,
+    this.fontSize = 16,
     this.prefixWidget,
     this.suffixWidget,
     this.color = colorPrimary,

@@ -1,4 +1,7 @@
+import 'dart:io';
+
 import 'package:another_flushbar/flushbar.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
@@ -6,15 +9,10 @@ import 'package:get/get.dart';
 import 'package:hajj_tracking_app/config/strings.dart';
 import 'package:hajj_tracking_app/utils/shared_prefrences_helper.dart';
 import 'package:intl/intl.dart' as intl;
-import 'dart:io';
-import 'package:flutter/material.dart';
 
 import '../config/colors.dart';
 import '../core/representation/enable_location_dialog.dart';
 import '../features/groups/domain/models/hajj_steps_model.dart';
-
-
-
 
 
 class CommonMethods {
@@ -111,8 +109,10 @@ Future<Position?> getCurrentLocationPosition(BuildContext context) async {
 
 
 
-  // Get the current location of the user
-  return Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.high);
+  // Get the current location of the user (geolocator 13+: use locationSettings)
+  return Geolocator.getCurrentPosition(
+    locationSettings: const LocationSettings(accuracy: LocationAccuracy.high),
+  );
 
 }
 
@@ -123,30 +123,29 @@ String getCurrentGroupStepName(int step, String groupType){
 
   if(groupType=='1') {
     switch (step) {
-      case 1:stpName = 'الإحرام';
-      case 2:stpName = 'التوجه إلى مكه';
-      case 3:stpName = 'الطواف بالبيت الحرام';
-      case 4:stpName = 'السعي بين الصفا والمروة';
-      case 5:stpName = 'المبيت بمنى';
-      case 6:stpName = 'الوقوف بعرفة';
-      case 7:stpName = 'المبيت بمزدلفة';
-      case 8:stpName = 'رمي جمرة العقبة';
-      case 9:stpName = 'الهدي والتحلل';
-      case 10: stpName = 'طواف الإفاضة';
-      case 11: stpName = 'رمي الجمرات';
-      case 12: stpName = 'طواف الوداع';
+      case 1: stpName = tr(Strings.step_ihram);
+      case 2: stpName = tr(Strings.step_to_makkah);
+      case 3: stpName = tr(Strings.step_tawaf_house);
+      case 4: stpName = tr(Strings.step_saaee);
+      case 5: stpName = tr(Strings.step_stay_mina);
+      case 6: stpName = tr(Strings.step_arafa);
+      case 7: stpName = tr(Strings.step_muzdalifa);
+      case 8: stpName = tr(Strings.step_ramy_agaba);
+      case 9: stpName = tr(Strings.step_hady_tahallul);
+      case 10: stpName = tr(Strings.step_tawaf_ifada);
+      case 11: stpName = tr(Strings.step_ramy_jamarat);
+      case 12: stpName = tr(Strings.step_tawaf_widaa);
     }
   }
   else if(groupType=='2'){
     switch (step) {
-      case 1: stpName = 'الإحرام';
-      case 2: stpName = 'التوجه إلى مكه';
-      case 3: stpName = 'الطواف بالبيت الحرام';
-      case 4: stpName = 'السعي بين الصفا والمروة';
+      case 1: stpName = tr(Strings.step_ihram);
+      case 2: stpName = tr(Strings.step_to_makkah);
+      case 3: stpName = tr(Strings.step_tawaf_house);
+      case 4: stpName = tr(Strings.step_saaee);
       case 5: stpName = '';
     }
   }
-
 
   return stpName;
 }
@@ -156,23 +155,23 @@ String getCurrentGroupStepName(int step, String groupType){
 List<HajjStepsModel> getStepsList(){
 
   var list = [
-    HajjStepsModel(type: '1', name: 'الإحرام', order: '1', isLastFlag: '0'),
-    HajjStepsModel(type: '1', name: 'التوجه إلى مكه', order: '2' , isLastFlag: '0' ),
-    HajjStepsModel(type: '1', name: 'الطواف بالبيت الحرام', order: '3', isLastFlag:'0' ),
-    HajjStepsModel(type: '1', name: 'السعي بين الصفا والمروة', order: '4', isLastFlag:'0' ),
-    HajjStepsModel(type: '1', name: 'المبيت بمنى', order: '5' , isLastFlag: '0'),
-    HajjStepsModel(type: '1', name: 'الوقوف بعرفة', order: '6', isLastFlag: '0'),
-    HajjStepsModel(type: '1', name: 'المبيت بمزدلفة', order: '7', isLastFlag: '0'),
-    HajjStepsModel(type: '1', name: 'رمي جمرة العقبة', order: '8', isLastFlag: '0'),
-    HajjStepsModel(type: '1', name: 'الهدي والتحلل', order: '9', isLastFlag:'0' ),
-    HajjStepsModel(type: '1', name:  'طواف الإفاضة', order: '10', isLastFlag: '0'),
-    HajjStepsModel(type: '1', name:  'رمي الجمرات', order: '11', isLastFlag: '0'),
-    HajjStepsModel(type: '1', name:  'طواف الوداع', order: '12', isLastFlag: '1'),
+    HajjStepsModel(type: '1', name: Strings.step_ihram, order: '1', isLastFlag: '0'),
+    HajjStepsModel(type: '1', name: Strings.step_to_makkah, order: '2', isLastFlag: '0'),
+    HajjStepsModel(type: '1', name: Strings.step_tawaf_house, order: '3', isLastFlag: '0'),
+    HajjStepsModel(type: '1', name: Strings.step_saaee, order: '4', isLastFlag: '0'),
+    HajjStepsModel(type: '1', name: Strings.step_stay_mina, order: '5', isLastFlag: '0'),
+    HajjStepsModel(type: '1', name: Strings.step_arafa, order: '6', isLastFlag: '0'),
+    HajjStepsModel(type: '1', name: Strings.step_muzdalifa, order: '7', isLastFlag: '0'),
+    HajjStepsModel(type: '1', name: Strings.step_ramy_agaba, order: '8', isLastFlag: '0'),
+    HajjStepsModel(type: '1', name: Strings.step_hady_tahallul, order: '9', isLastFlag: '0'),
+    HajjStepsModel(type: '1', name: Strings.step_tawaf_ifada, order: '10', isLastFlag: '0'),
+    HajjStepsModel(type: '1', name: Strings.step_ramy_jamarat, order: '11', isLastFlag: '0'),
+    HajjStepsModel(type: '1', name: Strings.step_tawaf_widaa, order: '12', isLastFlag: '1'),
 
-    HajjStepsModel(type: '2', name: 'الإحرام', order: '1', isLastFlag: '0'),
-    HajjStepsModel(type: '2', name: 'التوجه إلى مكه', order: '2', isLastFlag: '0'),
-    HajjStepsModel(type: '2', name: 'الطواف بالبيت الحرام' , order: '3', isLastFlag: '0' ),
-    HajjStepsModel(type: '2', name: 'السعي بين الصفا والمروة' , order: '4', isLastFlag: '1' )
+    HajjStepsModel(type: '2', name: Strings.step_ihram, order: '1', isLastFlag: '0'),
+    HajjStepsModel(type: '2', name: Strings.step_to_makkah, order: '2', isLastFlag: '0'),
+    HajjStepsModel(type: '2', name: Strings.step_tawaf_house, order: '3', isLastFlag: '0'),
+    HajjStepsModel(type: '2', name: Strings.step_saaee, order: '4', isLastFlag: '1'),
   ];
   return list;
 }

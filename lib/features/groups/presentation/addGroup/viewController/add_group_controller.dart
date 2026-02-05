@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:hajj_tracking_app/config/app_routes.dart';
@@ -22,7 +23,7 @@ class AddGroupController extends GetxController {
 
 
   Future<void> startAddNewGroup(String name, String desc, String circleArea, String groupType) async {
-    openProgressDialog(Strings.addGroup);
+    openProgressDialog(tr(Strings.addGroup));
      var currentPosition = await getCurrentLocationPosition(Get.overlayContext!);
      if(currentPosition!=null){
       addNewGroup(name, desc,  '${currentPosition.latitude},${currentPosition.longitude}',circleArea, groupType);
@@ -89,7 +90,7 @@ class AddGroupController extends GetxController {
   Future<void> joinGroup(String gId, String gCode, String latLong) async {
 
     var usr = getUser();
-    openProgressDialog(Strings.joinGroup);
+    openProgressDialog(tr(Strings.joinGroup));
     var request = AddGroupRequest(
         userId: usr.uID.toString(),
         gId: gId,

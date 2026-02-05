@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
@@ -44,6 +45,7 @@ class MessageDetailsDialogState extends State<MessageDetailsDialog> {
     return
       Dialog(
         insetPadding: const EdgeInsets.symmetric(horizontal: 25.0, vertical: 30.0),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         child:
         Padding(padding: const EdgeInsets.all(15),
           child:
@@ -90,7 +92,7 @@ class MessageDetailsDialogState extends State<MessageDetailsDialog> {
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
                         AppText(
-                            text: widget.msgType == MessagingController.inboxMsg ? '${Strings.from} : ' : '${Strings.to} : ',
+                            text: widget.msgType == MessagingController.inboxMsg ? '${tr(Strings.from)} : ' : '${tr(Strings.to)} : ',
                             size: 14,
                             color: Colors.grey),
 
@@ -123,7 +125,7 @@ class MessageDetailsDialogState extends State<MessageDetailsDialog> {
                     CustomInputWidget(
                         keyboardType: TextInputType.text,
                         kController: titleTextCtrl,
-                        topLabel: Strings.msgTitle,
+                        topLabel: tr(Strings.msgTitle),
                         action: TextInputAction.next,
                         isEditable: false,
                         onSaved: (newValue) {}),
@@ -132,11 +134,11 @@ class MessageDetailsDialogState extends State<MessageDetailsDialog> {
 
                     CustomInputWidget(
                       kController: msgBodyTextCtrl,
-                      topLabel: Strings.msgContent,
+                      topLabel: tr(Strings.msgContent),
                       maxLines: 5,
                       isEditable: false,
                       validator: (value) {
-                        if(value==null||value.isEmpty) return  Strings.enterValue;
+                        if(value==null||value.isEmpty) return tr(Strings.enterValue);
                         return null;
                       },
                       onSaved: (newValue) {},

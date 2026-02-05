@@ -1,90 +1,115 @@
 class Strings {
-  static String app_name = "Qareeboon";
+  static String app_name = "app_name";
   static String change_language = "change_language";
 
+  static String circleArea = "circleArea";
+  static String groupTypeName = "groupTypeName";
+  static String currentStep = "currentStep";
+  static String nextStep = "nextStep";
+  static String age = "age";
+  static String gender = "gender";
+  static String mobile = "mobile";
+  static String lastActive = "lastActive";
+  static String meter = "meter";
+  static String members = "members";
+  static String groupInfo = "groupInfo";
+  static String accountInfo = "accountInfo";
+  static String addGroup = "addGroup";
+  static String joinGroup = "joinGroup";
+  static String exitGroup = "exitGroup";
+  static String deleteGroup = "deleteGroup";
+  static String myLocation = "myLocation";
+  static String scanQrToJoin = "scanQrToJoin";
+  static String groupQrCode = "groupQrCode";
+  static String gatheringPoint = "gatheringPoint";
+  static String manageSteps = "manageSteps";
+  static String specifyLayer = "specifyLayer";
+  static String layer = "layer";
+  static String sendMessage = "sendMessage";
 
+  static String enterValue = "enterValue";
+  static String enter = "enter";
+  static String save = "save";
 
-  static String circleArea = "النطاق الجغرافي بالمتر";
-  static String groupTypeName = "نوع الفريضة";
-  static String currentStep = "المنسك الحالي";
-  static String nextStep = "المنسك التالي";
-  static String age = "العمر";
-  static String gender = "الجنس";
-  static String mobile = "الجوال";
-  static String lastActive = "آخر ظهور";
-  static String meter = "متر";
-  static String members = "الأعضاء";
-  static String groupInfo = 'بيانات المجموعة';
-  static String accountInfo = 'بيانات الحساب';
-  static String addGroup = 'إضافة مجموعة';
-  static String joinGroup = 'إنضمام لمجموعة';
-  static String exitGroup = 'مغادرة المجموعة';
-  static String deleteGroup = 'حذف المجموعة';
-  static String myLocation = 'موقعي';
-  static String scanQrToJoin = 'امسح كود المجموعة للإنضمام';
-  static String groupQrCode = 'كود المجموعة';
-  static String gatheringPoint = 'نقطة تجمع';
-  static String manageSteps = 'إدارة المناسك';
-  static String specifyLayer = 'تحديد الطابق';
-  static String layer = 'الطابق';
-  static String sendMessage = 'إرسال رسالة';
+  static String noData = "noData";
 
-  static String enterValue = "ادخل قيمة";
-  static String enter = "ادخل";
-  static String save = "حفظ";
+  static String male = "male";
+  static String female = "female";
 
-  static String noData = "لا توجد بيانات";
+  static String messages = "messages";
+  static String to = "to";
+  static String from = "from";
+  static String send = "send";
+  static String sentMsg = "sentMsg";
+  static String inboxMsg = "inboxMsg";
+  static String msgTitle = "msgTitle";
+  static String msgContent = "msgContent";
 
-  static String male = "ذكر";
-  static String female = "أنثى";
+  static String search = "search";
+  static String chooseMember = "chooseMember";
 
-  static String messages = "الرسائل";
-  static String to = "الى";
-  static String from = "من";
-  static String send = "ارسال";
-  static String sentMsg = "المرسلة";
-  static String inboxMsg = "الواردة";
-  static String msgTitle = "العنوان";
-  static String msgContent = "نص الرسالة";
+  static String fName = "fName";
+  static String lName = "lName";
+  static String email = "email";
+  static String emailOrMobile = "emailOrMobile";
+  static String username = "username";
+  static String password = "password";
+  static String passwordConfirm = "passwordConfirm";
 
-  static String search = "بحث";
-  static String chooseMember = "اختر عضو";
+  static String loginLbl = "loginLbl";
+  static String login = "login";
+  static String registerLbl = "registerLbl";
+  static String register = "register";
+  static String please_wait = "please_wait";
 
-  static String fName = "الإسم الأول";
-  static String lName = "الإسم الأخير";
-  static String email = "الإيميل";
-  static String emailOrMobile = "الإيميل أو الجوال";
-  static String username = "اسم المستخدم";
-  static String password = "كلمة المرور";
+  static String logOut = "logOut";
+  static String outCircle = "outCircle";
+  static String passwordLengthMsg = "passwordLengthMsg";
 
-  static String loginLbl = "لديك حساب ؟ قم ب";
-  static String login = "تسجيل الدخول";
-  static String registerLbl = " ليس لديك حساب ؟ قم ب";
-  static String register = "التسجيل";
-  static String please_wait = "يرجى الانتظار";
+  static String location = "location";
+  static String must_enable_gps = "must_enable_gps";
+  static String must_enable_location_perm = "must_enable_location_perm";
+  static String cancel = "cancel";
+  static String ok = "ok";
+  static String confirmation = "confirmation";
 
-  static String logOut = "تسجيل الخروج";
-  static String outCircle = "خارج النطاق";
-  static String passwordLengthMsg = "كلمة المرور يجب أن تتكون من 6 رموز على الأقل";
+  static String gatheringPointIsAdded = "gatheringPointIsAdded";
+  static String exit = "exit";
+  static String onBoardingTitle1 = "onBoardingTitle1";
+  static String onBoardingBody1 = "onBoardingBody1";
 
+  static String onBoardingTitle2 = "onBoardingTitle2";
+  static String onBoardingBody2 = "onBoardingBody2";
 
-  static String location = "الموقع";
-  static String must_enable_gps = "يجب تشغيل ال Gps";
-  static String must_enable_location_perm = "يجب منح إذن الوصول للموقع الجغرافي";
-  static String cancel = "إلغاء";
-  static String ok = "حسناً";
-  static String confirmation = "تأكيد ؟";
+  static String onBoardingTitle3 = "onBoardingTitle3";
+  static String onBoardingBody3 = "onBoardingBody3";
 
+  // Gathering point & group form labels
+  static String pointName = "pointName";
+  static String description = "description";
+  static String time = "time";
+  static String confirmGatheringMembers = "confirmGatheringMembers";
+  static String groupName = "groupName";
+  static String ritualHajj = "ritualHajj";
+  static String ritualUmrah = "ritualUmrah";
+  static String goToNextRitual = "goToNextRitual";
+  static String gatheringPointAlreadyExists = "gatheringPointAlreadyExists";
+  static String languageArabic = "languageArabic";
+  static String languageEnglish = "languageEnglish";
+  static String errorOccurred = "errorOccurred";
+  static String timeOut = "timeOut";
 
-  static String gatheringPointIsAdded = "هناك نقطة تجمع يجب التوجه إليها";
-  static String exit = "خروج";
-  static String onBoardingTitle1 = "تحسين تجربة الحجاج والمعتمرين";
-  static String onBoardingBody1  = "يُسهّل تطبيق قريبون إدارة المجموعات داخل المسجد الحرام، مما يعزز من تجربة الحجاج والمعتمرين ويضمن راحتهم أثناء أداء المناسك";
-
-  static String onBoardingTitle2 = "إدارة المناسك بسهولة";
-  static String onBoardingBody2 = "تمكن من إدارة مجموعتك وتنظيم المناسك بفعالية ، لضمان تجربة حج وعمرة منظمة وميسرة";
-
-  static String onBoardingTitle3 = "تتبع فوري";
-  static String onBoardingBody3 = "تابع مواقع أفراد مجموعتك في الوقت الفعلي، وأضمن بقائهم داخل الحدود افتراضية المحددة";
-
+  // Hajj / Umrah step names (translation keys)
+  static String step_ihram = "step_ihram";
+  static String step_to_makkah = "step_to_makkah";
+  static String step_tawaf_house = "step_tawaf_house";
+  static String step_saaee = "step_saaee";
+  static String step_stay_mina = "step_stay_mina";
+  static String step_arafa = "step_arafa";
+  static String step_muzdalifa = "step_muzdalifa";
+  static String step_ramy_agaba = "step_ramy_agaba";
+  static String step_hady_tahallul = "step_hady_tahallul";
+  static String step_tawaf_ifada = "step_tawaf_ifada";
+  static String step_ramy_jamarat = "step_ramy_jamarat";
+  static String step_tawaf_widaa = "step_tawaf_widaa";
 }

@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:hajj_tracking_app/config/app_dimensions.dart';
 import 'package:hajj_tracking_app/core/representation/app_texts.dart';
@@ -86,7 +87,7 @@ class MemberInfoWidget extends StatelessWidget {
                           Row(
                             crossAxisAlignment: CrossAxisAlignment.center,
                             children: [
-                              Text(Strings.mobile, style: TextStyle(fontSize: 12, color: Colors.grey)),
+                              Text(tr(Strings.mobile), style: TextStyle(fontSize: 12, color: Colors.grey)),
                               SizedBox(width: 4,),
                               Text(model.mobile!, style: TextStyle(fontSize: 12, color: Colors.black)),
                             ],
@@ -97,7 +98,7 @@ class MemberInfoWidget extends StatelessWidget {
                           Row(
                             crossAxisAlignment: CrossAxisAlignment.center,
                             children: [
-                              Text(Strings.age, style: TextStyle(fontSize: 12, color: Colors.grey)),
+                              Text(tr(Strings.age), style: TextStyle(fontSize: 12, color: Colors.grey)),
                               SizedBox(width: 4,),
                               Text(model.age!, style: TextStyle(fontSize: 12, color: Colors.black)),
 
@@ -109,7 +110,7 @@ class MemberInfoWidget extends StatelessWidget {
                           Row(
                             crossAxisAlignment: CrossAxisAlignment.center,
                             children: [
-                              Text(Strings.lastActive, style: TextStyle(fontSize: 12, color: Colors.grey)),
+                              Text(tr(Strings.lastActive), style: TextStyle(fontSize: 12, color: Colors.grey)),
                               SizedBox(width: 4,),
                               Text(model.gpsDate!, style: TextStyle(fontSize: 12,
                                   color: model.isOnline? Colors.green: Colors.red

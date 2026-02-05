@@ -32,8 +32,9 @@ class MyExpandableFabItem extends StatelessWidget {
       ),
 
       Container(
+          decoration: BoxDecoration(borderRadius: BorderRadius.circular(8), color: Colors.white.withOpacity(0.5)),
+          padding: EdgeInsets.all(5),
           margin: const EdgeInsets.only(top: 4),
-          padding: const EdgeInsets.all(4),
           child: AppText(text: title, size: 12, color: Colors.black, isBold: true,))
     ],
   );

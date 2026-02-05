@@ -6,24 +6,23 @@ import 'package:hajj_tracking_app/features/auth/presentation/register/view/regis
 import 'package:hajj_tracking_app/features/groups/presentation/groupInfo/view/group_info_screen.dart';
 import 'package:hajj_tracking_app/features/map/presentation/mapScreen/view/map_screen.dart';
 import 'package:hajj_tracking_app/features/groups/presentation/messaging/view/messaging_screen.dart';
-import 'package:hajj_tracking_app/features/splash/presentation/screens/splash/splash_screen.dart';
-
+import 'package:hajj_tracking_app/features/splash/splash_screen.dart';
 import '../features/auth/presentation/profile/view/profile_screen.dart';
 import '../features/groups/presentation/addGroup/view/add_group_screen.dart';
 import '../features/groups/presentation/addGroup/view/join_group_screen.dart';
 import '../features/map/presentation/gatheringPoints/view/add_gather_point_screen.dart';
-import '../features/splash/presentation/screens/onboarding/onboarding_screen.dart';
+import '../features/onboarding/onboarding_screen.dart';
 
-const String routeOnBoardingScreen = '/10';
-const String routeLoginScreen = '/100';
-const String routeRegisterScreen = '/110';
-const String routeMapScreen = '/120';
-const String routeProfileScreen = '/130';
-const String routeAddGroupScreen = '/140';
-const String routeGroupInfoScreen = '/150';
-const String routeJoinGroupScreen = '/160';
-const String addGatherPointScreen = '/170';
-const String messagingScreen = '/180';
+const String routeOnBoardingScreen = '/onboarding';
+const String routeLoginScreen = '/login';
+const String routeRegisterScreen = '/register';
+const String routeMapScreen = '/map';
+const String routeProfileScreen = '/profile';
+const String routeAddGroupScreen = '/addGroup';
+const String routeGroupInfoScreen = '/groupInfo';
+const String routeJoinGroupScreen = '/joinGroup';
+const String addGatherPointScreen = '/addGatherPoint';
+const String messagingScreen = '/messages';
 
 var transitionTime = const Duration(milliseconds: 200);
 

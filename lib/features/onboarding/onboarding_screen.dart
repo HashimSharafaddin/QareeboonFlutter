@@ -1,24 +1,21 @@
 
-import 'dart:async';
-import 'dart:ffi';
-
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:hajj_tracking_app/config/app_dimensions.dart';
-import 'package:hajj_tracking_app/config/strings.dart';
-import 'package:hajj_tracking_app/features/splash/presentation/screens/onboarding/onboarding_widget_one.dart';
-import 'package:hajj_tracking_app/features/splash/presentation/screens/onboarding/onboarding_widget_three.dart';
-import 'package:hajj_tracking_app/utils/common_methods.dart';
+
+
 import 'package:hajj_tracking_app/utils/shared_prefrences_helper.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../../../config/app_routes.dart';
 import '../../../../../config/colors.dart';
-import '../../../../../core/representation/app_texts.dart';
+import 'onboarding_widget_one.dart';
+import 'onboarding_widget_three.dart';
 import 'onboarding_widget_two.dart';
+
 
 
 

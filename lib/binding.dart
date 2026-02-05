@@ -5,7 +5,7 @@ import 'package:hajj_tracking_app/features/groups/data/repository/groups_reposit
 import 'package:hajj_tracking_app/features/groups/presentation/addGroup/viewController/add_group_controller.dart';
 import 'package:hajj_tracking_app/features/map/presentation/gatheringPoints/viewController/gather_point_controller.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'core/data/data_source/network/client/dio_client.dart';
+import 'core/data/api_client/dio_client.dart';
 import 'core/data/data_source/network/request_manager.dart';
 import 'features/auth/data/repository/auth_repository_impl.dart';
 import 'features/groups/presentation/groupInfo/viewController/group_info_controller.dart';
@@ -25,15 +25,12 @@ Future<void> init() async {
 
   Get.lazyPut(() => RequestManager(api: Get.find()), fenix: true);
 
-
   Get.lazyPut(() => MapRepositoryImpl(requestManager: Get.find()), fenix: true);
   Get.lazyPut(() => AuthRepositoryImpl(requestManager: Get.find()), fenix: true);
   Get.lazyPut(() => GroupsRepositoryImpl(requestManager: Get.find()), fenix: true);
 
-
   Get.lazyPut(() => RegisterController(authRepository: Get.find<AuthRepositoryImpl>(), preferences: Get.find()), fenix: true);
   Get.lazyPut(() => LoginController(authRepository: Get.find<AuthRepositoryImpl>(), preferences: Get.find()), fenix: true);
-  // Get.lazyPut(() => ProfileController(authRepository: Get.find<AuthRepositoryImpl>(), preferences: Get.find()), fenix: true);
 
 
   Get.lazyPut(() => MapScreenController(

@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -50,7 +51,7 @@ class ManageStepsDialogState extends State<ManageStepsDialog> {
     return Dialog(
       insetPadding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 5.0),
       alignment: AlignmentDirectional.center,
-      shape: RoundedRectangleBorder(side: const BorderSide(color: Colors.white,), borderRadius: BorderRadius.circular(0.0)),
+      shape: RoundedRectangleBorder(side: const BorderSide(color: Colors.white), borderRadius: BorderRadius.circular(16)),
       child: Padding(
         padding: EdgeInsets.all(10),
         child: Column(
@@ -62,7 +63,7 @@ class ManageStepsDialogState extends State<ManageStepsDialog> {
               padding: EdgeInsets.symmetric(horizontal: 8),
               child: Row(
                 children: [
-                  AppText(size: 16, text: Strings.manageSteps, color: colorPrimary, isBold: true,),
+                  AppText(size: 16, text: tr(Strings.manageSteps), color: colorPrimary, isBold: true,),
                   Expanded(child: Container()),
                   IconButton(icon: Icon(CupertinoIcons.clear_circled, size: 25, color: Colors.black),
                       onPressed: () {Navigator.pop(context); // Close the bottom sheet
@@ -79,7 +80,7 @@ class ManageStepsDialogState extends State<ManageStepsDialog> {
             Row(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                AppText(text: '${Strings.currentStep} : ' , size: 14, color: Colors.grey),
+                AppText(text: '${tr(Strings.currentStep)} : ' , size: 14, color: Colors.grey),
                 SizedBox(width: 4,),
                 AppText(
                     text: getCurrentGroupStepName(int.parse(widget.currentStep), widget.groupType),
@@ -94,7 +95,7 @@ class ManageStepsDialogState extends State<ManageStepsDialog> {
             Row(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                AppText(text: '${Strings.nextStep} : ' , size: 14, color: Colors.grey),
+                AppText(text: '${tr(Strings.nextStep)} : ' , size: 14, color: Colors.grey),
                 SizedBox(width: 4,),
                 AppText(
                     text: getCurrentGroupStepName(int.tryParse(widget.currentStep)!+1, widget.groupType),
@@ -115,7 +116,7 @@ class ManageStepsDialogState extends State<ManageStepsDialog> {
               ctrl.isDataLoading.value?
               CircularProgressIndicator():
               MainButton(
-                  text: 'الانتقال للمنسك التالي',
+                  text: tr(Strings.goToNextRitual),
                   onTap: () {
                     ctrl.updateStep('${int.tryParse(widget.currentStep)!+1}');
                   }

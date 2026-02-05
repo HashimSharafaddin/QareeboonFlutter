@@ -1,9 +1,11 @@
 import 'dart:async';
- import 'package:flutter/cupertino.dart';
+
+import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
- import 'package:flutter_expandable_fab/flutter_expandable_fab.dart';
+import 'package:flutter_expandable_fab/flutter_expandable_fab.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
@@ -284,7 +286,7 @@ class MapScreenState extends State<MapScreen> {
 
       ctrl.userIsGroupCreator.value ?
       MyExpandableFabItem(
-          title: Strings.deleteGroup,
+          title: tr(Strings.deleteGroup),
           icon: const Icon(Icons.delete_forever_sharp, size: 25, color: colorPrimary),
           onClick: () {
             final state = _expandableFabKey.currentState;
@@ -297,8 +299,8 @@ class MapScreenState extends State<MapScreen> {
               builder: (BuildContext context) {
                 return
                   ConfirmationDialog(
-                      title: Strings.deleteGroup,
-                      message: Strings.confirmation,
+                      title: tr(Strings.deleteGroup),
+                      message: tr(Strings.confirmation),
                       onConfirm: () {
                         ctrl.deleteGroup();
                       });
@@ -308,7 +310,7 @@ class MapScreenState extends State<MapScreen> {
           }) :
           // not creator
       MyExpandableFabItem(
-          title: Strings.exitGroup,
+          title: tr(Strings.exitGroup),
           icon: const Icon(Icons.exit_to_app, size: 25, color:colorPrimary),
           onClick: () {
             final state = _expandableFabKey.currentState;
@@ -320,8 +322,8 @@ class MapScreenState extends State<MapScreen> {
               builder: (BuildContext context) {
                 return
                   ConfirmationDialog(
-                      title: Strings.exitGroup,
-                      message: Strings.confirmation,
+                      title: tr(Strings.exitGroup),
+                      message: tr(Strings.confirmation),
                       onConfirm: () {
                         ctrl.exitGroup();
                       });
@@ -334,7 +336,7 @@ class MapScreenState extends State<MapScreen> {
 
 
       MyExpandableFabItem(
-          title: Strings.groupInfo,
+          title: tr(Strings.groupInfo),
           icon: const Icon(Icons.info_outlined, size: 25, color: colorPrimary),
           onClick: () {
             final state = _expandableFabKey.currentState;
@@ -346,10 +348,8 @@ class MapScreenState extends State<MapScreen> {
 
       ctrl.userIsGroupCreator.value ?
       MyExpandableFabItem(
-          title: Strings.manageSteps,
-          // icon: const Icon(Icons.manage_history, size: 25, color: colorPrimary),
-          icon:
-          Image.asset(ProjectAssets.icons.icHajjPerson.path, fit: BoxFit.cover, width: 25, height: 25,),
+          title: tr(Strings.manageSteps),
+          icon: Image.asset(ProjectAssets.icons.icHajjPerson.path, fit: BoxFit.cover, width: 25, height: 25,),
           onClick: () {
             final state = _expandableFabKey.currentState;
             if (state != null) state.toggle();
@@ -370,7 +370,7 @@ class MapScreenState extends State<MapScreen> {
           }) :
 
       MyExpandableFabItem(
-          title: Strings.currentStep,
+          title: tr(Strings.currentStep),
           icon: const Icon(CupertinoIcons.arrow_swap, size: 25, color: colorPrimary),
           onClick: () {
             final state = _expandableFabKey.currentState;
@@ -392,7 +392,7 @@ class MapScreenState extends State<MapScreen> {
 
       ctrl.userIsGroupCreator.value ?
       MyExpandableFabItem(
-          title: Strings.gatheringPoint,
+          title: tr(Strings.gatheringPoint),
           icon: const Icon(Icons.group_add_outlined, size: 25, color: colorPrimary),
           onClick: () {
             final state = _expandableFabKey.currentState;
@@ -401,7 +401,7 @@ class MapScreenState extends State<MapScreen> {
           }) :
 
       MyExpandableFabItem(
-          title: Strings.specifyLayer,
+          title: tr(Strings.specifyLayer),
           icon: const Icon(Icons.layers, size: 25, color: colorPrimary),
           onClick: () {
             final state = _expandableFabKey.currentState;
@@ -421,7 +421,7 @@ class MapScreenState extends State<MapScreen> {
   getUserWithoutGroupFabs(){
     return [
         MyExpandableFabItem(
-            title: Strings.addGroup,
+            title: tr(Strings.addGroup),
             icon: const Icon(Icons.create, size: 25, color: colorPrimary),
             onClick: () async {
               final state = _expandableFabKey.currentState;
@@ -433,7 +433,7 @@ class MapScreenState extends State<MapScreen> {
 
             }),
         MyExpandableFabItem(
-            title: Strings.joinGroup,
+            title: tr(Strings.joinGroup),
             icon: const Icon(Icons.group_add_outlined, size: 25, color: colorPrimary),
             onClick: () async {
               final state = _expandableFabKey.currentState;
@@ -454,7 +454,7 @@ class MapScreenState extends State<MapScreen> {
     SharedPreferences prefs = ctrl.preferences;
     var pointIsExist = prefs.getBool(gatherPointExistPref) ?? false;
     if(pointIsExist){
-      CommonMethods.showMySnackBar(context, Text('هناك نقطة تجمع نشطة بالفعل'));
+      CommonMethods.showMySnackBar(context, Text(tr(Strings.gatheringPointAlreadyExists)));
     }
     else {
 
@@ -478,6 +478,7 @@ class MapScreenState extends State<MapScreen> {
         return
           Dialog(
               insetPadding: const EdgeInsets.symmetric(horizontal: 25.0, vertical: 30.0),
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
               child:
               Padding(padding: EdgeInsets.all(15),
                 child:
@@ -486,11 +487,11 @@ class MapScreenState extends State<MapScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
 
-                    Text(  Strings.exit, style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),),
+                    Text(tr(Strings.exit), style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),),
 
                     const SizedBox(height: 30,),
 
-                    AppText(text: Strings.confirmation , size:  16,),
+                    AppText(text: tr(Strings.confirmation), size: 16,),
 
                     const SizedBox(height: 30,),
 
@@ -501,7 +502,7 @@ class MapScreenState extends State<MapScreen> {
 
                         Flexible(
                           child: MainButton(
-                            text: Strings.cancel,
+                            text: tr(Strings.cancel),
                             color: backgroundGray,
                             textColor: colorPrimary,
                             onTap: () {
@@ -515,7 +516,7 @@ class MapScreenState extends State<MapScreen> {
 
                         Flexible(
                           child: MainButton(
-                            text: Strings.ok,
+                            text: tr(Strings.ok),
                             onTap: () {Navigator.of(context).pop<bool>(true);}),
                         )
                       ],

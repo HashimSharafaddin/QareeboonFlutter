@@ -1,0 +1,9 @@
+/* App name shown under icon (Arabic) */
+"CFBundleDisplayName" = "قريبون";
+
+/* Location permission (when in use) */
+"NSLocationWhenInUseUsageDescription" = "يحتاج قريبون إلى موقعك لعرضك على الخريطة وتتبع مجموعتك والتنبيه عند خروج أحد الأعضاء من النطاق الجغرافي.";
+/* Location permission (always / background) */
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "يستخدم قريبون موقعك في الخلفية لتحديث المجموعة والتنبيه عند خروج الأعضاء من النطاق الجغرافي.";
+/* Camera permission (QR scan) */
+"NSCameraUsageDescription" = "يستخدم قريبون الكاميرا لمسح رمز QR للانضمام إلى مجموعة حج أو عمرة.";

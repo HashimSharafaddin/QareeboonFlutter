@@ -1,4 +1,5 @@
 import 'package:dropdown_search/dropdown_search.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:hajj_tracking_app/config/app_dimensions.dart';
@@ -86,7 +87,7 @@ class SendMessageBottomSheetState extends State<SendMessageBottomSheet> {
                 Padding(
                   padding: EdgeInsetsDirectional.only(start: 5, end: 5),
                   child: AppText(
-                    text: Strings.sendMessage,
+                    text: tr(Strings.sendMessage),
                     size: 16,
                     color: colorPrimary,
                   ),
@@ -113,7 +114,7 @@ class SendMessageBottomSheetState extends State<SendMessageBottomSheet> {
                             padding: EdgeInsets.symmetric(
                                 horizontal: 10, vertical: 5),
                             child: AppText(
-                              text: Strings.members,
+                              text: tr(Strings.members),
                               size: 12,
                             )),
                         Container(
@@ -128,41 +129,39 @@ class SendMessageBottomSheetState extends State<SendMessageBottomSheet> {
                             popupProps: PopupProps.menu(
                               showSelectedItems: true,
                               showSearchBox: true,
-                              itemBuilder: _dropDownRepresentativeItemBuilder,
-                              isFilterOnline: true,
+                              itemBuilder: (context, item, isDisabled, isSelected) => _dropDownRepresentativeItemBuilder(context, item, isSelected),
+                              // isFilterOnline: true,
                               searchFieldProps: TextFieldProps(
                                   decoration: InputDecoration(
                                     filled: true,
                                     fillColor: Colors.white,
-                                    border: const OutlineInputBorder(
-                                        borderRadius: BorderRadius.all(
-                                            Radius.circular(10))),
-                                    contentPadding: const EdgeInsets.symmetric(
-                                        horizontal: 5, vertical: 5),
-                                    hintText: Strings.search,
+                                    border: const OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(10))),
+                                    contentPadding: const EdgeInsets.symmetric(horizontal: 5, vertical: 5),
+                                    hintText: tr(Strings.search),
                                   ),
                                   style: const TextStyle(
                                       fontSize: 12,
                                       fontWeight: FontWeight.normal)),
                             ),
-                            dropdownDecoratorProps: DropDownDecoratorProps(
-                              dropdownSearchDecoration: InputDecoration(
+                            decoratorProps: DropDownDecoratorProps(
+                              decoration: InputDecoration(
                                   filled: true,
                                   fillColor: Colors.transparent,
                                   border: InputBorder.none,
-                                  hintText: Strings.search,
-                                  contentPadding:
-                                      EdgeInsets.symmetric(horizontal: 10)),
+                                  // hintText: tr(Strings.search),
+                                  contentPadding: EdgeInsets.symmetric(horizontal: 10)),
                               textAlignVertical: TextAlignVertical.center,
                             ),
-                            items: ctrl.membersList.map((item) {
-                              return CurrentLocationModel(
-                                userName: item.userName,
-                                memberId: item.memberId,
-                                userID: item.memberId,
-                                creatorFlag: item.creatorFlag,
-                              );
-                            }).toList(),
+                            items: (filter, infiniteScrollProps) {
+                              return ctrl.membersList.map((item) {
+                                return CurrentLocationModel(
+                                  userName: item.userName,
+                                  memberId: item.memberId,
+                                  userID: item.memberId,
+                                  creatorFlag: item.creatorFlag,
+                                );
+                              }).toList();
+                            },
                             selectedItem: ctrl.selectedMember.value,
                             onChanged: (selectedRep) async {
                               if (selectedRep != null) {
@@ -170,9 +169,16 @@ class SendMessageBottomSheetState extends State<SendMessageBottomSheet> {
                               }
                             },
                             dropdownBuilder: _dropDownRepresentativeItem,
-                            dropdownButtonProps: const DropdownButtonProps(
-                                icon: Icon(Icons.expand_more),
-                                padding: EdgeInsets.all(1)),
+                            suffixProps: const DropdownSuffixProps(
+                              dropdownButtonProps: DropdownButtonProps(
+                                // icon: Icon(Icons.expand_more),
+
+                                padding: EdgeInsets.all(1),
+                              ),
+                            ),
+                            // dropdownButtonProps: const DropdownButtonProps(
+                            //     icon: Icon(Icons.expand_more),
+                            //     padding: EdgeInsets.all(1)),
                             compareFn: (item, selectedItem) {
                               return false;
                             },
@@ -180,54 +186,52 @@ class SendMessageBottomSheetState extends State<SendMessageBottomSheet> {
                         ),
                       ],
                     ),
-                    SizedBox(
-                      height: 15,
-                    ),
+
+                    SizedBox(height: 15,),
+
                     CustomInputWidget(
                       kController: msgTitleTextCtrl,
-                      hintText: Strings.msgTitle,
+                      hintText: tr(Strings.msgTitle),
                       maxLines: 1,
                       validator: (value) {
-                        if (value == null || value.isEmpty)
-                          return Strings.enterValue;
+                        if (value == null || value.isEmpty) return tr(Strings.enterValue);
                         return null;
                       },
                       onSaved: (newValue) {},
                     ),
-                    SizedBox(
-                      height: 15,
-                    ),
+
+                    SizedBox(height: 15,),
+
                     CustomInputWidget(
                       kController: msgBodyTextCtrl,
-                      hintText: Strings.msgContent,
+                      hintText: tr(Strings.msgContent),
                       maxLines: 5,
+                      keyboardType: TextInputType.text,
                       validator: (value) {
-                        if (value == null || value.isEmpty)
-                          return Strings.enterValue;
+                        if (value == null || value.isEmpty) return tr(Strings.enterValue);
                         return null;
                       },
                       onSaved: (newValue) {},
                     ),
-                    SizedBox(
-                      height: 15,
-                    ),
-                    Obx(() => ctrl.isMessageSending.value
-                        ? CircularProgressIndicator(
-                            color: Colors.green,
-                          )
-                        : MainButton(
-                            suffixWidget: Icon(
-                              Icons.send,
-                              color: Colors.white,
-                              size: 25,
-                            ),
-                            text: Strings.send,
-                            onTap: () {
-                              if (ctrl.selectedMember.value == null) {
-                                CommonMethods.showMySnackBar(
-                                    context, Text(Strings.chooseMember));
-                              } else {
-                                if (_formKey.currentState!.validate()) {
+
+                    SizedBox(height: 15,),
+
+                    Obx(() => ctrl.isMessageSending.value ?
+                    CircularProgressIndicator(color: Colors.green,) :
+                    MainButton(
+                        suffixWidget: Icon(
+                          Icons.send,
+                          color: Colors.white,
+                          size: 25,
+                        ),
+                        text: tr(Strings.send),
+                        onTap: () {
+                          if (ctrl.selectedMember.value == null) {
+                            CommonMethods.showMySnackBar(context, Text(tr(Strings.chooseMember)));
+
+                          }
+                          else {
+                            if (_formKey.currentState!.validate()) {
                                   // send message
                                   ctrl.sendMessage(
                                       msgTitleTextCtrl.text,
@@ -249,7 +253,7 @@ class SendMessageBottomSheetState extends State<SendMessageBottomSheet> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 1),
       child: (item == null)
-          ? AppText(text: Strings.chooseMember, size: 14, color: Colors.black38)
+          ? AppText(text: tr(Strings.chooseMember), size: 14, color: Colors.black38)
           : Row(
               children: [
                 Icon(

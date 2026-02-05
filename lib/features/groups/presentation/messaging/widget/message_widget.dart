@@ -122,9 +122,9 @@ class MessageWidget extends StatelessWidget {
                           Visibility(
                               visible: viewType == MessagingController.sentMsg,
                               child: Icon(
-                                (messageModel.status!) == '0'
-                                    ? Icons.mark_email_unread_rounded
-                                    : Icons.mark_email_read,
+                                (messageModel.status!) == '0' ?
+                                Icons.mark_email_unread_rounded :
+                                Icons.mark_email_read,
                                 size: 15,
                                 color: Colors.green,
                               ))

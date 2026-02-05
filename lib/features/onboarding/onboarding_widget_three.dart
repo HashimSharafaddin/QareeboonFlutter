@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
@@ -118,9 +119,9 @@ class OnBoardingWidgetThree extends StatelessWidget {
 
                         Expanded(
                           child: Text(
-                            Strings.onBoardingTitle3,
+                            tr(Strings.onBoardingTitle3),
                             textAlign: TextAlign.center,
-                            style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, fontFamily: 'Tajawal'),
+                            style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, fontFamily: 'Cairo'),
                           ),
                         ),
 
@@ -136,9 +137,9 @@ class OnBoardingWidgetThree extends StatelessWidget {
                     child:
 
                     Text(
-                      Strings.onBoardingBody3,
+                      tr(Strings.onBoardingBody3),
                       textAlign: TextAlign.center,
-                      style: TextStyle(fontSize: 16, color: Colors.black87, fontFamily: 'Tajawal'),
+                      style: TextStyle(fontSize: 16, color: Colors.black87, fontFamily: 'Cairo'),
                     ),
 
                   ),

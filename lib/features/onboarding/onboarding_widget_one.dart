@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
@@ -5,7 +6,7 @@ import 'package:hajj_tracking_app/config/app_dimensions.dart';
 import 'package:hajj_tracking_app/config/colors.dart';
 import 'package:hajj_tracking_app/config/strings.dart';
 
-import '../../../../../config/gen/assets.gen.dart';
+import '../../config/gen/assets.gen.dart';
 
 class OnBoardingWidgetOne extends StatelessWidget {
 
@@ -115,9 +116,9 @@ class OnBoardingWidgetOne extends StatelessWidget {
 
                       Expanded(
                         child: Text(
-                          Strings.onBoardingTitle1,
+                          tr(Strings.onBoardingTitle1),
                           textAlign: TextAlign.center,
-                          style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, fontFamily: 'Tajawal'),
+                          style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, fontFamily: 'Cairo'),
                         ),
                       ),
 
@@ -133,9 +134,9 @@ class OnBoardingWidgetOne extends StatelessWidget {
                   child:
 
                   Text(
-                    Strings.onBoardingBody1,
+                    tr(Strings.onBoardingBody1),
                     textAlign: TextAlign.center,
-                    style: TextStyle(fontSize: 16, color: Colors.black87, fontFamily: 'Tajawal'),
+                    style: TextStyle(fontSize: 16, color: Colors.black87, fontFamily: 'Cairo'),
                   ),
 
                 ),

@@ -1,4 +1,5 @@
- import 'package:flutter/cupertino.dart';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:hajj_tracking_app/config/colors.dart';
@@ -42,7 +43,7 @@ class AddGroupScreenState extends State<AddGroupScreen> {
       Scaffold(
           backgroundColor: Colors.white,
           appBar: AppBar(
-            title: AppText(text: Strings.addGroup, size: 22, color: Colors.white),
+            title: Text(tr(Strings.addGroup)),
             leading: IconButton(
               color: Colors.white,
               icon: const Icon(Icons.arrow_back_ios_rounded),
@@ -101,7 +102,7 @@ class AddGroupScreenState extends State<AddGroupScreen> {
 
                     const SizedBox(height: 10),
 
-                    AppText(text: Strings.groupTypeName, color: Colors.black, size: 15,),
+                    AppText(text: tr(Strings.groupTypeName), color: Colors.black, size: 15,),
 
                     const SizedBox(height: 15),
 
@@ -119,7 +120,7 @@ class AddGroupScreenState extends State<AddGroupScreen> {
                                   selectedGroupType = value!;
                                   setState(() {});
                                 }),
-                            AppText(size: 14, text: 'الحج', color: Colors.black87),
+                            AppText(size: 14, text: tr(Strings.ritualHajj), color: Colors.black87),
                           ],
                         ),
 
@@ -139,7 +140,7 @@ class AddGroupScreenState extends State<AddGroupScreen> {
                                 }),
                             AppText(
                                 size: 14,
-                                text: 'العمرة',
+                                text: tr(Strings.ritualUmrah),
                                 color: Colors.black87),
                           ],
                         ),
@@ -159,9 +160,9 @@ class AddGroupScreenState extends State<AddGroupScreen> {
                     keyboardType: TextInputType.text,
                     kController: groupNameTextCtrl,
                     action: TextInputAction.next,
-                    hintText: 'إسم المجموعة',
+                    hintText: tr(Strings.groupName),
                     validator: (value) {
-                      if(value==null || value.isEmpty) {return Strings.enterValue;}
+                      if(value==null || value.isEmpty) {return tr(Strings.enterValue);}
                       return null;
                     },
                     onSaved: (newValue) {}),
@@ -174,9 +175,9 @@ class AddGroupScreenState extends State<AddGroupScreen> {
                 //     kController: groupDescTextCtrl,
                 //     keyboardType: TextInputType.text,
                 //     action: TextInputAction.next,
-                //     hintText: 'الوصف',
+                //     hintText: tr(Strings.description),
                 //     validator: (value) {
-                //       if(value==null || value.isEmpty) {return Strings.enterValue;}
+                //       if(value==null || value.isEmpty) {return tr(Strings.enterValue);}
                 //       return null;
                 //     },
                 //     onSaved: (newValue) {}),
@@ -188,10 +189,10 @@ class AddGroupScreenState extends State<AddGroupScreen> {
                 CustomInputWidget(
                     keyboardType: TextInputType.number,
                     action: TextInputAction.done,
-                    hintText: Strings.circleArea,
+                    hintText: tr(Strings.circleArea),
                     kController: groupCircleAreaTextCtrl,
                     validator: (value) {
-                      if(value==null || value.isEmpty) {return Strings.enterValue;}
+                      if(value==null || value.isEmpty) {return tr(Strings.enterValue);}
                       return null;
                     },
                     onSaved: (newValue) {}),
@@ -201,7 +202,7 @@ class AddGroupScreenState extends State<AddGroupScreen> {
 
 
                 MainButton(
-                    text: Strings.save,
+                    text: tr(Strings.save),
                     onTap: () {
 
                       if(_formKey.currentState!.validate()){

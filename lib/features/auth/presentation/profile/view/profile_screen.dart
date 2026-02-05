@@ -1,11 +1,13 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
- import 'package:hajj_tracking_app/utils/shared_prefrences_helper.dart';
+import 'package:hajj_tracking_app/utils/shared_prefrences_helper.dart';
 import '../../../../../config/app_routes.dart';
 import '../../../../../config/strings.dart';
 import '../../../../../core/representation/app_texts.dart';
 import '../../../../../core/representation/custom_input_widget.dart';
+import '../../../../../core/representation/language_picker_dialog.dart';
 import '../../../../../core/representation/main_button.dart';
 
 class ProfileScreen extends StatefulWidget {
@@ -62,13 +64,19 @@ class ProfileScreenState extends State<ProfileScreen> {
       Scaffold(
           backgroundColor: Colors.white,
           appBar: AppBar(
-            title: AppText(text: Strings.accountInfo, size: 22, color: Colors.white),
+            title: Text(tr(Strings.accountInfo)),
             leading: IconButton(
               color: Colors.white,
               icon: const Icon(Icons.arrow_back_ios_rounded),
-              onPressed: () {Get.back();},
+              onPressed: () => Get.back(),
             ),
-           ),
+            actions: [
+              IconButton(
+                icon: const Icon(Icons.language, color: Colors.white, size: 24),
+                onPressed: () => showLanguagePickerDialog(context),
+              ),
+            ],
+          ),
 
 
         body:
@@ -93,10 +101,10 @@ class ProfileScreenState extends State<ProfileScreen> {
 
                           CustomInputWidget(
                               kController: uFNameTextCtrl,
-                              topLabel: Strings.fName,
+                              topLabel: tr(Strings.fName),
                               isEditable: false,
                               validator: (value) {
-                                if (value == null || value.isEmpty) return  Strings.enterValue;
+                                if (value == null || value.isEmpty) return tr(Strings.enterValue);
                                 return null;
                               },
                               onSaved: (newValue) {}),
@@ -105,10 +113,10 @@ class ProfileScreenState extends State<ProfileScreen> {
 
                           CustomInputWidget(
                               kController: uLNameTextCtrl,
-                              topLabel: Strings.lName,
+                              topLabel: tr(Strings.lName),
                               isEditable: false,
                               validator: (value) {
-                                if (value == null || value.isEmpty) return  Strings.enterValue;
+                                if (value == null || value.isEmpty) return tr(Strings.enterValue);
                                 return null;
                               },
                               onSaved: (newValue) {}),
@@ -117,38 +125,37 @@ class ProfileScreenState extends State<ProfileScreen> {
 
                           CustomInputWidget(
                               kController: mobileTextCtrl,
-                              topLabel: Strings.mobile,
+                              topLabel: tr(Strings.mobile),
                               isEditable: false,
                               validator: (value) {
-                                if (value == null || value.isEmpty) return  Strings.enterValue;
+                                if (value == null || value.isEmpty) return tr(Strings.enterValue);
                                 return null;
                               },
                               keyboardType: TextInputType.number,
                               onSaved: (newValue) {}),
-                          
-                          const SizedBox(height: 15),
 
+                          const SizedBox(height: 15),
 
                           CustomInputWidget(
                               kController: emailTextCtrl,
-                              topLabel: Strings.email,
+                              topLabel: tr(Strings.email),
                               isEditable: false,
                               validator: (value) {
-                                if (value == null || value.isEmpty) return  Strings.enterValue;
+                                if (value == null || value.isEmpty) return tr(Strings.enterValue);
                                 return null;
                               },
                               keyboardType: TextInputType.number,
                               onSaved: (newValue) {}),
 
                           const SizedBox(height: 15),
-                          
+
                           CustomInputWidget(
                               kController: ageTextCtrl,
-                              topLabel: Strings.age,
+                              topLabel: tr(Strings.age),
                               isEditable: false,
                               validator: (value) {
                                 if (value == null || value.isEmpty)
-                                  return  Strings.enterValue;
+                                  return tr(Strings.enterValue);
                                 return null;
                               },
                               keyboardType: TextInputType.number,
@@ -175,7 +182,7 @@ class ProfileScreenState extends State<ProfileScreen> {
         padding: EdgeInsets.symmetric(vertical: 15,horizontal: 8),
         child: MainButton(
             color: Colors.red,
-            text: Strings.logOut,
+            text: tr(Strings.logOut),
             onTap: () {
               deleteExistUser();
               deleteExistGroup();

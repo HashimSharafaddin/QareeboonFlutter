@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -22,6 +23,7 @@ class ConfirmationDialog extends StatelessWidget {
 
       Dialog(
           insetPadding: const EdgeInsets.symmetric(horizontal: 25.0, vertical: 30.0),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
           child:
           Padding(padding: EdgeInsets.all(15),
             child:
@@ -46,7 +48,7 @@ class ConfirmationDialog extends StatelessWidget {
                     InkWell(
                       child: Padding(padding: EdgeInsets.all(10),
                         child:
-                        AppText(text: Strings.cancel , size:  14, isBold: true,),
+                        AppText(text: tr(Strings.cancel), size: 14, isBold: true,),
                       ) ,
                       onTap: () {
                         Navigator.of(context).pop();
@@ -61,7 +63,7 @@ class ConfirmationDialog extends StatelessWidget {
                         onConfirm();
                       },
                       child:
-                      Padding(padding: EdgeInsets.all(10), child: AppText(text: Strings.ok, size:  14, isBold: true,)),
+                      Padding(padding: EdgeInsets.all(10), child: AppText(text: tr(Strings.ok), size: 14, isBold: true,)),
                     ),
 
                   ],

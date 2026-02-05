@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:hajj_tracking_app/config/colors.dart';
@@ -34,7 +35,7 @@ class MessagingScreenState extends State<MessagingScreen> {
     return
       Scaffold(
           appBar: AppBar(
-            title: AppText(text: Strings.messages, size: 22, color: Colors.white),
+            title: Text(tr(Strings.messages)),
             leading: IconButton(
               color: Colors.white,
               icon: const Icon(Icons.arrow_back_ios_rounded),
@@ -49,7 +50,7 @@ class MessagingScreenState extends State<MessagingScreen> {
 
               Obx(() => Visibility(
                   visible: !ctrl.isDataLoading.value &&  ctrl.filteredMessagesList.isEmpty,
-                  child: Center(child: AppText(text : Strings.noData,color: Colors.black,)))
+                  child: Center(child: AppText(text: tr(Strings.noData), color: Colors.black,)))
               ),
 
 
@@ -159,7 +160,7 @@ class MessagingScreenState extends State<MessagingScreen> {
               labelColor: Colors.white,
               unselectedLabelColor: colorPrimaryDark,
               indicatorColor: Colors.transparent, // Remove the indicator
-              labelStyle: const TextStyle(fontSize: 16, fontFamily: AutofillHints.birthday),
+              labelStyle: const TextStyle(fontSize: 16, fontFamily: 'Cairo'),
               isScrollable: false,
               splashFactory: NoSplash.splashFactory,
               indicatorSize: TabBarIndicatorSize.tab,
@@ -169,8 +170,8 @@ class MessagingScreenState extends State<MessagingScreen> {
                   width: 120, // Width of the indicator
                   height: 5),
               tabs: [
-                Tab(text:Strings.inboxMsg,),
-                Tab(text: Strings.sentMsg,),
+                Tab(text: tr(Strings.inboxMsg), ),
+                Tab(text: tr(Strings.sentMsg),),
               ]),
         ),
       );

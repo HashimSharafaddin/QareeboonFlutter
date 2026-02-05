@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -25,8 +26,8 @@ class ManualLocationDescDialog extends  StatelessWidget{
       insetPadding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 5.0),
       alignment: AlignmentDirectional.center,
       shape: RoundedRectangleBorder(
-        side: const BorderSide(color: Colors.white,),
-        borderRadius: BorderRadius.circular(0.0),
+        side: const BorderSide(color: Colors.white),
+        borderRadius: BorderRadius.circular(16),
       ),
       child: Padding(
         padding: EdgeInsets.all(10),
@@ -39,7 +40,7 @@ class ManualLocationDescDialog extends  StatelessWidget{
               padding: EdgeInsets.symmetric(horizontal: 8),
               child: Row(
                 children: [
-                  AppText(size: 16, text: Strings.specifyLayer, color: colorPrimary, isBold: true,),
+                  AppText(size: 16, text: tr(Strings.specifyLayer), color: colorPrimary, isBold: true,),
                   Expanded(child: Container()),
                   IconButton(
                       icon: Icon(CupertinoIcons.clear_circled, size: 25, color: Colors.black),
@@ -57,7 +58,7 @@ class ManualLocationDescDialog extends  StatelessWidget{
 
             CustomInputWidget(
                 kController: textEditingController,
-                topLabel: 'الموقع الحالي',
+                topLabel: tr(Strings.myLocation),
                 onSaved: (newValue) {}
             ),
 
@@ -65,7 +66,7 @@ class ManualLocationDescDialog extends  StatelessWidget{
 
 
             MainButton(
-                  text: Strings.save,
+                  text: tr(Strings.save),
                   onTap: () {
                     prefs.setString(manualAddressPref,textEditingController.text) ;
                     Navigator.pop(context);

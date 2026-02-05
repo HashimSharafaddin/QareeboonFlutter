@@ -1,5 +1,3 @@
-
-
 import '../../../domain/utils/result.dart';
 
 class ApiCallBack<T> {

@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:hajj_tracking_app/config/strings.dart';
@@ -42,8 +43,7 @@ class RegisterController extends GetxController{
 
     openProgressDialog();
 
-    authRepository.register(RequestObj(value: request),
-        callBack: ApiCallBack<UserDataResponse>(
+    authRepository.register(RequestObj(value: request), callBack: ApiCallBack<UserDataResponse>(
             onSuccess: (p0) {
               saveUser(p0.userData!);
               hideProgressDialog().then((value) {
@@ -65,7 +65,7 @@ class RegisterController extends GetxController{
   Future<void> openProgressDialog() async {
     Get.dialog(
       barrierDismissible: false,
-      ProgressDialog(title: Strings.register),
+      ProgressDialog(title: tr(Strings.register)),
       transitionCurve: Curves.easeInBack,
     );
   }
